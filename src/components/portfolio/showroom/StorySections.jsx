@@ -242,7 +242,7 @@ export function Backstage({ media, onOpen }) {
     </section>
   );
 }
-export function Experiences({ items, byId }) {
+export function Experiences({ items, byId, onOpen }) {
   return (
     <section
       className={`marketing-realisations ${styles.section} ${styles.experiences}`}
@@ -269,24 +269,37 @@ export function Experiences({ items, byId }) {
             const media = byId[item.mediaId];
             return (
               <article key={item.key}>
-                <a
-                  href={item.href}
-                  className={styles.experienceImage}
-                  aria-label={`Découvrir le ${item.title}`}
-                >
-                  <img
-                    src={media.variants?.experience || media.poster}
-                    alt={`${item.title} MySelfieBooth en situation réelle`}
-                    width={media.delivery.width}
-                    height={media.delivery.height}
-                    loading="lazy"
-                    decoding="async"
-                    data-no-load-motion
-                  />
-                  <span>
-                    <Arrow />
-                  </span>
-                </a>
+                <div className={styles.experienceMedia}>
+                  <a
+                    href={item.href}
+                    className={styles.experienceImage}
+                    aria-label={`Découvrir le ${item.title}`}
+                  >
+                    <img
+                      src={media.variants?.experience || media.poster}
+                      alt={media.alt}
+                      width={media.delivery.width}
+                      height={media.delivery.height}
+                      style={item.fit ? { objectFit: item.fit } : undefined}
+                      loading="lazy"
+                      decoding="async"
+                      data-no-load-motion
+                    />
+                    <span>
+                      <Arrow />
+                    </span>
+                  </a>
+                  {item.playVideo && (
+                    <button
+                      type="button"
+                      className={styles.roundPlay}
+                      aria-label={`Voir la vidéo du ${item.title}`}
+                      onClick={(event) => onOpen(media.id, event.currentTarget, [media])}
+                    >
+                      <Play />
+                    </button>
+                  )}
+                </div>
                 <h3>{item.title}</h3>
                 <strong>{item.benefit}</strong>
                 <p>{item.description}</p>
