@@ -4,22 +4,22 @@
   "rightsConfirmation": "Owner confirmed all real project media and existing displayed logos on 2026-10-22 in this conversation. Unknown or AI provenance is excluded.",
   "selectionPolicy": "Editorial score from visual inspection; file variants are not new events. Usage refers to the initial static site snapshot, not lifetime publication history.",
   "portfolio": [
-    "360-reception",
-    "cynthia-ashok",
     "weekend-miroirbooth",
-    "noel",
-    "sephora",
-    "invites-photobooth",
-    "maries-miroir",
-    "gala-installation",
-    "phonebooth",
-    "tirages",
-    "anniversaire-vogue",
     "silass-brice",
+    "360-reception",
+    "invites-photobooth",
+    "sephora",
+    "gala-juristes",
+    "phonebooth",
+    "anniversaire-vogue",
+    "noel",
+    "tirages",
+    "maries-miroir",
+    "cynthia-ashok",
+    "gala-installation",
     "alexandra-loic",
     "equipe-silass",
     "eden",
-    "gala-juristes",
     "fabrication",
     "installation",
     "salon",
@@ -28,9 +28,9 @@
   ],
   "initialVisible": 10,
   "page": {
-    "hero": "360-reception",
-    "showreel": "showreel",
-    "final": "invites-fete"
+    "hero": "silass-brice",
+    "heroPosterAlt": "Le Miroirbooth allumé pendant le mariage de Silass & Brice.",
+    "final": "360-reception"
   },
   "stories": [
     {
@@ -219,7 +219,7 @@
         "previewBytes": 279100
       },
       "variants": {
-        "hero": "/images/realisations-showroom/360-reception-hero.webp",
+        "final": "/images/realisations-showroom/360-reception-hero.webp",
         "experience": "/images/realisations-showroom/360-reception-experience.webp"
       }
     },
@@ -837,9 +837,10 @@
         "bytes": 10548412,
         "hasAudio": true,
         "posterBytes": 62752,
-        "previewBytes": 317197
+        "previewBytes": 370211
       },
       "variants": {
+        "hero": "/images/realisations-showroom/silass-brice-hero.webp",
         "story": "/images/realisations-showroom/silass-brice-story.webp"
       }
     },

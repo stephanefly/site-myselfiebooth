@@ -145,7 +145,8 @@
 }
 .heroMedia {
   position: absolute;
-  inset: 0 0 0 35%;
+  inset: 0 0 0 auto;
+  width: min(45%, 640px);
   z-index: -1;
 }
 .heroMedia .surface {
@@ -156,15 +157,15 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, #0d0e0d 0%, #0d0e0dbf 40%, #0d0e0d20 100%),
-    linear-gradient(0deg, #0d0e0d 2%, transparent 50%);
+    linear-gradient(90deg, #0d0e0d, transparent 26%),
+    linear-gradient(0deg, #0d0e0d 2%, transparent 35%);
 }
 .heroInner {
   position: relative;
   pointer-events: none;
 }
 .heroCopy {
-  max-width: 760px;
+  max-width: min(760px, 56%);
   padding: 82px 0 140px;
   pointer-events: auto;
 }
@@ -199,6 +200,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
+  pointer-events: none;
 }
 .liveDot {
   width: 6px;
@@ -339,74 +341,6 @@
   min-height: 44px;
   padding-top: 10px;
   color: #e6c98d;
-}
-.showreel {
-  background: #151614;
-}
-.showreelGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 80px;
-  align-items: center;
-}
-.showreelPlayer {
-  position: relative;
-  height: 560px;
-  border: 1px solid #34362f;
-  border-radius: 20px;
-  overflow: hidden;
-}
-.showreelPlayer .surface {
-  background: #0d0e0d;
-}
-.playerEyebrow {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 1;
-  padding: 6px 10px;
-  border: 1px solid #ffffff4d;
-  background: #161715c9;
-  border-radius: 4px;
-  font-size: 0.59rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  pointer-events: none;
-}
-.showreelCopy h2 {
-  margin: 14px 0 22px;
-}
-.showreelCopy > p:not(.eyebrow) {
-  max-width: 390px;
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 0.97rem;
-}
-.showreelCopy ol {
-  display: grid;
-  gap: 20px;
-  list-style: none;
-  padding: 30px 0;
-}
-.showreelCopy li {
-  display: flex;
-  gap: 20px;
-}
-.showreelCopy li > span {
-  padding-top: 3px;
-  color: var(--gold);
-  font-size: 0.7rem;
-}
-.showreelCopy li strong {
-  font-size: 0.96rem;
-  font-weight: 600;
-}
-.showreelCopy li p {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.84rem;
-  line-height: 1.6;
 }
 .portfolio,
 .corporate,
@@ -1161,9 +1095,6 @@
   .wrap {
     width: calc(100% - 48px);
   }
-  .heroCopy {
-    max-width: 650px;
-  }
   .heroCopy h1 {
     font-size: clamp(3.25rem, 7vw, 5rem);
   }
@@ -1172,12 +1103,6 @@
   }
   .section {
     padding: 64px 0;
-  }
-  .showreelGrid {
-    gap: 44px;
-  }
-  .showreelPlayer {
-    height: 500px;
   }
   .heading {
     gap: 28px;
@@ -1236,18 +1161,24 @@
     font-size: 0.9rem;
   }
   .hero {
-    min-height: 790px;
+    min-height: 0;
   }
   .heroMedia {
-    inset: 0;
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: min(calc(100% - 36px), 440px);
+    aspect-ratio: 4 / 5;
+    margin: 0 auto 28px;
+    overflow: hidden;
+    border-radius: 12px;
   }
   .heroGradient {
-    background:
-      linear-gradient(90deg, #0d0e0df5 0%, #0d0e0dc9 65%, #0d0e0db3),
-      linear-gradient(0deg, #0d0e0d 0%, transparent 70%);
+    background: linear-gradient(0deg, #0d0e0dc9, transparent 25%);
   }
   .heroCopy {
-    padding: 52px 0 204px;
+    max-width: none;
+    padding: 40px 0 26px;
   }
   .heroCopy h1 {
     max-width: 13ch;
@@ -1263,9 +1194,12 @@
     gap: 10px 22px;
   }
   .heroFilmCaption {
-    display: none;
+    right: 16px;
+    bottom: 14px;
   }
   .trust {
+    position: static;
+    transform: none;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 24px;
     padding: 18px 0 24px;
@@ -1287,21 +1221,6 @@
     padding: 10px;
     min-width: 44px;
     justify-content: center;
-  }
-  .showreelGrid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .showreelPlayer {
-    height: 500px;
-    max-height: 72svh;
-  }
-  .showreelCopy h2 {
-    margin-bottom: 18px;
-  }
-  .showreelCopy ol {
-    gap: 16px;
-    padding: 24px 0 18px;
   }
   .filterBar {
     grid-template-columns: minmax(0, 1fr);
@@ -1518,9 +1437,6 @@
   }
 }
 @media (max-width: 450px) {
-  .hero {
-    min-height: 800px;
-  }
   .heroCopy .actions {
     display: grid;
     justify-items: start;
@@ -1603,11 +1519,11 @@
 
 .heroMedia .poster,
 .heroMedia .video {
-  object-position: center 18%;
+  object-position: center 57%;
 }
 .finalMedia .poster,
 .finalMedia .video {
-  object-position: center 20%;
+  object-position: center 52%;
 }
 .backstageMedia .poster,
 .backstageMedia .video {

@@ -58,7 +58,6 @@ function ShowroomContent({ showroom: manifest }) {
     [manifest, byId],
   );
   const hero = byId[manifest.page.hero],
-    showreel = byId[manifest.page.showreel],
     finalMedia = byId[manifest.page.final];
   const [selection, setSelection] = useState(null);
   const { coordinator } = useVideoPolicy();
@@ -112,19 +111,6 @@ function ShowroomContent({ showroom: manifest }) {
         className={`marketing-realisations ${styles.hero}`}
         aria-labelledby="showroom-title"
       >
-        <div className={styles.heroMedia}>
-          <VideoSurface
-            media={hero}
-            poster={hero.variants?.hero}
-            mode="background"
-            priority
-          />
-          <div className={styles.heroGradient} />
-          <div className={styles.heroFilmCaption}>
-            <span className={styles.liveDot} />
-            En réception · 360 Booth
-          </div>
-        </div>
         <div className={`${styles.wrap} ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Les réalisations MySelfieBooth</p>
@@ -151,6 +137,20 @@ function ShowroomContent({ showroom: manifest }) {
             </div>
           </div>
         </div>
+        <div className={styles.heroMedia}>
+          <VideoSurface
+            media={hero}
+            poster={hero.variants?.hero}
+            posterAlt={manifest.page.heroPosterAlt}
+            mode="background"
+            priority
+          />
+          <div className={styles.heroGradient} />
+          <div className={styles.heroFilmCaption}>
+            <span className={styles.liveDot} />
+            {hero.title} · Mariage
+          </div>
+        </div>
         <div className={`${styles.wrap} ${styles.trust}`}>
           {trustSignals.map((signal) => {
             const content = (
@@ -172,60 +172,6 @@ function ShowroomContent({ showroom: manifest }) {
               <div key={signal.label}>{content}</div>
             );
           })}
-        </div>
-      </section>
-
-      <section
-        className={`marketing-realisations ${styles.section} ${styles.showreel}`}
-        aria-labelledby="showreel-title"
-      >
-        <div className={`${styles.wrap} ${styles.showreelGrid}`}>
-          <div className={styles.showreelPlayer}>
-            <VideoSurface media={showreel} mode="player" fit="contain" />
-            <span className={styles.playerEyebrow}>Best of MySelfieBooth</span>
-          </div>
-          <div className={styles.showreelCopy}>
-            <p className={styles.eyebrow}>01 / Entrez dans l’ambiance</p>
-            <h2 id="showreel-title">
-              Un aperçu.
-              <br />
-              <em>Toute l’énergie.</em>
-            </h2>
-            <p>
-              Les machines, les invités, les souvenirs. Quelques instants pour
-              découvrir l’univers MySelfieBooth.
-            </p>
-            <ol>
-              <li>
-                <span>01</span>
-                <div>
-                  <strong>On se retrouve.</strong>
-                  <p>Une animation devient le point de rencontre de la fête.</p>
-                </div>
-              </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <strong>On se prend au jeu.</strong>
-                  <p>Photos, poses et vidéos : chacun crée son moment.</p>
-                </div>
-              </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <strong>On garde le souvenir.</strong>
-                  <p>Un tirage, un portrait ou une vidéo à partager.</p>
-                </div>
-              </li>
-            </ol>
-            <a
-              className={styles.textLink}
-              href={siteConfig.quoteUrl}
-              data-event="cta_quote_click"
-            >
-              Préparer mon devis <Arrow />
-            </a>
-          </div>
         </div>
       </section>
 
@@ -258,7 +204,7 @@ function ShowroomContent({ showroom: manifest }) {
         <div className={styles.wrap}>
           <header className={styles.heading}>
             <div>
-              <p className={styles.eyebrow}>07 / Ce qu’ils en disent</p>
+              <p className={styles.eyebrow}>Ce qu’ils en disent</p>
               <h2 id="reviews-title">
                 Les souvenirs restent.
                 <br />
@@ -387,7 +333,7 @@ export default function RealisationsPage({ showroom }) {
           "Vivez nos réalisations en photos et vidéos : mariages, soirées, animation Sephora, Photobooth, Miroirbooth, VogueBooth, 360 et coulisses MySelfieBooth.",
         ogUrl: "/realisations/",
         ogImage: hero.variants?.hero || hero.poster,
-        ogImageAlt: hero.alt,
+        ogImageAlt: showroom.page.heroPosterAlt || hero.alt,
         jsonLd: [
           breadcrumbJsonLd([
             { label: "Accueil", href: "/" },
