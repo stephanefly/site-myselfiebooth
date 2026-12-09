@@ -60,30 +60,12 @@
       ]
     },
     {
-      "mediaId": "cynthia-ashok",
-      "title": "Cynthia & Ashok",
+      "mediaId": "lydia-vincent",
+      "title": "Lydia & Vincent",
       "eyebrow": "Mariage · VogueBooth",
-      "text": "Leurs noms, leurs couleurs et une couverture imaginée pour leur réception. Une expérience photo intégrée au décor du mariage.",
+      "text": "Lydia et Vincent prennent la pose dans un VogueBooth personnalisé à leurs noms. Le film montre aussi les coulisses de la prise de vue.",
       "serviceHref": "/prestations/voguebooth/",
-      "serviceLabel": "Découvrir le VogueBooth",
-      "supplements": [
-        {
-          "src": "/images/realisations-2026/cynthia-ashok.webp",
-          "alt": "Cynthia et Ashok dans leur VogueBooth personnalisé",
-          "width": 720,
-          "height": 1280,
-          "bytes": 103490,
-          "sourceHash": "923b7311b575021149b58865e25859af485870fd2b08bee5aab19653b260530b",
-          "provenance": {
-            "kind": "real",
-            "evidence": "Existing documented event photograph; visually inspected"
-          },
-          "rights": {
-            "status": "owner_confirmed",
-            "confirmedAt": "2026-10-22"
-          }
-        }
-      ]
+      "serviceLabel": "Découvrir le VogueBooth"
     },
     {
       "mediaId": "gala-juristes",
@@ -1822,6 +1804,47 @@
         "height": 886,
         "bytes": 87862,
         "hasAudio": false
+      }
+    },
+    {
+      "id": "lydia-vincent",
+      "type": "video",
+      "sourcePath": "/videos/vogue-real/vogue-booth-mariage.mp4",
+      "sourceFamily": "lydia-vincent",
+      "eventId": "Lydia & Vincent",
+      "eventName": "Lydia & Vincent",
+      "title": "Lydia & Vincent",
+      "description": "Lydia et Vincent prennent la pose dans leur VogueBooth personnalisé pour le mariage.",
+      "alt": "Lydia et Vincent dans leur VogueBooth façon couverture de magazine.",
+      "tags": ["mariages", "vogue"],
+      "machine": "VogueBooth",
+      "sourceHash": "1c205bfbec0060729a8b0f4d87ac4f62305e158385c7eacd7dffab483b6d3722",
+      "provenance": {
+        "kind": "real",
+        "evidence": "Existing event film and matching poster visually verified against the couple’s names on the booth",
+        "reference": "/videos/vogue-real/vogue-booth-mariage.mp4"
+      },
+      "rights": {
+        "status": "owner_confirmed",
+        "confirmedAt": "2026-12-09",
+        "scope": "Public display on the MySelfieBooth website",
+        "evidence": "Owner requested the Lydia & Vincent film in this story slot"
+      },
+      "editorial": {
+        "score": 92,
+        "reason": "La vidéo montre les mariés dans le VogueBooth à leurs noms, puis la prise de vue.",
+        "position": "story"
+      },
+      "src": "/videos/vogue-real/vogue-booth-mariage.mp4",
+      "poster": "/images/realisations-2026/lydia-vincent.webp",
+      "delivery": {
+        "src": "/videos/vogue-real/vogue-booth-mariage.mp4",
+        "width": 720,
+        "height": 1280,
+        "duration": 8.891837,
+        "bytes": 1096367,
+        "hasAudio": true,
+        "posterBytes": 44464
       }
     }
   ],
