@@ -593,60 +593,53 @@
     {
       "id": "phonebooth",
       "type": "video",
-      "sourcePath": "/videos/event-archive/phonebooth-message.mp4",
-      "sourceFamily": "phonebooth",
+      "sourcePath": "/videos/realisations-showroom/phonebooth-invitees.mp4",
+      "sourceFamily": "phonebooth-invitees",
       "eventId": null,
       "eventName": null,
       "title": "Un message, juste pour vous.",
-      "description": "Une invitée laisse un message vocal au Phonebooth pendant une réception.",
-      "alt": "Une invitée laisse un message vocal au Phonebooth pendant une réception.",
+      "description": "Deux invitées se retrouvent autour du Phonebooth. L’une décroche le combiné pour laisser un message.",
+      "alt": "Deux invitées devant le Phonebooth, l’une avec le combiné à l’oreille.",
       "tags": [],
       "machine": "Phonebooth",
       "format": "mp4",
-      "orientation": "landscape",
-      "width": 1280,
-      "height": 720,
-      "duration": 10.6,
-      "bytes": 4740100,
-      "hasAudio": true,
-      "sourceHash": "f127b78ccd97f4acb06ec1d3d2a388c0fe2edb9bd5e3e8e80665aba2f7b03476",
+      "orientation": "portrait",
+      "width": 540,
+      "height": 960,
+      "duration": 4.666667,
+      "bytes": 987611,
+      "hasAudio": false,
+      "sourceHash": "7320a337e1747bf209dc4898c3055b1541dcc0c8ad13f92c6700c0ad95992767",
       "provenance": {
         "kind": "real",
-        "evidence": "Visual inspection of the original file and existing project metadata",
-        "reference": "/videos/event-archive/phonebooth-message.mp4"
+        "evidence": "Two excerpts from one visually verified clip in the MySelfieBooth Phonebooth edit",
+        "reference": "MONTAGE-PHONEBOOTH-EDIT/IMG_1621.MP4",
+        "originalSourceHash": "f8525ef39567fd4c820ed5e0b9f394e28b6f7fc0f75769f550bd0fadf6dd2d21"
       },
       "rights": {
         "status": "owner_confirmed",
-        "confirmedAt": "2026-10-22",
+        "confirmedAt": "2026-12-09",
         "scope": "Public display on the MySelfieBooth website",
-        "evidence": "Owner confirmation in this conversation: all real project media and existing client logos are authorized"
-      },
-      "previousUsage": {
-        "category": 2,
-        "renderedOn": [
-          "/realisations-videos/"
-        ],
-        "filePreviouslyUnrendered": false,
-        "sourcePreviouslyUnexploited": false
+        "evidence": "Owner requested a clearer Phonebooth clip with guests on the Réalisations page"
       },
       "editorial": {
         "score": 87,
-        "reason": "Interaction réelle et souvenir émotionnel ; aucun type de réception plus précis n’est inventé.",
+        "reason": "Les invitées et le combiné sont visibles dès le premier plan, avant le détail du téléphone.",
         "position": "portfolio",
-        "posterAt": 4
+        "posterAt": 0.65
       },
-      "src": "/videos/realisations-showroom/phonebooth.mp4",
-      "poster": "/images/realisations-showroom/phonebooth.webp",
-      "previewSrc": "/videos/realisations-showroom/phonebooth-preview.mp4",
+      "src": "/videos/realisations-showroom/phonebooth-invitees.mp4",
+      "poster": "/images/realisations-showroom/phonebooth-invitees.webp",
+      "previewSrc": "/videos/realisations-showroom/phonebooth-invitees-preview.mp4",
       "delivery": {
-        "src": "/videos/realisations-showroom/phonebooth.mp4",
-        "width": 404,
-        "height": 720,
-        "duration": 10.666667,
-        "bytes": 806074,
-        "hasAudio": true,
-        "posterBytes": 22384,
-        "previewBytes": 287925
+        "src": "/videos/realisations-showroom/phonebooth-invitees.mp4",
+        "width": 540,
+        "height": 960,
+        "duration": 4.666667,
+        "bytes": 987611,
+        "hasAudio": false,
+        "posterBytes": 42660,
+        "previewBytes": 319344
       },
       "variants": {}
     },
