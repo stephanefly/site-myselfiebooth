@@ -58,7 +58,7 @@ function ShowroomContent({ showroom: manifest }) {
     [manifest, byId],
   );
   const hero = byId[manifest.page.hero],
-    showreel = byId[manifest.page.showreel],
+    featuredFilm = byId[manifest.page.showreel],
     finalMedia = byId[manifest.page.final];
   const [selection, setSelection] = useState(null);
   const { coordinator } = useVideoPolicy();
@@ -112,19 +112,6 @@ function ShowroomContent({ showroom: manifest }) {
         className={`marketing-realisations ${styles.hero}`}
         aria-labelledby="showroom-title"
       >
-        <div className={styles.heroMedia}>
-          <VideoSurface
-            media={hero}
-            poster={hero.variants?.hero}
-            mode="background"
-            priority
-          />
-          <div className={styles.heroGradient} />
-          <div className={styles.heroFilmCaption}>
-            <span className={styles.liveDot} />
-            En réception · 360 Booth
-          </div>
-        </div>
         <div className={`${styles.wrap} ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Les réalisations MySelfieBooth</p>
@@ -149,6 +136,19 @@ function ShowroomContent({ showroom: manifest }) {
                 Imaginer mon événement <Arrow />
               </a>
             </div>
+          </div>
+        </div>
+        <div className={styles.heroMedia}>
+          <VideoSurface
+            media={hero}
+            poster={hero.variants?.hero}
+            mode="background"
+            priority
+          />
+          <div className={styles.heroGradient} />
+          <div className={styles.heroFilmCaption}>
+            <span className={styles.liveDot} />
+            {hero.title} · {hero.machine}
           </div>
         </div>
         <div className={`${styles.wrap} ${styles.trust}`}>
@@ -181,43 +181,13 @@ function ShowroomContent({ showroom: manifest }) {
       >
         <div className={`${styles.wrap} ${styles.showreelGrid}`}>
           <div className={styles.showreelPlayer}>
-            <VideoSurface media={showreel} mode="player" fit="contain" />
-            <span className={styles.playerEyebrow}>Best of MySelfieBooth</span>
+            <VideoSurface media={featuredFilm} mode="player" fit="contain" />
+            <span className={styles.playerEyebrow}>{featuredFilm.machine}</span>
           </div>
           <div className={styles.showreelCopy}>
-            <p className={styles.eyebrow}>01 / Entrez dans l’ambiance</p>
-            <h2 id="showreel-title">
-              Un aperçu.
-              <br />
-              <em>Toute l’énergie.</em>
-            </h2>
-            <p>
-              Les machines, les invités, les souvenirs. Quelques instants pour
-              découvrir l’univers MySelfieBooth.
-            </p>
-            <ol>
-              <li>
-                <span>01</span>
-                <div>
-                  <strong>On se retrouve.</strong>
-                  <p>Une animation devient le point de rencontre de la fête.</p>
-                </div>
-              </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <strong>On se prend au jeu.</strong>
-                  <p>Photos, poses et vidéos : chacun crée son moment.</p>
-                </div>
-              </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <strong>On garde le souvenir.</strong>
-                  <p>Un tirage, un portrait ou une vidéo à partager.</p>
-                </div>
-              </li>
-            </ol>
+            <p className={styles.eyebrow}>01 / Le film à la une</p>
+            <h2 id="showreel-title">{featuredFilm.title}</h2>
+            <p>{featuredFilm.description}</p>
             <a
               className={styles.textLink}
               href={siteConfig.quoteUrl}

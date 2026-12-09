@@ -5,21 +5,21 @@
   "selectionPolicy": "Editorial score from visual inspection; file variants are not new events. Usage refers to the initial static site snapshot, not lifetime publication history.",
   "portfolio": [
     "360-reception",
-    "cynthia-ashok",
     "weekend-miroirbooth",
-    "noel",
-    "sephora",
     "invites-photobooth",
-    "maries-miroir",
-    "gala-installation",
+    "sephora",
+    "gala-juristes",
     "phonebooth",
-    "tirages",
     "anniversaire-vogue",
+    "noel",
+    "tirages",
+    "maries-miroir",
+    "cynthia-ashok",
+    "gala-installation",
     "silass-brice",
     "alexandra-loic",
     "equipe-silass",
     "eden",
-    "gala-juristes",
     "fabrication",
     "installation",
     "salon",
@@ -28,9 +28,9 @@
   ],
   "initialVisible": 10,
   "page": {
-    "hero": "360-reception",
-    "showreel": "showreel",
-    "final": "invites-fete"
+    "hero": "silass-brice",
+    "showreel": "cynthia-ashok",
+    "final": "360-reception"
   },
   "stories": [
     {
@@ -219,7 +219,7 @@
         "previewBytes": 279100
       },
       "variants": {
-        "hero": "/images/realisations-showroom/360-reception-hero.webp",
+        "final": "/images/realisations-showroom/360-reception-hero.webp",
         "experience": "/images/realisations-showroom/360-reception-experience.webp"
       }
     },
@@ -837,9 +837,10 @@
         "bytes": 10548412,
         "hasAudio": true,
         "posterBytes": 62752,
-        "previewBytes": 317197
+        "previewBytes": 396811
       },
       "variants": {
+        "hero": "/images/realisations-showroom/silass-brice-hero.webp",
         "story": "/images/realisations-showroom/silass-brice-story.webp"
       }
     },
