@@ -109,7 +109,6 @@ export function preparePublicShowroom(manifest) {
   const ids = new Set(assets.map((item) => item.id));
   for (const id of [
     manifest.page.hero,
-    manifest.page.showreel,
     manifest.page.final,
     "sephora-extrait",
   ]) {

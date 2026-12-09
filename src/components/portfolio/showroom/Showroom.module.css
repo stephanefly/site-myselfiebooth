@@ -342,52 +342,6 @@
   padding-top: 10px;
   color: #e6c98d;
 }
-.showreel {
-  background: #151614;
-}
-.showreelGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 80px;
-  align-items: center;
-}
-.showreelPlayer {
-  position: relative;
-  height: 560px;
-  border: 1px solid #34362f;
-  border-radius: 20px;
-  overflow: hidden;
-}
-.showreelPlayer .surface {
-  background: #0d0e0d;
-}
-.playerEyebrow {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 1;
-  padding: 6px 10px;
-  border: 1px solid #ffffff4d;
-  background: #161715c9;
-  border-radius: 4px;
-  font-size: 0.59rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  pointer-events: none;
-}
-.showreelCopy h2 {
-  margin: 14px 0 22px;
-}
-.showreelCopy > p:not(.eyebrow) {
-  max-width: 390px;
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 0.97rem;
-}
-.showreelCopy .textLink {
-  margin-top: 20px;
-}
 .portfolio,
 .corporate,
 .backstage {
@@ -1150,12 +1104,6 @@
   .section {
     padding: 64px 0;
   }
-  .showreelGrid {
-    gap: 44px;
-  }
-  .showreelPlayer {
-    height: 500px;
-  }
   .heading {
     gap: 28px;
   }
@@ -1273,17 +1221,6 @@
     padding: 10px;
     min-width: 44px;
     justify-content: center;
-  }
-  .showreelGrid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .showreelPlayer {
-    height: 500px;
-    max-height: 72svh;
-  }
-  .showreelCopy h2 {
-    margin-bottom: 18px;
   }
   .filterBar {
     grid-template-columns: minmax(0, 1fr);
@@ -1582,7 +1519,7 @@
 
 .heroMedia .poster,
 .heroMedia .video {
-  object-position: center 48%;
+  object-position: center 57%;
 }
 .finalMedia .poster,
 .finalMedia .video {

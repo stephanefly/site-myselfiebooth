@@ -4,8 +4,9 @@
   "rightsConfirmation": "Owner confirmed all real project media and existing displayed logos on 2026-10-22 in this conversation. Unknown or AI provenance is excluded.",
   "selectionPolicy": "Editorial score from visual inspection; file variants are not new events. Usage refers to the initial static site snapshot, not lifetime publication history.",
   "portfolio": [
-    "360-reception",
     "weekend-miroirbooth",
+    "silass-brice",
+    "360-reception",
     "invites-photobooth",
     "sephora",
     "gala-juristes",
@@ -16,7 +17,6 @@
     "maries-miroir",
     "cynthia-ashok",
     "gala-installation",
-    "silass-brice",
     "alexandra-loic",
     "equipe-silass",
     "eden",
@@ -29,7 +29,7 @@
   "initialVisible": 10,
   "page": {
     "hero": "silass-brice",
-    "showreel": "cynthia-ashok",
+    "heroPosterAlt": "Le Miroirbooth allumé pendant le mariage de Silass & Brice.",
     "final": "360-reception"
   },
   "stories": [
@@ -837,7 +837,7 @@
         "bytes": 10548412,
         "hasAudio": true,
         "posterBytes": 62752,
-        "previewBytes": 396811
+        "previewBytes": 370211
       },
       "variants": {
         "hero": "/images/realisations-showroom/silass-brice-hero.webp",

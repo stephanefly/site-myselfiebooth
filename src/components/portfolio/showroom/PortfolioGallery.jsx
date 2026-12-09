@@ -74,7 +74,7 @@ export default function PortfolioGallery({ items, initialCount, onOpen }) {
       <div className={styles.wrap}>
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>02 / Le portfolio</p>
+            <p className={styles.eyebrow}>Le portfolio</p>
             <h2 id="portfolio-title">
               Des moments qui se vivent.
               <br />

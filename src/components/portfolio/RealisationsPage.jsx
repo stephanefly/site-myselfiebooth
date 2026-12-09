@@ -58,7 +58,6 @@ function ShowroomContent({ showroom: manifest }) {
     [manifest, byId],
   );
   const hero = byId[manifest.page.hero],
-    featuredFilm = byId[manifest.page.showreel],
     finalMedia = byId[manifest.page.final];
   const [selection, setSelection] = useState(null);
   const { coordinator } = useVideoPolicy();
@@ -142,13 +141,14 @@ function ShowroomContent({ showroom: manifest }) {
           <VideoSurface
             media={hero}
             poster={hero.variants?.hero}
+            posterAlt={manifest.page.heroPosterAlt}
             mode="background"
             priority
           />
           <div className={styles.heroGradient} />
           <div className={styles.heroFilmCaption}>
             <span className={styles.liveDot} />
-            {hero.title} · {hero.machine}
+            {hero.title} · Mariage
           </div>
         </div>
         <div className={`${styles.wrap} ${styles.trust}`}>
@@ -172,30 +172,6 @@ function ShowroomContent({ showroom: manifest }) {
               <div key={signal.label}>{content}</div>
             );
           })}
-        </div>
-      </section>
-
-      <section
-        className={`marketing-realisations ${styles.section} ${styles.showreel}`}
-        aria-labelledby="showreel-title"
-      >
-        <div className={`${styles.wrap} ${styles.showreelGrid}`}>
-          <div className={styles.showreelPlayer}>
-            <VideoSurface media={featuredFilm} mode="player" fit="contain" />
-            <span className={styles.playerEyebrow}>{featuredFilm.machine}</span>
-          </div>
-          <div className={styles.showreelCopy}>
-            <p className={styles.eyebrow}>01 / Le film à la une</p>
-            <h2 id="showreel-title">{featuredFilm.title}</h2>
-            <p>{featuredFilm.description}</p>
-            <a
-              className={styles.textLink}
-              href={siteConfig.quoteUrl}
-              data-event="cta_quote_click"
-            >
-              Préparer mon devis <Arrow />
-            </a>
-          </div>
         </div>
       </section>
 
@@ -228,7 +204,7 @@ function ShowroomContent({ showroom: manifest }) {
         <div className={styles.wrap}>
           <header className={styles.heading}>
             <div>
-              <p className={styles.eyebrow}>07 / Ce qu’ils en disent</p>
+              <p className={styles.eyebrow}>Ce qu’ils en disent</p>
               <h2 id="reviews-title">
                 Les souvenirs restent.
                 <br />
@@ -357,7 +333,7 @@ export default function RealisationsPage({ showroom }) {
           "Vivez nos réalisations en photos et vidéos : mariages, soirées, animation Sephora, Photobooth, Miroirbooth, VogueBooth, 360 et coulisses MySelfieBooth.",
         ogUrl: "/realisations/",
         ogImage: hero.variants?.hero || hero.poster,
-        ogImageAlt: hero.alt,
+        ogImageAlt: showroom.page.heroPosterAlt || hero.alt,
         jsonLd: [
           breadcrumbJsonLd([
             { label: "Accueil", href: "/" },

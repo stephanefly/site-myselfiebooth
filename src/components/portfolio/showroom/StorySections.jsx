@@ -13,7 +13,7 @@ export function Stories({ stories, byId, onOpen }) {
       <div className={styles.wrap}>
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>03 / Nos plus belles histoires</p>
+            <p className={styles.eyebrow}>Nos plus belles histoires</p>
             <h2 id="stories-title">
               Des visages.
               <br />
@@ -76,7 +76,7 @@ export function CorporateProof({ media, logos, companyUrl, onOpen }) {
       <div className={styles.wrap}>
         <div className={styles.corporateIntro}>
           <div>
-            <p className={styles.eyebrow}>04 / L’expérience de marque</p>
+            <p className={styles.eyebrow}>L’expérience de marque</p>
             <h2 id="brands-title">
               Votre marque.
               <br />
@@ -140,7 +140,7 @@ export function GuestMoments({ media, onOpen }) {
       <div className={styles.wrap}>
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>05 / Du côté des invités</p>
+            <p className={styles.eyebrow}>Du côté des invités</p>
             <h2 id="guests-title">
               Les meilleurs moments
               <br />
@@ -194,7 +194,7 @@ export function Backstage({ media, onOpen }) {
         <header className={styles.heading}>
           <div>
             <p className={styles.eyebrow}>
-              06 / Nos coulisses, notre expertise
+              Nos coulisses, notre expertise
             </p>
             <h2 id="backstage-title">
               Vous profitez de votre événement.
@@ -252,7 +252,7 @@ export function Experiences({ items, byId }) {
       <div className={styles.wrap}>
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>08 / À vous de choisir</p>
+            <p className={styles.eyebrow}>À vous de choisir</p>
             <h2 id="experience-title">
               Quelle expérience
               <br />

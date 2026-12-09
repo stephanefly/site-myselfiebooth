@@ -7,6 +7,7 @@ import styles from "./Showroom.module.css";
 export default function VideoSurface({
   media,
   poster,
+  posterAlt,
   mode = "preview",
   hovered = false,
   priority = false,
@@ -112,7 +113,7 @@ export default function VideoSurface({
       <img
         className={styles.poster}
         src={poster || media.poster || media.src}
-        alt={media.alt || media.description}
+        alt={posterAlt || media.alt || media.description}
         width={media.delivery?.width || media.width}
         height={media.delivery?.height || media.height}
         loading={priority ? "eager" : "lazy"}
