@@ -262,7 +262,7 @@ function ShowroomContent({ showroom: manifest }) {
         </div>
       </section>
 
-      <Experiences items={manifest.experiences} byId={byId} />
+      <Experiences items={manifest.experiences} byId={byId} onOpen={open} />
       <section
         className={`marketing-realisations ${styles.final}`}
         data-page-conclusion

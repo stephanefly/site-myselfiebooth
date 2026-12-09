@@ -133,16 +133,19 @@
     },
     {
       "key": "miroir",
-      "mediaId": "alexandra-loic",
+      "mediaId": "miroirbooth-installation",
       "title": "Miroirbooth",
+      "fit": "contain",
       "benefit": "Un grand miroir, des moments spontanés.",
       "description": "Une animation interactive qui réunit les invités devant l’objectif.",
       "href": "/prestations/miroirbooth/"
     },
     {
       "key": "360",
-      "mediaId": "360-reception",
+      "mediaId": "sephora-extrait",
       "title": "360 Booth",
+      "fit": "contain",
+      "playVideo": true,
       "benefit": "Toute l’énergie, en mouvement.",
       "description": "Un tour sur la plateforme et une vidéo à partager avec ses proches.",
       "href": "/prestations/videobooth/"
@@ -1534,7 +1537,9 @@
         "posterBytes": 17950,
         "previewBytes": 86350
       },
-      "variants": {}
+      "variants": {
+        "experience": "/images/realisations-showroom/sephora-experience.webp"
+      }
     },
     {
       "id": "soiree-extrait",
@@ -1779,6 +1784,45 @@
         "previewBytes": 738841
       },
       "variants": {}
+    },
+    {
+      "id": "miroirbooth-installation",
+      "type": "photo",
+      "sourcePath": "/videos/event-archive/miroirbooth-installation.mp4",
+      "sourceFamily": "miroirbooth-installation",
+      "title": "Le Miroirbooth installé",
+      "description": "Le miroir photo doré et son anneau lumineux dans une salle de réception.",
+      "alt": "Miroirbooth doré en pied avec son anneau lumineux dans une salle de réception.",
+      "tags": ["miroir"],
+      "machine": "Miroirbooth",
+      "duration": null,
+      "sourceHash": "07d7d6bb899324918149ea77bfac8a17d6cb8ceb16603aa01bbed8294ff9864a",
+      "provenance": {
+        "kind": "real",
+        "evidence": "Frame extracted from the real installation already documented in the MySelfieBooth event archive",
+        "reference": "/videos/event-archive/miroirbooth-installation.mp4"
+      },
+      "rights": {
+        "status": "owner_confirmed",
+        "confirmedAt": "2026-10-22",
+        "scope": "Public display on the MySelfieBooth website",
+        "evidence": "Owner confirmation for real project media"
+      },
+      "editorial": {
+        "score": 90,
+        "reason": "Le miroir et son anneau lumineux sont entièrement visibles.",
+        "position": "experience",
+        "posterAt": 6.05
+      },
+      "src": "/images/realisations-showroom/miroirbooth-installation-experience.webp",
+      "poster": "/images/realisations-showroom/miroirbooth-installation-experience.webp",
+      "delivery": {
+        "src": "/images/realisations-showroom/miroirbooth-installation-experience.webp",
+        "width": 600,
+        "height": 886,
+        "bytes": 87862,
+        "hasAudio": false
+      }
     }
   ],
   "preparation": {

@@ -14,7 +14,7 @@ const manifest = JSON.parse(
   readFileSync("src/data/realisationsManifest.json", "utf8"),
 );
 const publicShowroom = preparePublicShowroom(manifest);
-assert.equal(publicShowroom.assets.length, 26);
+assert.equal(publicShowroom.assets.length, 27);
 assert.ok(
   !/sourceHash|sourcePath|editorial|rights|P:\//.test(
     JSON.stringify(publicShowroom),
