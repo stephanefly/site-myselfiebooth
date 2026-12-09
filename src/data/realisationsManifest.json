@@ -9,10 +9,10 @@
     "360-reception",
     "invites-photobooth",
     "sephora",
-    "gala-juristes",
+    "tirage-sortie-imprimante",
     "phonebooth",
     "anniversaire-vogue",
-    "noel",
+    "maries-pose-photobooth",
     "tirages",
     "maries-miroir",
     "cynthia-ashok",
@@ -1838,6 +1838,92 @@
         "bytes": 1096367,
         "hasAudio": true,
         "posterBytes": 44464
+      }
+    },
+    {
+      "id": "tirage-sortie-imprimante",
+      "type": "video",
+      "sourcePath": "/videos/realisations-showroom/tirage-sortie-imprimante.mp4",
+      "sourceFamily": "tirage-sortie-imprimante",
+      "title": "Le tirage en direct",
+      "description": "Un portrait de mariage sort de l’imprimante. On voit la photo personnalisée être récupérée.",
+      "alt": "Un tirage photo personnalisé tenu devant l’imprimante.",
+      "tags": ["mariages", "photobooth"],
+      "machine": "Tirages photo",
+      "sourceHash": "4d2078ba4592739844c7c7b326d61b0aac5a06cf2a220fe45fefe4e2a17ea46a",
+      "provenance": {
+        "kind": "real",
+        "evidence": "Visually verified excerpt from the MySelfieBooth wedding-print edit",
+        "reference": "MONTAGE-ALL-MARIEES-PRINT/20250517_224146.mp4",
+        "originalSourceHash": "4750c01873effafa8975f8b60ce5c2799f90f2db9c2ac1b20f517b5e8eae37a0"
+      },
+      "rights": {
+        "status": "owner_confirmed",
+        "confirmedAt": "2026-12-09",
+        "scope": "Public display on the MySelfieBooth website",
+        "evidence": "Real MySelfieBooth project media authorized for the site and selected for the requested portfolio update"
+      },
+      "editorial": {
+        "score": 90,
+        "reason": "La séquence montre le tirage sortir de l’imprimante puis être récupéré.",
+        "position": "portfolio",
+        "posterAt": 5.91
+      },
+      "src": "/videos/realisations-showroom/tirage-sortie-imprimante.mp4",
+      "poster": "/images/realisations-showroom/tirage-sortie-imprimante.webp",
+      "previewSrc": "/videos/realisations-showroom/tirage-sortie-imprimante-preview.mp4",
+      "delivery": {
+        "src": "/videos/realisations-showroom/tirage-sortie-imprimante.mp4",
+        "width": 540,
+        "height": 960,
+        "duration": 6.375,
+        "bytes": 1248442,
+        "hasAudio": false,
+        "posterBytes": 34008,
+        "previewBytes": 379818
+      }
+    },
+    {
+      "id": "maries-pose-photobooth",
+      "type": "video",
+      "sourcePath": "/videos/realisations-showroom/maries-pose-photobooth.mp4",
+      "sourceFamily": "maries-pose-photobooth",
+      "title": "Les mariés prennent la pose",
+      "description": "Les mariés posent ensemble, puis leurs photos apparaissent sur l’écran du Photobooth.",
+      "alt": "Deux mariés souriants prennent la pose devant un mur de pierre.",
+      "tags": ["mariages", "photobooth"],
+      "machine": "Photobooth",
+      "sourceHash": "f2a4e284eb8c43b7d45caa3fb033ad21e0aa43f1468085c49924067889cda3fb",
+      "provenance": {
+        "kind": "real",
+        "evidence": "Two excerpts from one visually verified clip in the MySelfieBooth wedding Photobooth edit",
+        "reference": "MONTAGE-LES-MARIEES-AU-PHOTOBOOTH/IMG_2628.MP4",
+        "originalSourceHash": "883ceb3c5d092e8c65d646111af7bd79793f338352cb826be003458b6115d644"
+      },
+      "rights": {
+        "status": "owner_confirmed",
+        "confirmedAt": "2026-12-09",
+        "scope": "Public display on the MySelfieBooth website",
+        "evidence": "Real MySelfieBooth project media authorized for the site and selected for the requested portfolio update"
+      },
+      "editorial": {
+        "score": 92,
+        "reason": "Le couple apparaît dès le premier plan, suivi des mêmes portraits sur la borne.",
+        "position": "portfolio",
+        "posterAt": 0.96
+      },
+      "src": "/videos/realisations-showroom/maries-pose-photobooth.mp4",
+      "poster": "/images/realisations-showroom/maries-pose-photobooth.webp",
+      "previewSrc": "/videos/realisations-showroom/maries-pose-photobooth-preview.mp4",
+      "delivery": {
+        "src": "/videos/realisations-showroom/maries-pose-photobooth.mp4",
+        "width": 540,
+        "height": 960,
+        "duration": 5.5,
+        "bytes": 1136240,
+        "hasAudio": false,
+        "posterBytes": 81572,
+        "previewBytes": 317898
       }
     }
   ],
