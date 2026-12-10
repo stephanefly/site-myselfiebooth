@@ -117,6 +117,7 @@ export function CorporateProof({ media, logos, companyUrl, onOpen }) {
               <img
                 src={logo.src}
                 alt={`Logo ${logo.name}`}
+                className={logo.wordmark ? styles.logoWordmark : undefined}
                 width="256"
                 height="256"
                 loading="lazy"

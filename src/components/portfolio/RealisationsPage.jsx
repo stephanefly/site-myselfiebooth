@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Layout from "../Layout";
 import {
-  brandLogos,
   breadcrumbJsonLd,
+  eventBrandLogos,
   siteConfig,
   trustSignals,
 } from "../../data/site";
@@ -183,7 +183,7 @@ function ShowroomContent({ showroom: manifest }) {
       <Stories stories={storyMedia} byId={byId} onOpen={open} />
       <CorporateProof
         media={byId["sephora-extrait"]}
-        logos={brandLogos}
+        logos={eventBrandLogos}
         companyUrl="/evenements/corporates/"
         onOpen={open}
       />
