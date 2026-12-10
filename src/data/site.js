@@ -17,7 +17,7 @@ export const siteConfig = {
   reviewCtaUrl: `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`,
   reviews: {
     rating: "4,8/5",
-    count: 77,
+    count: 85,
     source: "Google",
   },
   defaultOgImage: "/images/ai-from-real/hero-photobooth-reception.webp",
