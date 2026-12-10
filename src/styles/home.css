@@ -2674,7 +2674,7 @@
 }
 .home-real-media-grid figcaption small { color: #e5c46b; }
 .home-media-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-.home-logo-strip { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; scroll-margin-top: 150px; }
+.home-logo-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; scroll-margin-top: 150px; }
 .home-brand-name {
   display: flex;
   align-items: center;
