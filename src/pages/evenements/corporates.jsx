@@ -659,6 +659,7 @@ export default function Corporates() {
                     width="210"
                     height="80"
                     loading="lazy"
+                    data-no-load-motion
                   />
                 </div>
               ))}
