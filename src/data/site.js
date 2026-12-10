@@ -75,6 +75,15 @@ export const brandLogos = [
   { name: "Sephora", src: "/logos/sephora.webp" },
 ];
 
+export const eventBrandLogos = [
+  ...brandLogos,
+  { name: "LVMH", src: "/logos/lvmh.png", wordmark: true },
+  { name: "Airbus", src: "/logos/airbus.png", wordmark: true },
+  { name: "Schneider Electric", src: "/logos/schneider-electric.png", wordmark: true },
+  { name: "Sanofi", src: "/logos/sanofi.png", wordmark: true },
+  { name: "L’Oréal", src: "/logos/loreal.png", wordmark: true },
+];
+
 export const trustSignals = [
   { value: "+700", label: "événements réalisés" },
   { value: "5 ans", label: "d'expertise événementielle" },

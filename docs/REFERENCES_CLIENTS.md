@@ -8,6 +8,16 @@ Sélection explicitement confirmée par le responsable de MySelfieBooth pour l'a
 | Safran | `public/logos/safran.webp` |
 | Sephora | `public/logos/sephora.webp` |
 
+Références supplémentaires confirmées le 10 décembre 2026 pour les pages Entreprises et Réalisations :
+
+| Entreprise | Logo existant |
+| --- | --- |
+| LVMH | `public/logos/lvmh.png` |
+| Airbus | `public/logos/airbus.png` |
+| Schneider Electric | `public/logos/schneider-electric.png` |
+| Sanofi | `public/logos/sanofi.png` |
+| L’Oréal | `public/logos/loreal.png` |
+
 La présence d'un logo dans `public/logos/`, d'une société dans un indice boursier ou d'une mention dans un ancien document **ne suffit pas** à autoriser son affichage comme référence client.
 
 Ne pas ajouter d'autres marques dans `src/data/site.js` sans validation explicite et vérifiable. Les anciennes listes plus larges ne constituent pas une validation publique. Conserver uniquement des réalisations et médias réels, dont la publication est autorisée.

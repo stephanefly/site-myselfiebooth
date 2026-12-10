@@ -29,7 +29,7 @@ L’envoi JavaScript conserve le visiteur sur le site. Une confirmation apparaî
 
 Après `npm run build`, `node scripts/check-contact.mjs` vérifie le formulaire exporté et simule les réponses de l’API, sans envoyer de message. La réception en boîte doit être confirmée avec un essai réel. L’ancien traitement PHP est supprimé du serveur et son adresse renvoie HTTP 410.
 
-Les références clients utilisent la liste commune `brandLogos` : les 16 logos disponibles sont affichés sur l’accueil et la page entreprise.
+La page d’accueil affiche `brandLogos`. Les pages Entreprises et Réalisations partagent `eventBrandLogos`. Le registre des marques validées figure dans [Références clients](docs/REFERENCES_CLIENTS.md).
 
 ## SEO
 

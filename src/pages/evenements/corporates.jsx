@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Layout from "../../components/Layout";
 import useRevealMotion from "../../hooks/useRevealMotion";
-import { brandLogos, faqJsonLd } from "../../data/site";
+import { eventBrandLogos, faqJsonLd } from "../../data/site";
 import {
   machines,
   customizations,
@@ -649,15 +649,17 @@ export default function Corporates() {
             </p>
             <h2>Ils nous font confiance.</h2>
             <div className={styles.logos}>
-              {brandLogos.map(({ name, src }) => (
+              {eventBrandLogos.map(({ name, src, wordmark }) => (
                 <div key={name}>
                   <img
                     src={src}
                     alt={`Logo ${name}`}
+                    className={wordmark ? styles.logoWordmark : undefined}
                     decoding="async"
                     width="210"
                     height="80"
                     loading="lazy"
+                    data-no-load-motion
                   />
                 </div>
               ))}
