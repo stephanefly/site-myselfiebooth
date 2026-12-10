@@ -69,19 +69,23 @@ export const siteConfig = {
 };
 
 // Références explicitement validées pour un affichage public.
-export const brandLogos = [
+export const eventBrandLogos = [
   { name: "TotalEnergies", src: "/logos/totalenergies.png" },
   { name: "Safran", src: "/logos/safran.webp" },
   { name: "Sephora", src: "/logos/sephora.webp" },
-];
-
-export const eventBrandLogos = [
-  ...brandLogos,
   { name: "LVMH", src: "/logos/lvmh.png", wordmark: true },
   { name: "Airbus", src: "/logos/airbus.png", wordmark: true },
   { name: "Schneider Electric", src: "/logos/schneider-electric.png", wordmark: true },
   { name: "Sanofi", src: "/logos/sanofi.png", wordmark: true },
   { name: "L’Oréal", src: "/logos/loreal.png", wordmark: true },
+];
+
+export const brandLogos = [
+  ...eventBrandLogos,
+  { name: "Hermès", src: "/logos/hermes.png" },
+  { name: "Air Liquide", src: "/logos/air-liquide.png" },
+  { name: "BNP Paribas", src: "/logos/bnp-paribas.png" },
+  { name: "AXA", src: "/logos/axa.png" },
 ];
 
 export const trustSignals = [
