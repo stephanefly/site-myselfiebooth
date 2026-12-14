@@ -36,7 +36,7 @@ function serviceJsonLd(page, category = "Service evenementiel") {
             price: String(page.priceFrom),
             priceCurrency: "EUR",
             url,
-            description: `Tarif à partir de ${page.priceFrom} euros, ajusté selon la date, le lieu et la formule.`,
+            description: "Prix du pack, selon la date, le lieu et la formule retenue.",
           },
         }
       : {}),
@@ -141,7 +141,7 @@ function machinePage(machine) {
     image: machine.image,
     path: machine.href,
     priceFrom: machine.priceFrom,
-    highlights: [machine.catalogPrice || machine.price || "Sur devis", machine.print, machine.sharing],
+    highlights: [machine.catalogPrice, machine.print, machine.sharing].filter(Boolean),
     breadcrumbs: [
       { label: "Nos animations", href: "/prestations" },
     ],
@@ -153,8 +153,8 @@ function machinePage(machine) {
     },
     requestUrl: machine.key === "personnalise" ? siteConfig.contactUrl : undefined,
     secondaryCta: {
-      label: "Voir tous les tarifs",
-      href: siteConfig.ratesUrl,
+      label: "Voir les packs et options",
+      href: "/prestations/#packs",
     },
     sections: [
       {
@@ -181,7 +181,6 @@ function machinePage(machine) {
     ],
     faq,
     relatedLinks: [
-      { label: "Consulter tous les tarifs détaillés", href: siteConfig.ratesUrl },
       { label: "Comparer les animations", href: "/prestations#machines" },
       { label: "Voir les options", href: "/prestations#options" },
       { label: "Événements entreprise", href: "/evenements/corporates" },
@@ -487,16 +486,15 @@ const photoboothMachine = machines.find((machine) => machine.key === "photobooth
 const photoboothLandingPage = page({
   key: "photobooth",
   eyebrow: "Location photobooth",
-  title: "Location de Photobooth avec tirages à 400 € pour 5 h",
+  title: "Location de Photobooth avec tirages personnalisés",
   description:
-    "Louez un Photobooth à 400 euros pour 5 heures pour votre mariage, anniversaire ou événement d'entreprise : installation cadrée, tirages personnalisés selon la formule et galerie après l'événement.",
-  metaTitle: "Location Photobooth avec tirages à 400 € pour 5 h | MySelfieBooth",
+    "Louez un Photobooth pour votre mariage, anniversaire ou événement d’entreprise : installation cadrée, tirages personnalisés selon la formule et galerie après l'événement.",
+  metaTitle: "Location Photobooth avec tirages personnalisés | MySelfieBooth",
   metaDescription:
-    "Location de Photobooth à 400 € pour 5 h : installation, tirages personnalisés selon la formule et galerie photo après votre événement en Île-de-France.",
+    "Location de Photobooth en Île-de-France : installation, tirages personnalisés selon la formule et galerie photo après votre événement en Île-de-France.",
   image: photoboothMachine.image,
   path: photoboothMachine.href,
-  priceFrom: 400,
-  highlights: ["400 € pour 5 h", "Tirages personnalisés", "Installation & galerie"],
+  highlights: ["Tirages personnalisés", "Installation & galerie"],
   breadcrumbs: [{ label: "Nos animations", href: "/prestations" }],
   category: "Location de photobooth événementiel",
   primaryCta: {
@@ -505,7 +503,7 @@ const photoboothLandingPage = page({
     event: "cta_quote_click",
   },
   secondaryCta: {
-    label: "Voir le tarif et les inclusions",
+    label: "Voir ce qui est inclus",
     href: "#tarif",
   },
   sections: [
@@ -523,9 +521,9 @@ const photoboothLandingPage = page({
     },
     {
       anchor: "tarif",
-      eyebrow: "Formule 5 heures",
-      title: "Votre Photobooth pendant 5 heures : 400 €",
-      text: "La formule Photobooth est proposée à 400 € pour 5 heures. La proposition précise les tirages, la personnalisation, l’installation, l’animateur et la galerie web. Le déplacement et les options sont confirmés selon votre lieu et votre projet.",
+      eyebrow: "Votre formule",
+      title: "Une borne adaptée au déroulé de votre événement",
+      text: "La proposition précise la durée, les tirages, la personnalisation, l’installation, l’animateur et la galerie web. Le déplacement et les options sont confirmés selon votre lieu et votre projet.",
       cards: [
         { title: "Impressions", text: "Impressions illimitées selon la formule sélectionnée dans le catalogue de réservation." },
         { title: "Installation", text: "Livraison, installation et animateur sur place sont inclus dans l'offre affichée." },
@@ -552,7 +550,7 @@ const photoboothLandingPage = page({
       text: "La réservation commence par votre date, votre lieu et le résultat souhaité. Ces informations permettent de confirmer la disponibilité et de proposer une formule adaptée sans ajouter d'options inutiles.",
       cards: [
         { title: "1. Votre demande", text: "Vous indiquez la date, l'adresse, les horaires, le nombre d'invités et le type d'événement." },
-        { title: "2. La proposition", text: "Vous recevez une configuration détaillant le tarif, les impressions, la personnalisation et la logistique." },
+        { title: "2. La proposition", text: "Vous recevez une configuration détaillant les impressions, la personnalisation et la logistique." },
         { title: "3. La préparation", text: "Les visuels et les contraintes d'accès sont validés avant le jour J." },
         { title: "4. L'installation", text: "La borne est livrée, montée et testée selon les conditions prévues dans la proposition." },
       ],
@@ -593,8 +591,8 @@ const photoboothLandingPage = page({
   ],
   faq: [
     {
-      question: "Quel est le prix d'une location de photobooth ?",
-      answer: "La formule Photobooth est proposée à 400 euros pour 5 heures. Le devis confirme la disponibilité, la zone d'intervention et les éventuelles options.",
+      question: "Comment demander un devis pour une location de photobooth ?",
+      answer: "Indiquez votre date, votre ville et les souvenirs que vous souhaitez. Notre équipe confirme la disponibilité et les options adaptées.",
     },
     {
       question: "Que comprend la location du photobooth ?",
@@ -626,11 +624,10 @@ const photoboothLandingPage = page({
     },
   ],
   relatedLinks: [
-    { label: "Consulter tous les tarifs MySelfieBooth", href: siteConfig.ratesUrl },
     { label: "Comparer le Photobooth et le Miroirbooth", href: "/prestations/miroirbooth" },
     { label: "Louer un photobooth à Paris", href: "/paris/" },
     { label: "Choisir un photobooth pour un mariage", href: "/blog/choisir-photobooth-mariage" },
-    { label: "Comprendre le prix d'une location de photobooth", href: "/blog/prix-location-photobooth" },
+    { label: "Comparer les formats de photobooth", href: "/blog/comparer-les-animations-photobooth" },
     { label: "Prévoir l'espace nécessaire au photobooth", href: "/blog/espace-installation-photobooth" },
   ],
   story: {

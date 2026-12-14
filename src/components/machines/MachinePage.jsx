@@ -179,13 +179,6 @@ export default function MachinePage({ machineKey }) {
           "@type": "AdministrativeArea",
           name: "Paris et Île-de-France",
         },
-        offers: {
-          "@type": "Offer",
-          price: String(page.priceFrom),
-          priceCurrency: "EUR",
-          url: page.bookingUrl,
-          description: page.rates[0].label,
-        },
       },
       faqJsonLd(faq),
     ],
@@ -208,14 +201,6 @@ export default function MachinePage({ machineKey }) {
             </h1>
             <p className={styles.headline}>{page.headline}</p>
             <p className={styles.heroIntro}>{page.intro}</p>
-            <p className={styles.heroPrice}>
-              <a href="#formules">{page.rates[0].label}</a>
-              <span>
-                {machineKey === "voguebooth"
-                  ? "Formule particulière · options sur devis"
-                  : "Options et conditions précisées au devis"}
-              </span>
-            </p>
             <div className={styles.actions}>
               <a href={page.bookingUrl} className={styles.primary}>
                 Demander mon devis <Arrow />
@@ -307,29 +292,19 @@ export default function MachinePage({ machineKey }) {
           className={`marketing-machine ${styles.section}`}
         >
           <div className={styles.wrap}>
-            <Heading eyebrow="Tarifs & informations pratiques">
-              Votre formule.
+            <Heading eyebrow="Location et installation">
+              Ce que comprend la location.
             </Heading>
             <div className={styles.offerGrid}>
               <div className={styles.offerDetails}>
                 <Aliases page={page} section="offer" />
-                <div className={styles.rates}>
-                  {page.rates.map((rate) => (
-                    <div key={rate.duration}>
-                      <span>{rate.duration}</span>
-                      <strong>
-                        {rate.price} <small>€</small>
-                      </strong>
-                    </div>
-                  ))}
-                </div>
                 <ul className={styles.included}>
                   {page.includes.map((text) => (
                     <li key={text}>{text}</li>
                   ))}
                 </ul>
                 {page.extras && <p className={styles.extras}>{page.extras}</p>}
-                <p className={styles.rateNote}>{page.rateNote}</p>
+                <p className={styles.bookingNote}>{page.bookingNote}</p>
                 <span
                   id="installation"
                   className={styles.anchor}

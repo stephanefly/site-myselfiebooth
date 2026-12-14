@@ -92,8 +92,8 @@ export const eventPages = {
     ],
     faq: [
       [
-        "Quel budget prévoir pour un photobooth de mariage ?",
-        "Le Photobooth est proposé à 400 € pour 5 h, le Miroirbooth dès 450 € pour 3 h et le Vogue Booth dès 500 € pour 5 h. Le déplacement, les impressions selon formule et les options sont confirmés au devis.",
+        "Que faut-il indiquer pour un devis de mariage ?",
+        "Indiquez votre date, le lieu de votre réception, le nombre d’invités et les souvenirs souhaités. Le devis précise les impressions, l’installation et les options adaptées.",
       ],
       [
         "Peut-on personnaliser les photos avec nos prénoms et notre date ?",
@@ -109,7 +109,7 @@ export const eventPages = {
       ],
       [
         "Peut-on ajouter un livre d’or ou des cadeaux invités ?",
-        "Oui, un livre d’or physique, audio ou vidéo, des porte-clés ou des magnets peuvent compléter l’animation. Leur compatibilité, leur quantité et leur tarif sont précisés dans votre formule.",
+        "Oui, un livre d’or physique, audio ou vidéo, des porte-clés ou des magnets peuvent compléter l’animation. Leur compatibilité et le nombre d’exemplaires sont précisés dans votre formule.",
       ],
     ],
     links: [
@@ -229,8 +229,8 @@ export const eventPages = {
         "Oui. Votre modèle photo ou votre couverture Vogue peut intégrer les éléments retenus pour la fête. Nous vous faisons valider le visuel avant la préparation de l’animation.",
       ],
       [
-        "Quels sont les tarifs pour un anniversaire ?",
-        "Le Photobooth est à 400 € pour 5 h. Le 360 Booth commence à 400 € pour 3 h et le Vogue Booth à 500 € pour 5 h. Le Pack Vogue Premium est proposé à partir de 600 €. Les options et conditions du lieu sont confirmées au devis.",
+        "Comment demander un devis pour un anniversaire ?",
+        "Indiquez la date, la ville et le nombre d’invités dans le formulaire. Nous vous aidons à choisir entre des tirages photo, des vidéos 360 ou des portraits façon magazine.",
       ],
       [
         "Peut-on installer l’animation dans un petit espace ou à domicile ?",

@@ -17,7 +17,7 @@ export default function Home() {
           title:
             "Location Photobooth Paris & Île-de-France | MySelfieBooth",
           description:
-            "Photobooth à 400 € pour 5 h à Paris et en Île-de-France. Tirages personnalisés, miroir photo, vidéo 360 et Vogue Booth pour mariages et entreprises.",
+            "Location de photobooth à Paris et en Île-de-France. Tirages personnalisés, miroir photo, vidéo 360 et Vogue Booth pour mariages et entreprises.",
           ogTitle: "Location Photobooth & Photo Booth en Île-de-France | MySelfieBooth",
           ogDescription:
             "Photobooth, MiroirBooth, 360 Booth et Vogue Booth pour mariages et entreprises à Paris et en Île-de-France, avec livraison et installation.",

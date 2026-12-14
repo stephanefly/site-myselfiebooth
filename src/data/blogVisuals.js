@@ -77,17 +77,17 @@ export const articleVisuals = {
       ),
     },
   },
-  "prix-location-photobooth": {
+  "comparer-les-animations-photobooth": {
     hero: visual(
       "/images/ai-from-real/fabrication-famille-photobooth.webp",
-      "Préparation d'un budget de location de photobooth",
-      "Comparer les prestations incluses donne un budget beaucoup plus lisible.",
+      "Préparation d'une borne photo avant un événement",
+      "Vérifiez les services inclus pour choisir votre animation.",
     ),
     sections: {
       1: visual(
         "/images/ai-from-real/fabrication-famille-photobooth.webp",
         "Préparation et vérification d'une installation photobooth",
-        "La livraison, le montage et l'accompagnement expliquent une partie du prix.",
+        "La livraison, le montage et l’accompagnement se préparent avec le lieu.",
       ),
       3: visual(
         "/images/ai-from-real/hero-photobooth-reception.webp",

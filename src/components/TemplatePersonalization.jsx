@@ -2,10 +2,10 @@ export default function TemplatePersonalization() {
   return (
     <section className="template-personalization" aria-labelledby="template-personalization-title">
       <div className="template-personalization-inner">
-        <p className="template-personalization-eyebrow">Création incluse dans le tarif de votre animation photo</p>
+        <p className="template-personalization-eyebrow">Votre cadre personnalisé avec votre animation photo</p>
         <h2 id="template-personalization-title">Votre idée. Votre cadre photo sur mesure.</h2>
         <p>Décrivez exactement vos envies : thème, couleurs, textes, logo et inspirations. Notre designer crée votre template (cadre photo) à l’aide de notre IA spécialisée en templates.</p>
-        <p>Cette création sur mesure est incluse dans le tarif de votre animation photo. Écrivez-nous directement pour préparer votre création.</p>
+        <p>Cette création sur mesure est incluse dans votre animation photo. Écrivez-nous directement pour préparer votre création.</p>
         <a href="mailto:contact@myselfiebooth-paris.fr">Nous décrire vos envies</a>
       </div>
       <style jsx>{`

@@ -257,7 +257,7 @@ export const articleExpansions = {
     ],
   },
 
-  "prix-location-photobooth": {
+  "comparer-les-animations-photobooth": {
     readTime: "11 min",
     image: "/images/ai-from-real/fabrication-famille-photobooth.webp",
     imageAlt:
@@ -265,10 +265,10 @@ export const articleExpansions = {
     imageNote: aiNote,
     sections: [
       {
-        title: "Décomposez le budget en services réels",
+        title: "Vérifiez les services prévus",
         paragraphs: [
-          "Le prix ne correspond pas uniquement à la présence d'une machine dans la salle. Il peut intégrer la préparation, la personnalisation, le transport, le montage, les tests, l'accompagnement, les consommables, la reprise et la remise des contenus. Deux offres affichant la même durée ne sont donc pas nécessairement comparables.",
-          "Demandez une présentation claire de ce qui est inclus et de ce qui reste optionnel. Vérifiez notamment la durée d'exploitation réelle, les limites éventuelles d'impression, la présence d'un animateur, les frais liés au lieu et les conditions d'accès. Cette lecture évite les écarts de budget découverts après la réservation.",
+          "Vérifiez qui prépare les visuels, transporte et monte le matériel, effectue les tests, accompagne les invités et remet les contenus. Ces services peuvent varier entre deux formules de même durée.",
+          "Demandez une présentation claire de ce qui est inclus et de ce qui reste optionnel. Vérifiez notamment la durée d'exploitation réelle, les limites éventuelles d'impression, la présence d'un animateur, les conditions d’accès au lieu. Vous saurez ainsi ce qu’il reste à organiser avant l’événement.",
         ],
         bullets: [
           "Préparation graphique et technique.",
@@ -278,9 +278,9 @@ export const articleExpansions = {
         ],
       },
       {
-        title: "Comparez la qualité de service, pas seulement le total",
+        title: "Comparez le niveau d’accompagnement",
         paragraphs: [
-          "Un tarif très bas peut correspondre à une formule autonome, à une personnalisation limitée ou à une logistique différente. Cela ne signifie pas qu'elle est mauvaise, mais qu'elle répond à un autre besoin. La bonne comparaison porte sur le même résultat attendu, le même niveau d'accompagnement et les mêmes contraintes de lieu.",
+          "Une borne autonome peut convenir à un accueil en libre-service. Lors d’un gala ou d’un salon, un animateur peut aider à fluidifier les passages et accompagner la personnalisation. Comparez les formules selon les contraintes du lieu et le résultat attendu.",
           "Regardez les photos réelles des machines, la clarté des échanges, le plan d'installation et le processus de secours. Pour un événement professionnel ou un mariage complexe, la capacité à préparer et à résoudre un imprévu a une valeur concrète. Un devis doit rendre cette responsabilité lisible sans multiplier les termes vagues.",
         ],
         image: "/images/ai-from-real/activation-360-entreprise.webp",
@@ -289,10 +289,10 @@ export const articleExpansions = {
         caption: aiNote,
       },
       {
-        title: "Réduisez le budget sans affaiblir l'expérience",
+        title: "Choisissez les options qui servent votre événement",
         paragraphs: [
           "Commencez par supprimer les options qui ne servent pas l'objectif prioritaire. Un cadre photo bien conçu et une installation fluide produisent souvent plus de valeur qu'une longue liste de souvenirs peu utilisés. Ajuster la durée aux temps forts de l'événement peut également être plus pertinent qu'une ouverture très longue avec des périodes creuses.",
-          "Regrouper des besoins complémentaires dans un pack peut simplifier l'organisation, mais comparez toujours le contenu au besoin réel. Demandez aussi si le lieu, l'horaire ou l'accès créent des coûts évitables. Fournir des informations précises dès le premier échange aide à recevoir une proposition mieux calibrée.",
+          "Regrouper des besoins complémentaires dans un pack peut simplifier l'organisation, mais comparez toujours le contenu au besoin réel. Demandez aussi si le lieu, l'horaire ou l’accès impose des contraintes de montage. Fournir des informations précises dès le premier échange aide à recevoir une proposition mieux calibrée.",
         ],
         bullets: [
           "Gardez une priorité claire : photo, vidéo, audio ou décor.",
@@ -304,7 +304,7 @@ export const articleExpansions = {
     ],
     faqs: [
       {
-        question: "Pourquoi les prix varient-ils autant ?",
+        question: "Quels services peuvent varier selon la formule ?",
         answer:
           "La machine, la durée, la distance, l'installation, l'accompagnement, la personnalisation, les impressions et les options peuvent faire varier fortement le contenu d'une offre.",
       },
@@ -316,7 +316,7 @@ export const articleExpansions = {
       {
         question: "Un pack est-il toujours plus intéressant ?",
         answer:
-          "Seulement si ses éléments répondent à votre événement. Comparez le contenu inclus, le prix séparé et la capacité réelle du pack à simplifier votre organisation.",
+          "Seulement si ses éléments répondent à votre événement. Vérifiez le contenu inclus et la capacité du pack à simplifier votre organisation.",
       },
     ],
   },
@@ -983,18 +983,18 @@ export const articleDeepDives = {
       ],
     },
   ],
-  "prix-location-photobooth": [
+  "comparer-les-animations-photobooth": [
     {
       title: "Deux devis peuvent couvrir des réalités opposées",
       paragraphs: [
-        "Une première offre peut inclure une machine déposée, un fonctionnement autonome et une récupération ultérieure. Une seconde peut comprendre un repérage, une personnalisation, un technicien, des consommables, une galerie et une reprise à horaire imposé. Comparer uniquement les deux totaux masque le niveau de responsabilité assumé par chaque prestataire.",
+        "Une première offre peut inclure une machine déposée, un fonctionnement autonome et une récupération ultérieure. Une seconde peut comprendre un repérage, une personnalisation, un technicien, des consommables, une galerie et une reprise à horaire imposé. Demandez qui est responsable du montage, des réglages et de l’animation le jour J.",
         "Créez une colonne par besoin et cochez ce qui est clairement inclus. Si une ligne reste vague, demandez une précision plutôt que de supposer. Cette méthode permet de choisir une formule simple en connaissance de cause ou de justifier un accompagnement plus complet lorsque l'événement l'exige.",
       ],
     },
     {
       title: "Votre tableau de comparaison en cinq colonnes",
       paragraphs: [
-        "Un tableau très court suffit pour rendre les offres comparables. Ajoutez une note séparée pour les contraintes propres au lieu et les éléments qui ne peuvent pas être chiffrés immédiatement. Le but n'est pas d'obtenir le plus de coches, mais d'identifier le devis qui couvre le mieux vos priorités.",
+        "Un tableau très court suffit pour rendre les offres comparables. Ajoutez une note séparée pour les contraintes propres au lieu et les éléments qui restent à confirmer. Le but n'est pas d'obtenir le plus de coches, mais d'identifier le devis qui couvre le mieux vos priorités.",
       ],
       bullets: [
         "Expérience : machine, durée, capacité et résultat.",

@@ -1,6 +1,6 @@
 import { siteConfig } from "../../data/site";
 
-export const contactUrl = siteConfig.contactUrl;
+export const quoteFormUrl = siteConfig.quoteFormUrl;
 export const machines = [
   {
     name: "Photobooth personnalisé",

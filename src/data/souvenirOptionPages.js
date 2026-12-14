@@ -6,7 +6,7 @@ const details = {
     "eyebrow": "Vos photos, en grand",
     "title": "Des panneaux photo XXL pour raconter votre histoire",
     "metaTitle": "Panneaux photo XXL personnalisés Paris | MySelfieBooth",
-    "description": "Personnalisez votre réception avec des panneaux photo XXL de 2 × 1 m : portraits, prénoms, date et message. De 1 à 6 panneaux, à partir de 150 €.",
+    "description": "Personnalisez votre réception avec des panneaux photo XXL de 2 × 1 m : portraits, prénoms, date et message. Disponible de 1 à 6 panneaux.",
     "image": "/images/editorial-ai/panneaux-xxl-duo.webp?v=20261102-cinema",
     "imageAlt": "Deux panneaux blancs XXL avec portraits de couple en extérieur, prénoms, date et message sous les photos",
     "highlights": [
@@ -48,8 +48,8 @@ const details = {
             "answer": "Chaque panneau mesure 2 mètres de haut sur 1 mètre de large, avec un fond blanc, une photo en partie haute et une ligne de texte en bas."
         },
         {
-            "question": "Combien coûtent les panneaux photo XXL ?",
-            "answer": "Les prix par lot sont de 150 € pour 1 panneau, 300 € pour 2, 350 € pour 3, 400 € pour 4, 450 € pour 5 et 500 € pour 6. Livraison, installation et accessoires éventuels sont précisés au devis."
+            "question": "Combien de panneaux photo XXL peut-on prévoir ?",
+            "answer": "De un à six panneaux selon la composition choisie. Livraison, installation et accessoires éventuels sont précisés au devis."
         },
         {
             "question": "Peut-on choisir des photos sans tenue de mariage ?",

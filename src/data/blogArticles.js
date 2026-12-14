@@ -193,29 +193,29 @@ const baseBlogArticles = [
     ctaHref: "/options",
   },
   {
-    slug: "prix-location-photobooth",
-    category: "Budget",
-    title: "Combien coûte la location d'un photobooth ?",
+    slug: "comparer-les-animations-photobooth",
+    category: "Guide",
+    title: "Comment comparer les animations photobooth ?",
     excerpt:
-      "Machine, durée, impressions et déplacement : voici les éléments qui déterminent réellement le prix d'une animation.",
+      "Comparez la borne photo, le miroir interactif, la vidéo 360 et le Vogue Booth selon vos invités, votre lieu et les souvenirs souhaités.",
     image: "/images/ai-from-real/hero-photobooth-reception.webp",
     imageAlt: "Plusieurs machines photobooth MySelfieBooth présentées dans une réception",
     readTime: "5 min",
     publishedAt: "23 juillet 2026",
     publishedIso: "2026-07-23",
     metaDescription:
-      "Comprenez le prix d'une location de photobooth selon la machine, la durée, les impressions, l'animateur et les options choisies.",
-    keywords: "prix location photobooth, tarif photobooth, budget photobooth, location borne photo prix",
+      "Comparez les formats photobooth, Miroirbooth, vidéo 360 et Vogue Booth. Vérifiez les tirages, l’installation et la galerie avant de demander un devis.",
+    keywords: "comparer les animations photobooth, choisir une borne photo, photobooth miroir, vidéo 360, vogue booth",
     takeaways: [
-      "Le choix de la machine est le premier facteur de prix.",
+      "Choisissez d’abord le souvenir souhaité : tirage, vidéo ou portrait.",
       "La durée et les impressions modifient la formule.",
       "Un devis précis évite les options inutiles.",
     ],
     sections: [
       {
-        title: "Les éléments qui composent le prix",
+        title: "Quatre façons d’animer votre événement",
         paragraphs: [
-          "Le tarif dépend de la machine, du temps de présence, de la livraison, du nombre de tirages et de l'accompagnement prévu. Un Photobooth classique ne demande pas la même logistique qu'un Air360 Booth grand format.",
+          "Le Photobooth et le Miroirbooth peuvent produire des tirages. Le 360 Booth capture un clip en mouvement. Le Vogue Booth crée un décor de couverture de magazine. L’espace, la capacité et l’installation varient selon le format.",
         ],
         bullets: [
           "Type de machine et capacité.",
@@ -227,7 +227,7 @@ const baseBlogArticles = [
       {
         title: "Comparez des formules équivalentes",
         paragraphs: [
-          "Vérifiez toujours ce qui est inclus : installation, personnalisation, animateur, galerie et récupération des fichiers. Un prix plus bas peut couvrir une durée plus courte ou exclure les tirages.",
+          "Vérifiez toujours ce qui est inclus : installation, personnalisation, animateur, galerie et récupération des fichiers. Vérifiez aussi l’heure d’ouverture réelle de l’animation et le nombre d’exemplaires à distribuer.",
         ],
       },
       {
@@ -237,7 +237,7 @@ const baseBlogArticles = [
         ],
       },
     ],
-    ctaLabel: "Comparer les machines et les tarifs",
+    ctaLabel: "Comparer les animations et les packs",
     ctaHref: "/prestations",
   },
   {

@@ -20,6 +20,10 @@ RewriteRule ^option/phonebooth(?:/index\.html|/|\.html)?$ /options/phonebooth/ [
 RewriteRule ^prestation/360booth(?:/index\.html|/|\.html)?$ /prestations/videobooth/ [R=301,L,NE]
 RewriteRule ^prestation/(air360booth|ipadbooth|miroirbooth|packvip|photobooth|voguebooth)(?:/index\.html|/|\.html)?$ /prestations/$1/ [R=301,L,NE]
 
+# Rediriger les anciens guides vers leur contenu actuel, même si des fichiers subsistent.
+RewriteRule ^prix-photobooth-ile-de-france-2026(?:/index\.html|/|\.html)?$ /prestations/ [R=301,L,NE]
+RewriteRule ^blog/prix-location-photobooth(?:/index\.html|/|\.html)?$ /blog/comparer-les-animations-photobooth/ [R=301,L,NE]
+
 # Ancienne page retirée : préserver les liens vers les solutions entreprise.
 RewriteRule ^event-tech(?:/index\.html|/|\.html)?$ /evenements/corporates/ [R=301,L,NE]
 

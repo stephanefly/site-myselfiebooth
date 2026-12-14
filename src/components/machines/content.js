@@ -8,9 +8,9 @@ const details = {
     headline: "Des instants spontanés. Des souvenirs à garder.",
     intro:
       "Photos personnalisées, tirages à emporter et galerie web. Une animation accompagnée pour vos fêtes et événements d’entreprise.",
-    seoTitle: "Location Photobooth Paris — 400 € pour 5 h | MySelfieBooth",
+    seoTitle: "Location de borne photo à Paris | Photobooth MySelfieBooth",
     seoDescription:
-      "Location de photobooth à Paris et en Île-de-France : 400 € pour 5 h, animateur, tirages personnalisés selon formule et galerie web. Demandez votre devis.",
+      "Louez une borne photo à Paris et en Île-de-France avec animateur, cadre personnalisé, tirages selon la formule et galerie web. Demandez votre devis.",
     hero: "photobooth-reception",
     heroAlt:
       "Borne photo noire et dorée MySelfieBooth dans un décor de réception élégant",
@@ -26,7 +26,7 @@ const details = {
       {
         src: "/images/ai-from-real/prospect-cadres-960.webp",
         caption: "Votre cadre photo",
-        text: "Décrivez vos envies : notre designer crée votre cadre photo avec notre IA spécialisée en templates. Création incluse dans le tarif.",
+        text: "Décrivez vos envies : notre designer crée votre cadre photo avec notre IA spécialisée en templates. Création incluse avec votre animation.",
         alt: "Exemples de cadres photo personnalisés pour une réception",
       },
       {
@@ -50,13 +50,6 @@ const details = {
         href: "/evenements/corporates/",
       },
     ],
-    rates: [
-      {
-        duration: "5 heures",
-        price: 400,
-        label: "400 € pour 5 h",
-      },
-    ],
     includes: [
       "Livraison et installation",
       "Animateur sur place",
@@ -64,7 +57,7 @@ const details = {
       "Impressions illimitées selon la formule",
       "Galerie web après l’événement",
     ],
-    rateNote:
+    bookingNote:
       "Formats, volume d’impression, accès au lieu et options sont confirmés dans le devis.",
     technical: [
       "Sol stable et prise à proximité",
@@ -73,12 +66,12 @@ const details = {
     ],
     faq: [
       [
-        "Que comprend la location du Photobooth à 400 € ?",
-        "400 € pour 5 h avec installation, animateur, modèle personnalisé et galerie. Les formats, impressions selon formule, déplacements et options sont précisés au devis.",
+        "Que comprend la location du Photobooth ?",
+        "La formule de 5 heures comprend l’installation, un animateur, un modèle personnalisé et une galerie. Les formats, impressions selon formule, déplacements et options sont précisés au devis.",
       ],
       [
         "Peut-on personnaliser les photos avec un logo ou des prénoms ?",
-        "Oui : décrivez vos envies, prénoms, date, couleurs ou logo. Notre designer crée votre cadre photo avec notre IA spécialisée en templates. Cette création sur mesure est incluse dans le tarif.",
+        "Oui : décrivez vos envies, prénoms, date, couleurs ou logo. Notre designer crée votre cadre photo avec notre IA spécialisée en templates. Cette création sur mesure est incluse dans la prestation.",
       ],
       [
         "Combien de place faut-il prévoir ?",
@@ -131,9 +124,9 @@ const details = {
     headline: "Un grand miroir. Une vraie présence.",
     intro:
       "Un miroir tactile, un cadre doré et des photos personnalisées. Pour les mariages, galas et soirées d’entreprise.",
-    seoTitle: "Location Miroirbooth Paris | Miroir photo dès 450 €",
+    seoTitle: "Location Miroirbooth Paris | Miroir photo interactif",
     seoDescription:
-      "Un miroir photobooth interactif pour votre mariage, gala ou entreprise à Paris. Dès 450 € pour 3 h, animateur et photos personnalisées selon formule.",
+      "Un miroir photobooth à cadre doré pour un mariage, un gala ou une soirée d’entreprise à Paris. Animateur et photos personnalisées selon la formule.",
     hero: "miroirbooth-reception",
     heroAlt:
       "Miroir photo interactif au cadre doré et anneau lumineux dans une réception",
@@ -173,18 +166,6 @@ const details = {
         href: "/evenements/corporates/",
       },
     ],
-    rates: [
-      {
-        duration: "3 heures",
-        price: 450,
-        label: "450 € pour 3 h",
-      },
-      {
-        duration: "5 heures",
-        price: 500,
-        label: "500 € pour 5 h",
-      },
-    ],
     includes: [
       "Livraison et installation",
       "Animateur sur place",
@@ -192,7 +173,7 @@ const details = {
       "Impressions illimitées selon la formule",
       "Galerie web après l’événement",
     ],
-    rateNote:
+    bookingNote:
       "Formats et volume d’impression, accès au lieu et décor optionnel sont détaillés au devis.",
     technical: [
       "Sol plat et prise à proximité",
@@ -205,8 +186,8 @@ const details = {
         "Le Photobooth est une borne compacte. Le Miroirbooth ajoute un grand miroir tactile et un cadre doré, avec davantage de recul à prévoir.",
       ],
       [
-        "Quel est le tarif du Miroirbooth ?",
-        "450 € pour 3 h ou 500 € pour 5 h. Installation, animateur, personnalisation, impressions selon formule et galerie sont prévus ; options et déplacements au devis.",
+        "Quelles durées sont proposées pour le Miroirbooth ?",
+        "Les formules de 3 ou 5 heures prévoient l’installation, un animateur, la personnalisation et une galerie. Les impressions sont précisées au devis.",
       ],
       [
         "Les photos peuvent-elles reprendre notre thème ?",
@@ -260,9 +241,9 @@ const details = {
     headline: "Une rotation. Toute l’énergie de votre soirée.",
     intro:
       "Montez sur la plateforme et laissez tourner la caméra. Des vidéos 4K personnalisables, jusqu’à 5 participants selon configuration.",
-    seoTitle: "Location 360 Booth Paris | Vidéo 4K dès 400 €",
+    seoTitle: "Location 360 Booth Paris | Vidéo événementielle 4K",
     seoDescription:
-      "Louez un 360 Booth à Paris : vidéos 4K, jusqu’à 5 participants selon configuration, animateur et installation. 3 h dès 400 €. Devis personnalisé.",
+      "Louez un 360 Booth à Paris pour des vidéos 4K personnalisées. Jusqu’à 5 participants selon la configuration, avec installation et animateur.",
     hero: "360-booth-reception",
     heroAlt:
       "Plateforme vidéo 360 MySelfieBooth éclairée dans une salle de réception",
@@ -302,18 +283,6 @@ const details = {
         href: "/evenements/soirees/",
       },
     ],
-    rates: [
-      {
-        duration: "3 heures",
-        price: 400,
-        label: "400 € pour 3 h",
-      },
-      {
-        duration: "5 heures",
-        price: 450,
-        label: "450 € pour 5 h",
-      },
-    ],
     includes: [
       "Vidéos 4K illimitées",
       "Jusqu’à 5 participants selon configuration",
@@ -321,7 +290,7 @@ const details = {
       "Animateur sur place",
       "Galerie web après l’événement",
     ],
-    rateNote:
+    bookingNote:
       "Habillage vidéo, fond, accès et options sont confirmés au devis. Le 360 Booth est une animation vidéo, sans tirage photo.",
     technical: [
       "Sol plat et alimentation électrique",
@@ -334,8 +303,8 @@ const details = {
         "Le 360 Booth filme autour d’une plateforme, jusqu’à 5 personnes selon configuration. L’Air360 utilise une caméra en hauteur, jusqu’à 10 participants, dans un espace plus grand.",
       ],
       [
-        "Combien coûte la location du 360 Booth ?",
-        "400 € pour 3 h ou 450 € pour 5 h : vidéos 4K, livraison, installation, animateur et galerie. Options et conditions du lieu au devis.",
+        "Que comprend la location du 360 Booth ?",
+        "Les formules de 3 ou 5 heures comprennent les vidéos 4K, la livraison, l’installation, un animateur et une galerie. Options et conditions du lieu au devis.",
       ],
       [
         "Faut-il prévoir beaucoup d’espace ?",
@@ -389,9 +358,9 @@ const details = {
     headline: "Voyez plus grand. Vivez le moment ensemble.",
     intro:
       "Une caméra en hauteur et une grande scène ouverte. Des vidéos 4K pour des groupes jusqu’à 10 personnes selon configuration.",
-    seoTitle: "Location Air360 Booth Paris | Vidéo de groupe dès 400 €",
+    seoTitle: "Location Air360 Booth Paris | Vidéo 360 grand format",
     seoDescription:
-      "Air360 Booth à Paris et en Île-de-France : vidéos 4K, caméra en hauteur, jusqu’à 10 personnes selon configuration. Installation et animateur dès 400 €.",
+      "Air360 Booth à Paris et en Île-de-France : vidéos 4K, caméra en hauteur, jusqu’à 10 personnes selon configuration. Installation et animateur sur place.",
     hero: "machines-air360",
     heroAlt:
       "Structure Air360 ouverte avec caméra en hauteur et groupe de participants dans une réception contemporaine",
@@ -431,18 +400,6 @@ const details = {
         href: "/evenements/soirees/",
       },
     ],
-    rates: [
-      {
-        duration: "3 heures",
-        price: 400,
-        label: "400 € pour 3 h",
-      },
-      {
-        duration: "5 heures",
-        price: 450,
-        label: "450 € pour 5 h",
-      },
-    ],
     includes: [
       "Vidéos 4K illimitées",
       "Jusqu’à 10 participants selon configuration",
@@ -450,7 +407,7 @@ const details = {
       "Animateur sur place",
       "Personnalisation vidéo",
     ],
-    rateNote:
+    bookingNote:
       "L’espace, les accès, les horaires et les éventuels décors sont validés au devis. Animation vidéo sans impression photo.",
     technical: [
       "Surface et hauteur à valider",
@@ -467,8 +424,8 @@ const details = {
         "Le 360 classique utilise une plateforme. L’Air360 filme depuis une structure en hauteur, accueille des groupes plus grands et demande davantage d’espace.",
       ],
       [
-        "Quel est le prix de l’Air360 Booth ?",
-        "400 € pour 3 h ou 450 € pour 5 h : vidéos 4K, personnalisation vidéo, installation et animateur. Options et déplacements au devis.",
+        "Que comprend la location de l’Air360 Booth ?",
+        "Les formules de 3 ou 5 heures comprennent les vidéos 4K, la personnalisation vidéo, l’installation et un animateur. Options et déplacements au devis.",
       ],
       [
         "L’Air360 convient-il à toutes les salles ?",
@@ -509,9 +466,9 @@ const details = {
     headline: "Votre événement mérite sa une.",
     intro:
       "Un décor lumineux façon couverture de magazine. Visuel personnalisé ; photographe et impressions en option.",
-    seoTitle: "Location Vogue Booth Paris | Décor magazine dès 550 €",
+    seoTitle: "Location Vogue Booth Paris | Studio photo façon magazine",
     seoDescription:
-      "Un Vogue Booth lumineux et personnalisable à Paris pour mariage, gala ou marque. 550 € pour 5 h ; photographe et impressions en option. Demandez votre devis.",
+      "Un décor façon magazine, lumineux et personnalisé, pour mariages, galas et événements de marque à Paris. Photographe et tirages disponibles en option.",
     hero: "vogue-stephane-juliette",
     heroAlt:
       "Vogue Booth lumineux personnalisé Stephane & Juliette, 21.08.2021, dans un décor de réception doré",
@@ -551,13 +508,6 @@ const details = {
         href: "/evenements/corporates/",
       },
     ],
-    rates: [
-      {
-        duration: "5 heures",
-        price: 550,
-        label: "550 € pour 5 h",
-      },
-    ],
     includes: [
       "Livraison et installation",
       "Structure et décor lumineux",
@@ -565,8 +515,8 @@ const details = {
     ],
     extras:
       "Photographe, impressions et décoration additionnelle en option, sur devis.",
-    rateNote:
-      "Formule particulière à partir de 550 €. Projets corporate et Portrait Studio à partir de 900 € HT, selon le brief et les options.",
+    bookingNote:
+      "Pour un événement d’entreprise ou un Portrait Studio, nous préparons le décor et les options à partir de votre brief.",
     technical: [
       "Accès, surface et hauteur à valider",
       "Du recul pour les portraits",
@@ -578,8 +528,8 @@ const details = {
         "C’est un décor lumineux effet magazine. La prise de vue et les impressions dépendent des options ; ce n’est pas une borne automatique avec tirages inclus.",
       ],
       [
-        "Quel est le prix du Vogue Booth ?",
-        "550 € pour 5 h pour les particuliers : structure lumineuse, installation et visuel personnalisé. Corporate et Portrait Studio dès 900 € HT selon brief.",
+        "Que comprend la location du Vogue Booth ?",
+        "La formule particulière de 5 heures comprend la structure lumineuse, l’installation et le visuel personnalisé. Pour un Portrait Studio ou un projet d’entreprise, la formule est adaptée au brief.",
       ],
       [
         "Le photographe et les impressions sont-ils inclus ?",
@@ -633,9 +583,9 @@ const details = {
     headline: "Petit format. Grands sourires.",
     intro:
       "La borne compacte pour vos photos numériques : visuel personnalisé et galerie web, sans impression photo.",
-    seoTitle: "Location iPad Booth Paris | Borne photo compacte dès 250 €",
+    seoTitle: "Location iPad Booth Paris | Borne photo numérique compacte",
     seoDescription:
-      "Louez un iPad Booth compact à Paris : photos numériques illimitées, visuel personnalisé et galerie web. 250 € pour 24 à 48 h, livraison en option.",
+      "Louez un iPad Booth compact à Paris : photos numériques illimitées, visuel personnalisé et galerie web. Location de 24 à 48 h, livraison en option.",
     hero: "machines-ipad",
     heroAlt:
       "iPad Booth compact avec tablette et anneau lumineux dans une boutique contemporaine",
@@ -675,13 +625,6 @@ const details = {
         href: "/evenements/corporates/",
       },
     ],
-    rates: [
-      {
-        duration: "24 à 48 heures",
-        price: 250,
-        label: "250 € pour 24 à 48 h",
-      },
-    ],
     includes: [
       "Montage rapide",
       "Photos numériques illimitées",
@@ -690,7 +633,7 @@ const details = {
     ],
     extras:
       "Livraison en option. Présence d’un animateur selon la formule, à confirmer au devis.",
-    rateNote:
+    bookingNote:
       "Location numérique sans tirages. Modalités de remise du matériel, durée et options sont confirmées à la réservation.",
     technical: [
       "Un emplacement stable et visible",
@@ -703,8 +646,8 @@ const details = {
         "Non, cette formule est numérique, sans tirages. Choisissez le Photobooth ou le Miroirbooth pour imprimer sur place.",
       ],
       [
-        "Que comprend le tarif de 250 € ?",
-        "250 € pour 24 à 48 h avec photos numériques illimitées, visuel personnalisé et galerie web. Livraison et accompagnement éventuel sont précisés au devis.",
+        "Que comprend la location de l’iPad Booth ?",
+        "La location de 24 à 48 heures comprend les photos numériques illimitées, un visuel personnalisé et une galerie web. Livraison et accompagnement éventuel sont précisés au devis.",
       ],
       [
         "La livraison et un animateur sont-ils inclus ?",
@@ -774,7 +717,6 @@ export const machinePages = Object.fromEntries(
         name: catalog.name,
         href: `${catalog.href}/`,
         bookingUrl: catalog.bookingUrl,
-        priceFrom: catalog.priceFrom,
       },
     ];
   }),
