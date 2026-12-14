@@ -30,7 +30,7 @@ const faq = [
   { question: "Quelle animation choisir pour mon événement ?", answer: "Pour des photos imprimées, choisissez le Photobooth ou le Miroirbooth. Pour des vidéos de groupe, le 360 Booth et l’Air360 Booth sont adaptés. Le Vogue Booth crée un décor de couverture de magazine, tandis que l’iPad Booth privilégie les photos numériques et les petits espaces. Nous vous aidons à choisir selon votre lieu et votre nombre d’invités." },
   { question: "La livraison, l’installation et l’animateur sont-ils inclus ?", answer: "La livraison et l’installation sont prévues pour le Photobooth, le Miroirbooth, le 360 Booth, l’Air360 Booth et le Vogue Booth. Un animateur accompagne les quatre premières machines. Pour l’iPad Booth et le Vogue Booth, l’accompagnement dépend de la formule. Les déplacements, horaires et contraintes du lieu sont confirmés sur devis." },
   { question: "Peut-on personnaliser les photos et les vidéos ?", answer: "Oui. Selon la machine et la formule, nous préparons un modèle photo, un habillage vidéo ou un visuel de couverture Vogue avec vos noms, votre date, votre thème ou l’identité de votre entreprise." },
-  { question: "Comment réserver une machine ou un pack ?", answer: "Indiquez votre date, votre lieu, le nombre d’invités et les animations souhaitées dans le formulaire de devis. Nous confirmons ensuite la disponibilité, la configuration et le tarif correspondant à votre événement." },
+  { question: "Comment réserver une machine ou un pack ?", answer: "Indiquez votre date, votre lieu, le nombre d’invités et les animations souhaitées dans le formulaire de devis. Nous confirmons ensuite la disponibilité et la configuration adaptée à votre événement." },
 ];
 
 function Arrow() { return <span aria-hidden="true">↗</span>; }
@@ -45,10 +45,10 @@ function MachineCard({ machine, index }) {
       </div>
       <div className="prst-machine-body">
         <p className="prst-kicker">{view.type}</p>
-        <div className="prst-machine-title"><h3>{machine.name}</h3><span>À partir de <strong>{machine.priceFrom} €</strong></span></div>
+        <div className="prst-machine-title"><h3>{machine.name}</h3></div>
         <p className="prst-machine-line">{view.line}</p><p>{view.text}</p>
         <ul className="prst-checks">{view.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
-        <div className="prst-machine-bottom"><p className="prst-duration">{machine.catalogPrice}</p><div className="prst-machine-actions"><a className="prst-button" href={machine.bookingUrl}>Choisir cette machine <Arrow /></a><a className="prst-text-link" href={`${machine.href}/`}>Découvrir en détail <Arrow /></a></div></div>
+        <div className="prst-machine-bottom"><div className="prst-machine-actions"><a className="prst-button" href={machine.bookingUrl}>Choisir cette machine <Arrow /></a><a className="prst-text-link" href={`${machine.href}/`}>Découvrir en détail <Arrow /></a></div></div>
       </div>
     </article>
   );
@@ -63,8 +63,8 @@ function OptionList({ names }) {
 
 export default function ServicesCatalogPage() {
   const metaProps = {
-    title: "Photobooth, 360 & Vogue : prestations et tarifs | MySelfieBooth",
-    description: "Découvrez nos 6 machines photo et vidéo, nos packs et nos options à Paris et en Île-de-France. Photobooth 5 h à 400 €, Miroirbooth, 360 et Vogue Booth. Devis personnalisé.",
+    title: "Animations photobooth, vidéo 360 et Vogue Booth à Paris",
+    description: "Comparez le photobooth, le miroir photo, la vidéo 360 et le Vogue Booth. Découvrez les packs et options pour vos événements à Paris et en Île-de-France.",
     ogUrl: "/prestations/", ogImage: `${visualRoot}collection.webp`, ogImageAlt: "Collection MySelfieBooth : Photobooth, miroir doré, 360 Booth et Vogue Booth",
     jsonLd: [
       breadcrumbJsonLd([{ label: "Accueil", href: "/" }, { label: "Prestations", href: "/prestations/" }]),
@@ -78,7 +78,7 @@ export default function ServicesCatalogPage() {
         <section className="catalog-collection prst-hero" aria-labelledby="prestations-title">
           <div className="prst-hero-copy">
             <p className="prst-kicker">Nos prestations · Paris & Île-de-France</p>
-            <h1 id="prestations-title">Des souvenirs <br />à vivre.<br /><em>Et à garder.</em></h1>
+            <h1 id="prestations-title">Animations photo <br /><em>et vidéo à Paris</em></h1>
             <p className="prst-hero-intro">Photo, vidéo 360 ou couverture de magazine : trouvez l’animation qui fera sourire vos invités.</p>
             <div className="prst-actions"><a className="prst-button" href="#machines">Découvrir les machines <Arrow /></a><a className="prst-text-link" href={siteConfig.quoteUrl}>Demander mon devis <Arrow /></a></div>
             <p className="prst-hero-note">Mariages · Anniversaires · Événements d’entreprise</p>
@@ -86,7 +86,7 @@ export default function ServicesCatalogPage() {
           <figure className="prst-hero-figure"><div className="prst-hero-image"><img src={`${visualRoot}collection.webp`} alt="Notre Photobooth noir et or, le miroir doré, la plateforme 360 et le grand Vogue Booth réunis dans une mise en scène de réception" width="1536" height="1024" fetchPriority="high" loading="eager" data-no-load-motion /></div><figcaption><span>Une collection. Mille façons de célébrer.</span><span>Photo & vidéo</span></figcaption></figure>
         </section>
         <div className="prst-trust"><div><strong>700+</strong><span>événements réalisés</span></div><div><strong>5 ans</strong><span>d’expérience</span></div><a href={siteConfig.reviewsUrl}><strong>{siteConfig.reviews.rating}</strong><span>sur Google</span></a><div><strong>À vos couleurs</strong><span>personnalisation selon formule</span></div></div>
-        <nav className="prst-navigation" aria-label="Explorer nos prestations"><a href="#machines">Les machines <span>06</span></a><a href="#packs">Les packs <span>06</span></a><a href="#options">Les options <span>14</span></a><a href="#comparatif">Comparer les tarifs <Arrow /></a></nav>
+        <nav className="prst-navigation" aria-label="Explorer nos prestations"><a href="#machines">Les machines <span>06</span></a><a href="#packs">Les packs <span>06</span></a><a href="#options">Les options <span>14</span></a><a href="#comparatif">Comparer les animations <Arrow /></a></nav>
 
         <section id="machines" className="catalog-collection prst-section prst-machines" aria-labelledby="prst-machines-title"><div className="prst-wrap">
           <header className="prst-section-heading"><div><p className="prst-kicker">01 / Les machines</p><h2 id="prst-machines-title">À chaque fête,<br /><em>son expérience.</em></h2></div><p>Le charme d’un miroir, l’énergie d’une vidéo ou le plaisir d’une photo imprimée. Choisissez votre façon de créer des souvenirs.</p></header>
@@ -113,9 +113,8 @@ export default function ServicesCatalogPage() {
             </div>
             <div className="prst-pack-top"><span className="prst-kicker">{pack.tag}</span><span className="prst-pack-number" aria-hidden="true">0{index + 1}</span></div><h3>{pack.name}</h3><p>{pack.description}</p><ul className="prst-checks">{pack.features.map((feature) => <li key={feature}>{feature}</li>)}</ul><div className="prst-pack-bottom"><p className="prst-pack-price">À partir de <strong>{pack.price.replace(/^À partir de /, "").replace("euros", "€")}</strong></p><a className="prst-button" href={pack.bookingUrl}>Choisir ce pack <Arrow /></a></div>
           </article>)}</div>
-          <div className="prst-combos"><article id="machine-packvip"><p className="prst-kicker">Le duo essentiel</p><h3>Miroirbooth + 360 Booth</h3><p>Photo imprimée et vidéo réunies dans notre Pack VIP.</p><div><strong>{vip.catalogPrice}</strong><a className="prst-text-link" href="/prestations/packvip/">Découvrir le Pack VIP <Arrow /></a></div></article><article id="machine-personnalise"><p className="prst-kicker">Votre événement, votre formule</p><h3>Vous imaginez autre chose ?</h3><p>Plusieurs espaces, un lancement de marque ou une grande réception : composons votre installation.</p><a className="prst-text-link" href={siteConfig.contactUrl}>Créer ma formule sur mesure <Arrow /></a></article></div>
+          <div className="prst-combos"><article id="machine-packvip"><p className="prst-kicker">Le duo essentiel</p><h3>Miroirbooth + 360 Booth</h3><p>Photo imprimée et vidéo réunies dans notre Pack VIP.</p><div><strong>{vip.catalogPrice}</strong><a className="prst-text-link" href="/prestations/packvip/">Découvrir le Pack VIP <Arrow /></a></div></article><article id="machine-personnalise"><p className="prst-kicker">Votre événement, votre formule</p><h3>Vous imaginez autre chose ?</h3><p>Plusieurs espaces, un lancement de marque ou une grande réception : composons votre installation.</p><a className="prst-text-link" href={siteConfig.quoteFormUrl}>Créer ma formule sur mesure <Arrow /></a></article></div>
           <p className="prst-fine-print">Les tarifs dépendent de la durée, du lieu et des options retenues. Les déplacements et les modalités de chaque formule sont confirmés dans votre devis.</p>
-          <a className="prst-text-link" href="/prix-photobooth-ile-de-france-2026/">Prix Photobooth 2026 : comprendre les tarifs <Arrow /></a>
         </div></section>
 
         <section id="options" className="catalog-collection prst-section prst-options" aria-labelledby="prst-options-title"><div className="prst-wrap">
@@ -125,10 +124,10 @@ export default function ServicesCatalogPage() {
         </div></section>
 
         <section id="comparatif" className="catalog-collection prst-section prst-compare" aria-labelledby="prst-compare-title"><div className="prst-wrap">
-          <header className="prst-section-heading"><div><p className="prst-kicker">Pour vous aider à choisir</p><h2 id="prst-compare-title">L’essentiel,<br /><em>en un regard.</em></h2></div><p>Comparez les formats et les durées. Le nombre de tirages, les horaires et les conditions d’installation sont précisés dans votre devis.</p></header>
+          <header className="prst-section-heading"><div><p className="prst-kicker">Pour vous aider à choisir</p><h2 id="prst-compare-title">L’essentiel,<br /><em>en un regard.</em></h2></div><p>Comparez les formats, les souvenirs et les capacités. Le nombre de tirages, les horaires et les conditions d’installation sont précisés dans votre devis.</p></header>
           <p className="prst-scroll-hint">Sur mobile, faites glisser le tableau pour tout voir →</p>
-          <div className="prst-table-scroll" tabIndex="0" role="region" aria-label="Tableau comparatif des machines, défilement horizontal"><table><caption>Tarifs et formats des animations photo et vidéo</caption><thead><tr><th scope="col">L’animation</th><th scope="col">Le tarif</th><th scope="col">Le souvenir</th><th scope="col">Le groupe</th></tr></thead><tbody>{displayedMachines.map((machine) => <tr key={machine.key}><th scope="row"><a href={`#machine-${machine.key}`}>{machine.name} <Arrow /></a></th><td>{machine.catalogPrice}</td><td>{machinePresentation[machine.key].type}</td><td>{machinePresentation[machine.key].capacity}</td></tr>)}</tbody></table></div>
-          <div className="prst-comparison-note"><p>* Capacité des vidéos 360 selon la configuration validée avec notre équipe.</p><a className="prst-text-link" href={siteConfig.ratesUrl}>Tous les tarifs détaillés <Arrow /></a></div>
+          <div className="prst-table-scroll" tabIndex="0" role="region" aria-label="Tableau comparatif des machines, défilement horizontal"><table><caption>Formats et capacités des animations photo et vidéo</caption><thead><tr><th scope="col">L’animation</th><th scope="col">Le souvenir</th><th scope="col">Le groupe</th></tr></thead><tbody>{displayedMachines.map((machine) => <tr key={machine.key}><th scope="row"><a href={`#machine-${machine.key}`}>{machine.name} <Arrow /></a></th><td>{machinePresentation[machine.key].type}</td><td>{machinePresentation[machine.key].capacity}</td></tr>)}</tbody></table></div>
+          <div className="prst-comparison-note"><p>* Capacité des vidéos 360 selon la configuration validée avec notre équipe.</p><a className="prst-text-link" href={siteConfig.quoteFormUrl}>Demander conseil pour mon événement <Arrow /></a></div>
         </div></section>
 
         <section className="catalog-collection prst-section prst-process" aria-labelledby="prst-process-title"><div className="prst-wrap"><p className="prst-kicker">Avec vous, du début à la fin</p><h2 id="prst-process-title">Vous profitez.<br /><em>On prépare les souvenirs.</em></h2><ol><li><span>01</span><h3>On imagine</h3><p>Votre date, votre lieu, vos invités : nous cadrons la bonne formule ensemble.</p></li><li><span>02</span><h3>On personnalise</h3><p>Vos noms, vos couleurs ou votre marque donnent le ton aux photos et aux vidéos.</p></li><li><span>03</span><h3>On installe</h3><p>Notre équipe prépare l’espace selon la formule et les contraintes du lieu.</p></li><li><span>04</span><h3>Vous célébrez</h3><p>Vos invités profitent de l’animation, puis retrouvent les contenus dans leur galerie.</p></li></ol></div></section>

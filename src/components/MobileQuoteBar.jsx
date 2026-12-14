@@ -28,7 +28,7 @@ export default function MobileQuoteBar() {
       aria-label="Actions rapides"
       hidden={atPageEnd}
     >
-      <a href={siteConfig.quoteUrl} data-event="cta_quote_click">
+      <a href={siteConfig.quoteFormUrl} data-event="cta_quote_click">
         {siteConfig.primaryCtaLabel}
       </a>
       <a href={siteConfig.phoneHref} data-event="phone_click">

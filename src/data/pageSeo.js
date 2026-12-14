@@ -1,9 +1,9 @@
 // Page intent stays specific: product pages describe the machine; local pages describe the venue logistics.
 export const pageSeo = {
   "/prestations/photobooth/": {
-    title: "Location Photobooth Paris & IDF — 400 € / 5 h",
+    title: "Location de borne photo à Paris | Photobooth MySelfieBooth",
     heading: "Location Photobooth à Paris et en Île-de-France",
-    description: "Votre Photobooth à 400 € pour 5 h à Paris et en Île-de-France. Tirages personnalisés, installation et galerie photo. Déplacement et options confirmés sur devis.",
+    description: "Louez une borne photo avec tirages personnalisés et galerie en Île-de-France. Découvrez le photobooth, ses formats et les conditions d’installation.",
     visual: "photobooth",
   },
   "/prestations/miroirbooth/": {
@@ -39,12 +39,12 @@ export const pageSeo = {
     description: "Une borne photo compacte pour votre stand, salon ou réception à Paris et en Île-de-France. Découvrez l’iPad Booth et ses options de personnalisation.",
   },
   "/paris/": {
-    title: "Location Photobooth Paris — 400 € / 5 h | MySelfieBooth",
-    description: "Photobooth à Paris : formule 5 h à 400 €, tirages personnalisés et galerie. Miroir, 360 et Vogue Booth disponibles. Installation et déplacement sur devis.",
+    title: "Location de photobooth dans Paris | Lieux et installation",
+    description: "Louez un photobooth à Paris pour un mariage ou un événement d’entreprise. Découvrez les formats et préparez la livraison, les accès et l’installation.",
   },
   "/evenements/mariages/": {
     title: "Location Photobooth Mariage Paris & IDF | MySelfieBooth",
-    description: "Des photos et tirages personnalisés pour votre mariage à Paris et en Île-de-France. Photobooth 5 h à 400 €, miroir, Vogue et livre d’or audio sur devis.",
+    description: "Des photos et tirages personnalisés pour votre mariage à Paris et en Île-de-France. Comparez la borne photo, le miroir, le Vogue Booth et le livre d’or audio.",
   },
   "/evenements/corporates/": {
     title: "Photobooth Entreprise Paris | Soirée, salon & séminaire",

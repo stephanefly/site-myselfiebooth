@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-const routes = ["", "prestations/photobooth", "prestations/miroirbooth", "prestations/videobooth", "prestations/voguebooth", "options/phonebooth", "prestations", "paris", "location-photobooth/seine-et-marne"];
+const routes = ["", "prestations/photobooth", "prestations/miroirbooth", "prestations/videobooth", "prestations/voguebooth", "options/phonebooth", "prestations", "paris", "location-photobooth/seine-et-marne", "evenements/corporates", "contact", "blog/comparer-les-animations-photobooth", "prestations/packvip"];
 const decode = text => text.replaceAll("&#x27;", "'").replaceAll("&#39;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&").replaceAll("<!-- -->", "");
 for (const route of routes) {
   const html = await readFile(path.join("out", route, "index.html"), "utf8");
@@ -13,15 +13,32 @@ for (const route of routes) {
   const schemas = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   // Navigation disclosures are not FAQ questions.
   const faqHtml = html.replace(/<details\b[^>]*\bdata-navigation-disclosure(?:="[^"]*")?[^>]*>[\s\S]*?<\/details>/g, "");
-  const summaries = [...faqHtml.matchAll(/<summary[^>]*>(.*?)<\/summary>/g)].map(m => decode(m[1].replace(/<[^>]*>/g, "")));
+  const summaries = [...faqHtml.matchAll(/<summary[^>]*>(.*?)<\/summary>/g)].map(m => decode(m[1].replace(/<span aria-hidden="true">[^<]*<\/span>/g, "").replace(/<[^>]*>/g, "")));
   for (const schema of schemas.filter(s => s['@type'] === 'FAQPage')) {
     assert.deepEqual(schema.mainEntity.map(q => q.name), summaries, `FAQ markup must match visible questions: /${route}`);
   }
   if (route === 'prestations/photobooth') {
     const service = schemas.find(s => s['@type'] === 'Service');
-    assert.equal(service.offers.price, '400');
-    assert.ok(html.includes('400 € pour 5 h'));
-    assert.ok(!html.includes('350 €') && !html.includes('450 €'));
+    assert.ok(service, "The machine keeps its Service schema");
+    assert.equal(service.offers, undefined, "A machine alone must not publish a price in its schema");
+  }
+  if (["", "prestations", "evenements/corporates"].includes(route)) {
+    assert.match(html, /href="\/contact\/#formulaire-devis"/, `Quote form link on /${route}`);
+  }
+  if (route === "contact") {
+    assert.match(html, /id="formulaire-devis"/, "Quote form anchor exists");
+  }
+  if (route === "prestations/packvip") {
+    const service = schemas.find(s => s["@type"] === "Service");
+    assert.equal(service?.offers?.price, "750");
+    assert.match(html, /750\s*€/);
+  }
+  if (route === "prestations") {
+    const machines = html.split('<section id="machines"')[1]?.split('<section id="packs"')[0];
+    const packs = html.split('<section id="packs"')[1]?.split('<section id="options"')[0];
+    assert.ok(machines && packs, "Catalog must contain machine and pack sections");
+    assert.doesNotMatch(machines, /\d\s*€/);
+    assert.match(packs, /600(?:<!-- -->)?\s*€/);
   }
   if (route === '') {
     const heroVideo = html.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0];
@@ -32,4 +49,4 @@ for (const route of routes) {
     assert.match(heroVideo, /<source[^>]+src="\/videos\/PUB_2024\.mp4(?:\?[^"\s]*)?"/, 'Load the hero video for automatic playback');
   }
 }
-console.log(`Experience check OK: ${routes.length} key pages, unique IDs, one breadcrumb, visible FAQ/schema parity and Photobooth 400 € / 5 h.`);
+console.log(`Experience check OK: ${routes.length} key pages, unique IDs, one breadcrumb, visible FAQ/schema parity, quote form, and price display limited to packs.`);

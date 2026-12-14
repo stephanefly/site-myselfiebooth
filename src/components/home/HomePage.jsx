@@ -23,7 +23,7 @@ function SectionIntro({ eyebrow, title }) {
 }
 
 function QuoteButton({ className = "home-button home-button-primary" }) {
-  return <a className={className} href={siteConfig.quoteUrl} data-event="cta_quote_click" data-event-label="Accueil devis">{siteConfig.primaryCtaLabel}</a>;
+  return <a className={className} href={siteConfig.quoteFormUrl} data-event="cta_quote_click" data-event-label="Accueil devis">{siteConfig.primaryCtaLabel}</a>;
 }
 
 const featuredServices = services.filter((service) =>
@@ -73,7 +73,7 @@ export default function HomePage() {
         <div className="home-showcase-content">
           <div className="home-showcase-copy">
             <p className="home-showcase-eyebrow">Photobooth · Miroir · 360° · Vogue</p>
-            <h1 id="home-showcase-title">Une animation photo pour chaque événement.</h1>
+            <h1 id="home-showcase-title">Location de photobooth à Paris et en Île-de-France</h1>
             <p className="home-showcase-lead">Vos invités posent, sourient et repartent avec leurs souvenirs. Nos machines et nos options donnent vie à votre événement, à Paris et en Île-de-France.</p>
             <div className="home-showcase-actions">
               <QuoteButton className="home-showcase-primary" />
@@ -149,7 +149,7 @@ export default function HomePage() {
                   <span className="home-eyebrow">{service.tag}</span>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
-                  <div className="home-service-footer"><strong>{service.price}</strong><a href={service.href}>{service.linkLabel}</a></div>
+                  <div className="home-service-footer"><a href={service.href}>{service.linkLabel}</a></div>
                 </div>
               </article>
             ))}
@@ -205,19 +205,19 @@ export default function HomePage() {
             ))}
           </div>
           <p className="visual-note">Inspirations pour composer votre événement.</p>
-          <div className="home-centered-action"><a href="/prix-photobooth-ile-de-france-2026/" className="home-button home-button-secondary-dark">Comparer les prix Photobooth en 2026</a></div>
+          <div className="home-centered-action"><a href="/prestations/#comparatif" className="home-button home-button-secondary-dark">Comparer les animations photo et vidéo</a></div>
         </div>
       </section>
 
       <section className="home-booking-band" data-reveal>
         <div className="home-container home-booking-band-inner">
-          <div className="home-booking-heading"><p className="home-eyebrow">Devis clair</p><h2>Votre date, votre lieu, votre formule.</h2></div>
+          <div className="home-booking-heading"><p className="home-eyebrow">Demande de devis</p><h2>Notre formulaire de devis photobooth</h2></div>
           <ol className="home-booking-steps">
-            <li><strong>1. Date et lieu</strong><span>Indiquez où et quand.</span></li>
-            <li><strong>2. Machines et options</strong><span>Composez votre expérience.</span></li>
-            <li><strong>3. Proposition confirmée</strong><span>Recevez la formule et le tarif.</span></li>
+            <li><strong>1. Votre événement</strong><span>Indiquez la date et la ville si vous les connaissez.</span></li>
+            <li><strong>2. Vos envies</strong><span>Précisez le type d’événement et l’animation qui vous intéresse.</span></li>
+            <li><strong>3. Votre proposition</strong><span>Nous revenons vers vous par e-mail pour vérifier la disponibilité et adapter la formule.</span></li>
           </ol>
-          <QuoteButton />
+          <a className="home-button home-button-primary" href={siteConfig.quoteFormUrl} data-event="click_devis">Ouvrir le formulaire de devis</a>
         </div>
       </section>
 

@@ -20,11 +20,8 @@ export const machines = [
     participants: "Petits et moyens groupes",
     space: "Espace photo stable, decor ou fond recommande",
     attendant: "Inclus",
-    personalization: "Template photo sur mesure créé par notre designer avec une IA spécialisée, inclus dans le tarif",
+    personalization: "Template photo sur mesure créé par notre designer avec une IA spécialisée, inclus dans la prestation",
     sharing: "Photos numeriques et galerie web apres l'evenement",
-    price: "400 € pour 5 h",
-    priceFrom: 400,
-    catalogPrice: "5 h : 400 €",
     bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Photobooth",
     includes: [
       "Impressions illimitées selon la formule",
@@ -75,11 +72,8 @@ export const machines = [
     participants: "Du duo au groupe",
     space: "Espace stable devant le miroir",
     attendant: "Inclus",
-    personalization: "Template photo sur mesure créé par notre designer avec une IA spécialisée, inclus dans le tarif",
+    personalization: "Template photo sur mesure créé par notre designer avec une IA spécialisée, inclus dans la prestation",
     sharing: "Photos numeriques et galerie web",
-    price: "À partir de 450 euros",
-    priceFrom: 450,
-    catalogPrice: "3 h : 450 € · 5 h : 500 €",
     bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Miroirbooth",
     includes: [
       "Impressions illimitées selon la formule",
@@ -127,9 +121,6 @@ export const machines = [
     attendant: "Inclus",
     personalization: "Habillage video personnalise",
     sharing: "Videos partageables et galerie web",
-    price: "À partir de 400 euros",
-    priceFrom: 400,
-    catalogPrice: "3 h : 400 € · 5 h : 450 €",
     bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=360Booth",
     includes: [
       "Vidéos 4K illimitées",
@@ -177,9 +168,6 @@ export const machines = [
     attendant: "Oui",
     personalization: "Habillage video personnalise",
     sharing: "Videos et galerie web",
-    price: "À partir de 400 euros",
-    priceFrom: 400,
-    catalogPrice: "3 h : 400 € · 5 h : 450 €",
     bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=360Airbooth",
     includes: [
       "Vidéos 4K illimitées",
@@ -220,9 +208,6 @@ export const machines = [
     attendant: "Selon formule",
     personalization: "Visuel personnalise",
     sharing: "Photos numeriques et galerie web",
-    price: "À partir de 250 euros",
-    priceFrom: 250,
-    catalogPrice: "24 à 48 h : 250 €",
     bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Ipadbooth",
     includes: [
       "Montage rapide",
@@ -259,9 +244,6 @@ export const machines = [
     attendant: "Selon formule",
     personalization: "Visuel et decor personnalisables",
     sharing: "Photos et options de tirage selon formule",
-    price: "À partir de 550 euros",
-    priceFrom: 550,
-    catalogPrice: "5 h : 550 €",
     bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Voguebooth",
     includes: [
       "Livraison et installation",
@@ -301,7 +283,6 @@ export const machines = [
     attendant: "Equipe adaptee",
     personalization: "Photo et video personnalisees",
     sharing: "Galerie web photo et video",
-    price: "À partir de 750 euros",
     priceFrom: 750,
     catalogPrice: "5 h : 750 €",
     bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Miroirbooth,360Booth",
@@ -340,7 +321,6 @@ export const machines = [
     attendant: "Equipe adaptee",
     personalization: "Parcours sur mesure",
     sharing: "Selon machines et options",
-    catalogPrice: "Sur devis",
     bookingUrl: siteConfig.contactUrl,
     includes: [
       "Réduction selon le combo",
@@ -359,7 +339,7 @@ export const machines = [
 ];
 
 export const options = [
-  { name: "Panneaux photo XXL", image: "/images/editorial-ai/panneaux-xxl-duo.webp?v=20261102-cinema", href: "/options/panneaux-xxl/", text: "Portraits grand format, prénoms et date sur panneaux blancs de 2 × 1 m. De 1 à 6 panneaux, dès 150 €." },
+  { name: "Panneaux photo XXL", image: "/images/editorial-ai/panneaux-xxl-duo.webp?v=20261102-cinema", href: "/options/panneaux-xxl/", text: "Portraits grand format, prénoms et date sur panneaux blancs de 2 × 1 m. De 1 à 6 panneaux." },
   { name: "Mur floral", image: "/images/decoration-voguebooth.webp", text: "Décor photo premium pour un rendu plus élégant." },
   { name: "Phonebooth audio", image: "/images/phonebooth.webp", href: "/options/phonebooth", text: "Téléphone livre d'or rétro qui enregistre les messages vocaux." },
   { name: "Porte-clés photo", image: "/images/option-portecle.webp", text: "Tirage personnalisé placé dans un porte-clés souvenir." },

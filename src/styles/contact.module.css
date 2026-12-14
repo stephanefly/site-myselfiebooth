@@ -22,7 +22,7 @@
 .quote p { margin: 0; color: #625d54; font-size: .9rem; line-height: 1.6; }
 .quote a { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 44px; padding: 10px 18px; border: 1px solid #b5a78e; border-radius: 999px; color: #302c25; font-size: .88rem; font-weight: 600; text-decoration: none; }
 .quote a:hover { background: #ebe4d7; border-color: #806231; }
-.panel { min-width: 0; padding: 30px; border: 1px solid #e4ddcf; border-radius: 22px; background: #fff; box-shadow: 0 12px 40px #302c2505; }
+.panel { scroll-margin-top: 110px; min-width: 0; padding: 30px; border: 1px solid #e4ddcf; border-radius: 22px; background: #fff; box-shadow: 0 12px 40px #302c2505; }
 .panel h2 { margin: 0 0 8px; color: #25231f; font-size: 1.55rem; line-height: 1.25; letter-spacing: -.025em; }
 .hint { margin: 0 0 24px; color: #625d54; font-size: .85rem; line-height: 1.6; }
 .fields { display: grid; gap: 18px; min-width: 0; margin: 0; padding: 0; border: 0; }

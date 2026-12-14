@@ -46,8 +46,8 @@ function buildFaq(location) {
       answer: "Ils dépendent du lieu exact, de la date, des horaires, du matériel mobilisé et des contraintes d'accès. Ils sont indiqués dans la proposition avant validation afin d'éviter les surprises.",
     },
     {
-      question: `Quel budget prévoir pour un photobooth ${place} ?`,
-      answer: "La formule Photobooth est à 400 € pour 5 heures. Le montant final dépend de la machine, de la durée, du lieu, des impressions, du niveau de personnalisation et des options ajoutées. Le devis détaille ces éléments avant réservation.",
+      question: `Comment demander un devis pour un photobooth ${place} ?`,
+      answer: "Indiquez votre date, votre lieu et le type d’animation recherché. Le devis confirme la disponibilité, les horaires, le nombre de tirages et les conditions d’installation.",
     },
     {
       question: `De combien d'espace a besoin un photobooth ${place} ?`,
@@ -106,7 +106,7 @@ function buildPage(location) {
     illustration: photoForArea(location.slug),
     image: "/images/ai-from-real/hero-photobooth-reception.webp",
     imageAlt: `Photobooth MySelfieBooth pour événement ${place}`,
-    highlights: ["Photobooth : 400 € / 5 h", "360 & Vogue Booth", "Déplacement sur devis"],
+    highlights: ["Tirages personnalisés", "360 & Vogue Booth", "Installation à valider selon le lieu"],
     proof: trustSignals,
     breadcrumbs,
     gallery: [
@@ -188,15 +188,15 @@ function buildPage(location) {
           },
           {
             title: "Événement privé",
-            text: "Anniversaire, baptême ou soirée : le format est ajusté au lieu, au budget et au niveau d'accompagnement souhaité.",
+            text: "Anniversaire, baptême ou soirée : le format est ajusté au lieu et au niveau d'accompagnement souhaité.",
           },
         ],
       },
       {
         anchor: "tarifs-devis",
-        eyebrow: "Tarifs & devis",
-        title: `Combien coûte une location de photobooth ${place} ?`,
-        text: `La formule Photobooth est à 400 € pour 5 heures. Le prix final ne dépend pas seulement de la commune. Pour une prestation ${place}, nous regardons la machine choisie, la durée, les impressions, le niveau de personnalisation, les horaires, les accès et le déplacement. L'objectif est de proposer une formule adaptée au besoin réel plutôt qu'un forfait surdimensionné.`,
+        eyebrow: "Préparer votre demande",
+        title: `Comment préparer une location de photobooth ${place} ?`,
+        text: `Pour une prestation ${place}, indiquez la date, le lieu, les horaires et le type de souvenir recherché. Ces éléments nous aident à choisir la machine et à préparer les tirages, la personnalisation, les accès et le montage.`,
         cards: [
           {
             title: "Machine choisie",
@@ -344,9 +344,8 @@ function buildPage(location) {
       { label: "Location Photobooth", href: "/prestations/photobooth/" },
       { label: "Photobooth pour entreprise", href: "/evenements/corporates/" },
       { label: "Photobooth pour mariage", href: "/evenements/mariages/" },
-      { label: "Animations pour entreprises", href: "/evenements/corporates/" },
-      { label: "Prix Photobooth en Île-de-France", href: "/prix-photobooth-ile-de-france-2026/" },
-      { label: "Guide prix location Photobooth", href: "/blog/prix-location-photobooth/" },
+      { label: "Comparer les animations", href: "/prestations/#comparatif" },
+      { label: "Guide pour choisir un photobooth", href: "/blog/comparer-les-animations-photobooth/" },
       { label: "Guide espace et installation", href: "/blog/espace-installation-photobooth/" },
     ],
     finalEyebrow: location.name,
@@ -366,7 +365,7 @@ function buildPage(location) {
     },
     meta: {
       title,
-      description: `Photobooth ${place} : 400 € / 5 h. Tirages personnalisés pour mariage et entreprise. Déplacement et options sur devis.`,
+      description: `Location de photobooth ${place} pour mariage et entreprise. Tirages personnalisés, vidéo 360 et conseils pour l’installation selon votre lieu.`,
       ogTitle: `Location Photobooth ${place} | MySelfieBooth`,
       ogDescription: description,
       ogImage: "/images/ai-from-real/hero-photobooth-reception.webp",

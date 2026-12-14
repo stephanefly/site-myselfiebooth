@@ -18,7 +18,7 @@ export default function LocalAreaPage({ page, area }) {
   const canonicalPath = page.meta.ogUrl?.replace(siteConfig.baseUrl, "");
   const seo = pageSeo[canonicalPath];
   const faqs = [
-    { question: "Quel budget prévoir ?", answer: ["lyon", "rouen"].includes(area.slug) ? "Le prix dépend du lieu, de la durée et de l’animation. Demandez un devis avec les frais de déplacement." : "Photobooth : 400 € pour 5 h. Déplacement et options confirmés sur devis." },
+    { question: "Comment demander un devis ?", answer: "Indiquez la date, la commune et l’animation envisagée. Nous vérifions la disponibilité, les accès et les conditions d’installation." },
     { question: "Livrez-vous dans mon secteur ?", answer: "Les demandes sont étudiées selon la date et l’adresse. Déplacement et installation sont confirmés sur devis." },
     { question: "Que faut-il prévoir ?", answer: "Un emplacement dégagé, une prise électrique et les consignes d’accès du lieu. Nous validons l’espace avec vous." },
   ];

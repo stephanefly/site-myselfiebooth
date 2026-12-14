@@ -2,7 +2,7 @@ export const contactRecipient = "contact@myselfiebooth-paris.fr";
 export const contactEndpoint = "https://api.web3forms.com/submit";
 // Public form identifier supplied by the mailbox owner; safe for client-side use.
 export const contactAccessKey = "1f48aaf7-e12e-4ee3-bd77-5ee53b52c792";
-export const contactSubject = "Nouveau message depuis le site MySelfieBooth";
+export const contactSubject = "Nouvelle demande de devis depuis MySelfieBooth";
 export const contactThanksUrl = "https://myselfiebooth-paris.fr/contact/merci/";
 
 export async function sendContact(formData, { fetchImpl = fetch, signal } = {}) {

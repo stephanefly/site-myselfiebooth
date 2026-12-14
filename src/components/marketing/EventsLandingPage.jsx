@@ -51,7 +51,6 @@ const machines = [
     image: "/images/event-archive/anogini-photobooth-01.webp",
     alt: "Photobooth installé dans une réception fleurie",
     href: "/prestations/photobooth/",
-    price: "400 € · 5 h",
   },
   {
     title: "Miroirbooth",
@@ -247,14 +246,14 @@ export default function EventsLandingPage() {
                     <span>{item.tag}</span>
                   </div>
                   <div className="events-machine-copy">
-                    <div className="events-machine-title"><h3>{item.title}</h3>{item.price && <strong>{item.price}</strong>}</div>
+                    <div className="events-machine-title"><h3>{item.title}</h3></div>
                     <p>{item.text}</p>
                     <span className="events-card-link">Découvrir <span aria-hidden="true">↗</span></span>
                   </div>
                 </a>
               ))}
             </div>
-            <p className="events-machine-footnote">Le Photobooth est proposé à 400 € pour 5 h. Les autres formats sont chiffrés selon la durée et la configuration.</p>
+            <p className="events-machine-footnote">Le formulaire de devis permet de préciser la date, le lieu et l’animation souhaitée.</p>
           </div>
         </section>
 

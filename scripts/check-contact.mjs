@@ -7,6 +7,11 @@ const form = html.match(/<form\b[^>]*>[\s\S]*?<\/form>/)?.[0];
 assert.ok(form, "Export must include the contact form");
 assert.ok(form.includes(`action="${contactEndpoint}"`));
 assert.match(form, /method="post"/);
+assert.match(html, /id="formulaire-devis"/);
+for (const name of ["company", "city", "event_date", "phone"]) {
+  const field = form.match(new RegExp(`<input\\b[^>]*name="${name}"[^>]*>`))?.[0];
+  assert.ok(field && !field.includes("required"), `${name} must be optional`);
+}
 for (const name of ["name", "email", "message"]) {
   const field = form.match(new RegExp(`<(?:input|textarea)\\b[^>]*name="${name}"[^>]*>`))?.[0];
   assert.ok(field?.includes("required"), `${name} must be required`);
@@ -26,6 +31,7 @@ const data = new FormData();
 data.set("name", "Test");
 data.set("email", "visitor@example.com");
 data.set("message", "Une question sur un événement.");
+data.set("company", "Agence Test");
 data.set("redirect", contactThanksUrl);
 let calls = 0;
 await sendContact(data, { fetchImpl: async (url, options) => {
@@ -35,6 +41,7 @@ await sendContact(data, { fetchImpl: async (url, options) => {
   assert.equal(payload.access_key, contactAccessKey);
   assert.equal(payload.email, "visitor@example.com");
   assert.equal(payload.message, data.get("message"));
+  assert.equal(payload.company, data.get("company"));
   assert.ok(!("redirect" in payload));
   return { ok: true, json: async () => ({ success: true }) };
 } });

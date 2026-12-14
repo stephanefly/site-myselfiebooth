@@ -37,13 +37,12 @@ const navigation = [
   { label: "Entreprises", href: "/evenements/corporates/" },
   { label: "Réalisations", href: "/realisations/" },
   {
-    id: "tarifs",
-    label: "Tarifs & Packs",
+    id: "packs-options",
+    label: "Packs & options",
     caption: "Composez votre événement",
     links: [
       { label: "Nos packs", href: "/prestations/#packs" },
       { label: "Nos options", href: "/prestations/#options" },
-      { label: "Tarifs détaillés", href: siteConfig.ratesUrl, external: true },
     ],
   },
   {
@@ -390,7 +389,7 @@ export default function Navbar() {
         </div>
         <a
           className={styles.cta}
-          href={siteConfig.quoteUrl}
+          href={siteConfig.quoteFormUrl}
           onClick={closeAll}
           data-event="cta_quote_click"
         >

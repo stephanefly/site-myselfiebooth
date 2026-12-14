@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { access, readFile, stat } from "node:fs/promises";
 
 // Guard commercial distinctions as well as the exported SEO and lazy media.
-const offers = {
-  photobooth: [400, "400 € pour 5 h", "Photobooth"],
-  miroirbooth: [450, "450 € pour 3 h", "Miroirbooth"],
-  videobooth: [400, "400 € pour 3 h", "360Booth"],
-  air360booth: [400, "400 € pour 3 h", "360Airbooth"],
-  voguebooth: [500, "500 € pour 5 h", "Voguebooth"],
-  ipadbooth: [250, "250 € pour 24 à 48 h", "Ipadbooth"],
+const bookingValues = {
+  photobooth: "Photobooth",
+  miroirbooth: "Miroirbooth",
+  videobooth: "360Booth",
+  air360booth: "360Airbooth",
+  voguebooth: "Voguebooth",
+  ipadbooth: "Ipadbooth",
 };
 const decode = (s) =>
   s
@@ -18,7 +18,7 @@ const decode = (s) =>
     .replaceAll("<!-- -->", "");
 const heroSources = new Set();
 
-for (const [key, [price, label, booking]] of Object.entries(offers)) {
+for (const [key, booking] of Object.entries(bookingValues)) {
   const html = await readFile(`out/prestations/${key}/index.html`, "utf8");
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
   assert.equal([...main.matchAll(/<h1\b/g)].length, 1, `${key}: one H1`);
@@ -26,7 +26,7 @@ for (const [key, [price, label, booking]] of Object.entries(offers)) {
     html.includes(`href="https://myselfiebooth-paris.fr/prestations/${key}/"`),
     `${key}: canonical`,
   );
-  assert.ok(main.includes(label), `${key}: advertised duration and price`);
+  assert.doesNotMatch(html, /\d\s*€|priceCurrency/, `${key}: no individual price`);
   assert.ok(
     main.includes(`?prestations=${booking}`),
     `${key}: selected machine in quote link`,
@@ -54,7 +54,7 @@ for (const [key, [price, label, booking]] of Object.entries(offers)) {
     `${key}: one gallery including personalization`,
   );
   assert.equal(
-    [...main.matchAll(/<section\b/g)].length,
+    [...main.matchAll(/<section\b(?![^>]*aria-labelledby="template-personalization-title")/g)].length,
     3,
     `${key}: three main sections only`,
   );
@@ -111,11 +111,8 @@ for (const [key, [price, label, booking]] of Object.entries(offers)) {
       /<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/g,
     ),
   ].map((m) => JSON.parse(m[1]));
-  assert.equal(
-    schemas.find((s) => s["@type"] === "Service").offers.price,
-    String(price),
-    `${key}: catalogue price in schema`,
-  );
+  const service = schemas.find((s) => s["@type"] === "Service");
+  assert.ok(service && !service.offers, `${key}: Service schema without offers`);
   const questions = [...main.matchAll(/<summary[^>]*>(.*?)<\/summary>/g)].map(
     (m) => decode(m[1].replace(/<[^>]*>/g, "")),
   );
@@ -136,11 +133,6 @@ for (const [key, [price, label, booking]] of Object.entries(offers)) {
       main,
       /Photographe, impressions et décoration additionnelle en option/,
       "Vogue: optional photography is explicit",
-    );
-    assert.match(
-      main,
-      /900 € HT/,
-      "Vogue: preserve existing corporate starting price",
     );
   }
   if (["videobooth", "air360booth"].includes(key))

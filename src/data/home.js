@@ -42,13 +42,6 @@ const homeOptionImages = {
   "Décoration Vogue Booth": "/images/decoration-voguebooth.webp",
 };
 
-const publicServicePrices = {
-  photobooth: "400 € pour 5 h",
-  miroirbooth: "À partir de 450 euros",
-  videobooth: "À partir de 400 euros",
-  voguebooth: "À partir de 550 euros",
-};
-
 export const selectorNeeds = catalogSelectorNeeds.map((item) => ({
   ...item,
   image: homeSelectorImages[item.need] || item.image,
@@ -62,7 +55,6 @@ export const services = machines.map((machine) => ({
   image: machine.image,
   href: machine.href,
   linkLabel: `Découvrir ${machine.name}`,
-  price: publicServicePrices[machine.key] || machine.price || "Sur devis",
 }));
 
 export const featuredPacks = servicePacks.map((pack) => ({
@@ -332,7 +324,7 @@ export const faqs = [
       "Le plus tôt possible pour les week-ends et la saison des mariages. Nous vérifions néanmoins chaque demande, y compris à court délai.",
   },
   {
-    question: "Comment obtenir un prix fiable ?",
+    question: "Comment demander un devis personnalisé ?",
     answer:
       "Indiquez la date, le lieu, la durée, le nombre d'invités et le résultat souhaité. Nous pouvons alors proposer une formule claire sans options inutiles.",
   },

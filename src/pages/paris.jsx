@@ -38,7 +38,7 @@ const parisPage = {
     { label: "Photobooth en Essonne (91)", href: "/location-photobooth/essonne/" },
     { label: "Photobooth dans les Hauts-de-Seine (92)", href: "/location-photobooth/hauts-de-seine/" },
     { label: "Voir la location Photobooth", href: "/prestations/photobooth/" },
-    { label: "Comprendre le prix d'une location Photobooth", href: "/blog/prix-location-photobooth/" },
+    { label: "Comparer les formats de photobooth", href: "/blog/comparer-les-animations-photobooth/" },
     { label: "Photobooth pour entreprise", href: "/evenements/corporates/" },
     { label: "Photobooth pour mariage", href: "/evenements/mariages/" },
     ...(basePage.relatedLinks || []),

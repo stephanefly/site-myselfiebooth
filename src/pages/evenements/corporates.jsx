@@ -10,7 +10,7 @@ import {
   gallery,
   packages,
   faq,
-  contactUrl,
+  quoteFormUrl,
 } from "../../components/corporate/content";
 import styles from "../../components/corporate/Corporate.module.css";
 
@@ -37,9 +37,9 @@ const cabins = [
   },
 ];
 const meta = {
-  title: "Photobooth Corporate Paris & Cabine Sur Mesure | MySelfieBooth",
+  title: "Photobooth entreprise à Paris | Séminaire, salon et soirée",
   description:
-    "Photobooth personnalisé entreprise à Paris : habillage de marque, VogueBooth, vidéo 360 et cabines photo sur mesure. Créons votre expérience corporate sur devis.",
+    "Louez un photobooth pour votre entreprise à Paris : tirages au logo, vidéo 360 et Vogue Booth pour salons, séminaires et lancements. Demandez un devis.",
   ogUrl: "/evenements/corporates/",
   ogImage: `${heroMedia}1440.webp`,
   ogImageAlt:
@@ -81,14 +81,14 @@ function Arrow() {
   );
 }
 function Quote({
-  children = "Créer mon expérience sur mesure",
+  children = "Demander un devis entreprise",
   secondary = false,
 }) {
   return (
     <a
-      href={contactUrl}
+      href={quoteFormUrl}
       className={`${styles.button} ${secondary ? styles.outline : ""}`}
-      data-event="contact_click"
+      data-event="cta_quote_click"
     >
       {children}
       <Arrow />
@@ -337,12 +337,12 @@ export default function Corporates() {
               MYSELFIEBOOTH · BRAND EXPERIENCES · PARIS
             </p>
             <h1 id="corporate-title">
-              Photobooth Corporate &amp; Expériences Photo <em>Sur Mesure</em>
+              Photobooth pour entreprise <em>à Paris</em>
             </h1>
             <p className={styles.heroLead}>
-              Transformez vos événements professionnels en expériences de marque
-              mémorables. Photobooths personnalisés, cabines photo sur mesure et
-              dispositifs immersifs aux couleurs de votre entreprise.
+              Animez votre séminaire, salon ou lancement en Île-de-France avec
+              un photobooth aux couleurs de votre marque, des tirages avec votre
+              logo ou des vidéos 360.
             </p>
             <div className={styles.actions}>
               <Quote />
@@ -806,8 +806,9 @@ export default function Corporates() {
               Imaginons ensemble votre prochaine <em>expérience de marque.</em>
             </h2>
             <p>
-              Une date, un lieu, une intention. Partagez votre brief et donnons
-              forme à une expérience qui vous ressemble.
+              Indiquez le nom de votre entreprise, le type d’événement et
+              l’animation souhaitée dans le formulaire. Nous vous répondons par
+              e-mail pour préparer votre proposition.
             </p>
             <Quote>Obtenir une proposition sur mesure</Quote>
           </div>

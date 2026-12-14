@@ -232,7 +232,6 @@ export default function EventPage({ eventKey }) {
                       <h3>{machine.name}</h3>
                       <p>{item.text}</p>
                       <p className={styles.machineNote}>{item.note}</p>
-                      <p className={styles.price}>{machine.catalogPrice}</p>
                       <a className={styles.textLink} href={`${machine.href}/`}>
                         Voir cette animation <Arrow />
                       </a>

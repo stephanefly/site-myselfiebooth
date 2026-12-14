@@ -13,61 +13,6 @@ function withSeoUpdate(article, changes) {
   };
 }
 
-function optimizePriceArticle(article) {
-  return withSeoUpdate(article, {
-    title: "Prix location photobooth : tarifs 2026",
-    seoTitle: "Prix Photobooth 2026 : tarifs & comparatif",
-    excerpt:
-      "Photobooth, Miroirbooth, 360 Booth ou Vogue Booth : comparez les tarifs de départ et les éléments qui font varier le prix final.",
-    metaDescription:
-      "Prix d'une location de photobooth : Photobooth 400 € / 5 h, 360 Booth dès 400 €, Miroirbooth dès 450 € et Vogue Booth dès 500 €. Comparez les tarifs.",
-    takeaways: [
-      "Photobooth : 400 € pour 5 h.",
-      "360 Booth : dès 400 €. Vogue Booth : dès 500 €.",
-      "Miroirbooth : à partir de 450 €.",
-    ],
-    sections: [
-      {
-        title: "Quels sont les tarifs de location chez MySelfieBooth ?",
-        paragraphs: [
-          "Le prix dépend d'abord de la machine choisie. Les tarifs de départ permettent de comparer les formats avant de préciser la durée, le lieu et les options dans le devis.",
-        ],
-        bullets: [
-          "Photobooth : 400 € pour 5 h.",
-          "360 Booth : à partir de 400 €.",
-          "Vogue Booth : à partir de 500 €.",
-          "Miroirbooth : à partir de 450 €.",
-        ],
-      },
-      ...article.sections,
-    ],
-    faqs: [
-      {
-        question: "Quel est le prix d'une location de photobooth ?",
-        answer:
-          "Chez MySelfieBooth, le Photobooth est proposé à 400 € pour 5 h. Le tarif final dépend de la durée, du lieu, des impressions et des options choisies.",
-      },
-      {
-        question: "Combien coûte un Miroirbooth ?",
-        answer:
-          "Le Miroirbooth démarre à 450 €. Le devis précise ensuite la durée, le déplacement, les impressions et les options éventuelles.",
-      },
-      {
-        question: "Quel est le prix d'un 360 Booth ?",
-        answer:
-          "Le 360 Booth démarre à 400 €. Le tarif varie ensuite selon la durée, le lieu, le décor et les options vidéo.",
-      },
-      ...(article.faqs || []),
-    ],
-    relatedLinks: [
-      { label: "Voir la location Photobooth", href: "/prestations/photobooth/" },
-      { label: "Comparer toutes les animations", href: "/prestations/" },
-      { label: "Demander un devis", href: "https://reservation.myselfiebooth-paris.fr/" },
-      ...(article.relatedLinks || []),
-    ],
-  });
-}
-
 function optimizeEnterpriseArticle(article) {
   return withSeoUpdate(article, {
     title: "Photobooth entreprise : animation, logo & branding",
@@ -218,7 +163,7 @@ function optimizeWeddingArticle(article) {
     relatedLinks: [
       { label: "Voir les animations mariage", href: "/evenements/mariages/" },
       { label: "Location Photobooth", href: "/prestations/photobooth/" },
-      { label: "Prix d'une location Photobooth", href: "/blog/prix-location-photobooth/" },
+      { label: "Comparer les formats de photobooth", href: "/blog/comparer-les-animations-photobooth/" },
       ...(article.relatedLinks || []),
     ],
   });
@@ -282,7 +227,7 @@ function optimizeDurationArticle(article) {
     ],
     relatedLinks: [
       { label: "Location Photobooth", href: "/prestations/photobooth/" },
-      { label: "Prix location Photobooth", href: "/blog/prix-location-photobooth/" },
+      { label: "Comparer les formats de photobooth", href: "/blog/comparer-les-animations-photobooth/" },
       ...(article.relatedLinks || []),
     ],
   });
@@ -370,7 +315,6 @@ function applySearchConsoleOverrides(article) {
   }
 
   const optimizers = {
-    "prix-location-photobooth": optimizePriceArticle,
     "animation-photobooth-entreprise": optimizeEnterpriseArticle,
     "photobooth-salon-seminaire": optimizeSalonSeminaireArticle,
     "choisir-photobooth-mariage": optimizeWeddingArticle,

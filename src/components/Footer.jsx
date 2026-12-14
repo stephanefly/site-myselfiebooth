@@ -9,7 +9,7 @@ const linkGroups = [
     links: [
       { label: "Les machines et les packs", href: "/prestations/" },
       { label: "Nos réalisations", href: "/realisations/" },
-      { label: "Les tarifs détaillés", href: siteConfig.ratesUrl },
+      { label: "Le formulaire de devis", href: siteConfig.quoteFormUrl },
       { label: "Notre équipe", href: "/a-propos/" },
       { label: "Les conseils du blog", href: "/blog/" },
     ],
