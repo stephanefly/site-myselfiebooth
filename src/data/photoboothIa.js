@@ -4,14 +4,13 @@ export const photoboothIa = {
   href: "/photobooth-ia",
   image: "/images/editorial-ai/photobooth-ia-couverture-900.webp",
   alt: "Illustration IA d’un même portrait en tenue de soirée et en aventurière de science-fiction",
-  videoHref: "/photobooth-ia/#demonstration",
   bookingUrl: "/contact/?prestations=photobooth-ia#formulaire-devis",
-  short: "De leur photo à un portrait de manga, de cinéma ou de fantasy. Vos invités choisissent leur univers parmi les styles préparés pour l’événement.",
+  short: "Vos invités posent et se découvrent dans l’univers de leur choix.",
 };
 
 export const photoboothIaVideo = {
   title: "Le Photobooth IA MySelfieBooth en action",
-  poster: "/images/photobooth-ia/photobooth-ia-video.webp",
+  poster: "/images/photobooth-ia/photobooth-ia-video-univers.webp",
   webm: "/videos/photobooth-ia-demonstration.webm",
   mp4: "/videos/photobooth-ia-demonstration.mp4",
 };

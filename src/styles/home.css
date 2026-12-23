@@ -1314,13 +1314,7 @@
   text-decoration: none;
 }
 
-.home-service-footer:has(a + a) {
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 6px 16px;
-}
-
-.home-service-footer:has(a + a) a {
+.home-service-footer a[href="/photobooth-ia"] {
   color: #80602c;
 }
 

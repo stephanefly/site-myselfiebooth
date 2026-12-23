@@ -60,7 +60,6 @@ function MachineCard({ machine, index }) {
         <p className="prst-machine-line">{view.line}</p><p>{view.text}</p>
         <ul className="prst-checks">{view.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
         <div className="prst-machine-bottom"><div className="prst-machine-actions"><a className="prst-button" href={machine.bookingUrl}>Choisir cette machine <Arrow /></a><a className="prst-text-link" href={`${machine.href}/`}>Découvrir en détail <Arrow /></a></div></div>
-        {machine.videoHref && <a className="prst-text-link" href={machine.videoHref}>Voir la vidéo <Arrow /></a>}
       </div>
     </article>
   );
