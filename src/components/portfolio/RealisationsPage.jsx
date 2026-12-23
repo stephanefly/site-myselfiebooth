@@ -300,6 +300,9 @@ function ShowroomContent({ showroom: manifest }) {
             <a href="/prestations/" className={styles.secondaryButton}>
               Découvrir nos prestations <Arrow />
             </a>
+            <a href="/photobooth-ia/#demonstration" className={styles.secondaryButton}>
+              Voir la démonstration du Photobooth IA <Arrow />
+            </a>
           </div>
         </div>
       </section>

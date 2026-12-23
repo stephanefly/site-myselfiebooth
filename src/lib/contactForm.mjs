@@ -8,6 +8,14 @@ export const contactThanksUrl = "https://myselfiebooth-paris.fr/contact/merci/";
 export async function sendContact(formData, { fetchImpl = fetch, signal } = {}) {
   if (formData.get("botcheck")) throw new Error("Invalid submission");
   const body = Object.fromEntries(formData);
+  const products = [];
+  for (const [field, value] of Object.entries(body)) {
+    if (field.startsWith("prestation_")) {
+      products.push(value);
+      delete body[field];
+    }
+  }
+  if (products.length) body.prestations = products.join(", ");
   // Native HTML fallback redirects; AJAX displays the result on the contact page.
   delete body.redirect;
   body.access_key = contactAccessKey;

@@ -11,6 +11,7 @@ Demande de devis : https://reservation.myselfiebooth-paris.fr/
 - Miroirbooth : https://myselfiebooth-paris.fr/prestations/miroirbooth/
 - 360 Booth : https://myselfiebooth-paris.fr/prestations/videobooth/
 - Vogue Booth : https://myselfiebooth-paris.fr/prestations/voguebooth/
+- Photobooth IA, portraits transformés avec MySelfieStudio® : https://myselfiebooth-paris.fr/photobooth-ia/
 - Air360 Booth : https://myselfiebooth-paris.fr/prestations/air360booth/
 - iPad Booth : https://myselfiebooth-paris.fr/prestations/ipadbooth/
 - Phonebooth / livre d'or audio : https://myselfiebooth-paris.fr/options/phonebooth/

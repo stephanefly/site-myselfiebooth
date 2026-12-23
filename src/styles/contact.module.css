@@ -32,6 +32,12 @@
 .fields input, .fields textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; margin-top: 8px; padding: 12px; border: 1px solid #afa695; border-radius: 8px; background: #fff; color: #25231f; font: inherit; font-size: 16px; font-weight: 400; }
 .fields textarea { resize: vertical; line-height: 1.6; }
 .fields input:focus, .fields textarea:focus { outline: 2px solid #806231; outline-offset: 2px; }
+.products { min-width: 0; margin: 0; padding: 0; border: 0; }
+.products legend { color: #302c25; font-size: .92rem; font-weight: 600; }
+.products legend span { color: #6a6258; font-size: .82rem; font-weight: 400; }
+.productChoices { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.productChoices label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.productChoices input { width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; accent-color: #806231; }
 .privacy { margin: 0; color: #625d54; font-size: .83rem; line-height: 1.6; }
 .button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 13px 22px; border: 1px solid #25231f; border-radius: 999px; background: #25231f; color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
 .button:hover { background: #493e2b; }

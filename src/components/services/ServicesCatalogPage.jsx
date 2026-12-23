@@ -1,5 +1,6 @@
 import Layout from "../Layout";
 import { machines, options, servicePacks } from "../../data/catalog";
+import { photoboothIa } from "../../data/photoboothIa";
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, siteConfig } from "../../data/site";
 
 const visualRoot = "/images/ai-from-real/prestations-2026-";
@@ -13,6 +14,16 @@ const packIllustrations = {
   "mariage-prestige": "Miroirbooth, Vogue Booth et plateau 360 avec fond LED et mur floral du Pack Mariage Prestige",
 };
 const machinePresentation = {
+  "photobooth-ia": {
+    type: "Portrait transformé par IA",
+    tag: "MySelfieStudio®",
+    line: "Un portrait dans l’univers de votre choix.",
+    text: photoboothIa.short,
+    image: photoboothIa.image,
+    alt: photoboothIa.alt,
+    facts: ["Plusieurs styles IA", "Univers de marque sur demande", "Version numérique ou imprimée selon formule"],
+    capacity: "Selon configuration",
+  },
   photobooth: { type: "Photo & impression", tag: "Le plus demandé", line: "Les sourires deviennent des souvenirs.", text: "Notre borne noir et or réunit vos invités devant l’objectif. Ils posent, personnalisent leur photo et repartent avec un tirage selon la formule choisie.", facts: ["Tirages personnalisés selon formule", "Animateur sur place", "Galerie après l’événement"], capacity: "Petits et moyens groupes" },
   miroirbooth: { type: "Photo & impression", tag: "L’élégance du miroir", line: "Un grand miroir. Un vrai moment de partage.", text: "Son cadre doré et son écran tactile attirent les regards. Une animation photo qui habille votre réception et donne envie à chacun de participer.", facts: ["Grand miroir tactile", "Animateur sur place", "Tirages selon formule & galerie"], capacity: "Du duo au groupe" },
   videobooth: { type: "Vidéo 360", tag: "L’énergie de la soirée", line: "Vos invités, sous tous les angles.", text: "Sur la plateforme lumineuse, la caméra tourne autour de vos invités pour créer des clips dynamiques. Une expérience à vivre ensemble et à partager ensuite.", facts: ["Vidéos 4K personnalisées", "Jusqu’à 5 personnes selon configuration", "Animateur sur place"], capacity: "Jusqu’à 5 personnes*" },
@@ -20,7 +31,7 @@ const machinePresentation = {
   air360booth: { type: "Vidéo 360 grand format", tag: "Place à tout le groupe", line: "Plus de place pour plus d’énergie.", text: "La caméra tourne depuis une arche au-dessus des participants. Cette configuration accueille les groupes plus nombreux pour une animation vidéo spectaculaire.", facts: ["Vidéos 4K personnalisées", "Jusqu’à 10 personnes selon configuration", "Installation & animateur"], capacity: "Jusqu’à 10 personnes*" },
   ipadbooth: { type: "Photo numérique", tag: "Simple & compact", line: "L’animation photo qui trouve sa place.", text: "Une borne légère avec tablette et anneau lumineux, idéale pour un petit espace ou une animation digitale en autonomie. Les souvenirs se retrouvent dans votre galerie.", facts: ["Photos numériques illimitées", "Visuel personnalisé & galerie", "Livraison possible en option"], capacity: "Solo, duo et petits groupes" },
 };
-const machineOrder = ["photobooth", "miroirbooth", "videobooth", "voguebooth", "air360booth", "ipadbooth"];
+const machineOrder = ["photobooth", "miroirbooth", "videobooth", "voguebooth", "photobooth-ia", "air360booth", "ipadbooth"];
 const displayedMachines = machineOrder.map((key) => machines.find((machine) => machine.key === key));
 const vip = machines.find((machine) => machine.key === "packvip");
 const souvenirNames = ["Phonebooth audio", "Livre d'or vidéo", "Livre d'or physique", "Porte-clés photo", "Magnets premium", "Magnets simples"];
@@ -40,7 +51,7 @@ function MachineCard({ machine, index }) {
   return (
     <article id={`machine-${machine.key}`} className="prst-machine">
       <div className="prst-machine-photo">
-        <img src={`${visualRoot}${machine.key}.webp`} alt={`${machine.name} MySelfieBooth en entier dans un décor de réception`} width="1200" height="900" loading="lazy" decoding="async" data-no-load-motion />
+        <img src={view.image || `${visualRoot}${machine.key}.webp`} alt={view.alt || `${machine.name} MySelfieBooth en entier dans un décor de réception`} width="1200" height={view.image ? 800 : 900} loading="lazy" decoding="async" data-no-load-motion />
         <span className="prst-photo-tag">{view.tag}</span><span className="prst-photo-number" aria-hidden="true">0{index + 1}</span>
       </div>
       <div className="prst-machine-body">
@@ -86,11 +97,11 @@ export default function ServicesCatalogPage() {
           <figure className="prst-hero-figure"><div className="prst-hero-image"><img src={`${visualRoot}collection.webp`} alt="Notre Photobooth noir et or, le miroir doré, la plateforme 360 et le grand Vogue Booth réunis dans une mise en scène de réception" width="1536" height="1024" fetchPriority="high" loading="eager" data-no-load-motion /></div><figcaption><span>Une collection. Mille façons de célébrer.</span><span>Photo & vidéo</span></figcaption></figure>
         </section>
         <div className="prst-trust"><div><strong>700+</strong><span>événements réalisés</span></div><div><strong>5 ans</strong><span>d’expérience</span></div><a href={siteConfig.reviewsUrl}><strong>{siteConfig.reviews.rating}</strong><span>sur Google</span></a><div><strong>À vos couleurs</strong><span>personnalisation selon formule</span></div></div>
-        <nav className="prst-navigation" aria-label="Explorer nos prestations"><a href="#machines">Les machines <span>06</span></a><a href="#packs">Les packs <span>06</span></a><a href="#options">Les options <span>14</span></a><a href="#comparatif">Comparer les animations <Arrow /></a></nav>
+        <nav className="prst-navigation" aria-label="Explorer nos prestations"><a href="#machines">Les machines <span>{String(displayedMachines.length).padStart(2, "0")}</span></a><a href="#packs">Les packs <span>06</span></a><a href="#options">Les options <span>14</span></a><a href="#comparatif">Comparer les animations <Arrow /></a></nav>
 
         <section id="machines" className="catalog-collection prst-section prst-machines" aria-labelledby="prst-machines-title"><div className="prst-wrap">
           <header className="prst-section-heading"><div><p className="prst-kicker">01 / Les machines</p><h2 id="prst-machines-title">À chaque fête,<br /><em>son expérience.</em></h2></div><p>Le charme d’un miroir, l’énergie d’une vidéo ou le plaisir d’une photo imprimée. Choisissez votre façon de créer des souvenirs.</p></header>
-          <div id="choisir" className="prst-choose"><span>Vous cherchez…</span><a href="#machine-photobooth">Une photo à emporter <Arrow /></a><a href="#machine-videobooth">Une vidéo à partager <Arrow /></a><a href="#machine-voguebooth">Un effet magazine <Arrow /></a></div>
+          <div id="choisir" className="prst-choose"><span>Vous cherchez…</span><a href="#machine-photobooth">Une photo à emporter <Arrow /></a><a href="#machine-videobooth">Une vidéo à partager <Arrow /></a><a href="#machine-voguebooth">Un effet magazine <Arrow /></a><a href="#machine-photobooth-ia">Un portrait transformé <Arrow /></a></div>
           <div className="prst-machine-grid">{displayedMachines.map((machine, index) => <MachineCard key={machine.key} machine={machine} index={index} />)}</div>
           <p className="prst-image-note"><a href="/realisations/">Voir nos installations en événement <Arrow /></a></p>
         </div></section>

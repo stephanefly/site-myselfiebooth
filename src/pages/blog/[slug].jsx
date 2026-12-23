@@ -102,6 +102,7 @@ function optimizeSalonSeminaireArticle(article) {
     relatedLinks: [
       { label: "Location Photobooth entreprise", href: "/evenements/corporates/" },
       { label: "Location Photobooth", href: "/prestations/photobooth/" },
+      { label: "Photobooth IA pour un salon professionnel", href: "/photobooth-ia/" },
       ...(article.relatedLinks || []),
     ],
   });

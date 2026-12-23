@@ -1,13 +1,26 @@
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/router";
 import Layout from "../../components/Layout";
+import { machines } from "../../data/catalog";
 import { breadcrumbJsonLd, siteConfig } from "../../data/site";
 import { contactAccessKey, contactEndpoint, contactSubject, contactThanksUrl, sendContact } from "../../lib/contactForm.mjs";
 import styles from "../../styles/contact.module.css";
 
+const quoteProducts = machines.filter(({ key }) => !["packvip", "personnalise"].includes(key));
+
 export default function Contact() {
+  const { isReady, query } = useRouter();
   const [status, setStatus] = useState("idle");
+  const [selected, setSelected] = useState([]);
+  const preselection = query.prestations;
   const sending = useRef(false);
   const notice = useRef(null);
+
+  useEffect(() => {
+    if (!isReady) return;
+    const requested = [preselection].flat().filter(Boolean).flatMap((value) => value.split(","));
+    setSelected(quoteProducts.filter(({ key }) => requested.includes(key)).map(({ key }) => key));
+  }, [isReady, preselection]);
 
   useEffect(() => {
     if (status === "sent" || status === "error") notice.current?.focus();
@@ -25,6 +38,7 @@ export default function Contact() {
     try {
       await sendContact(data, { signal: controller.signal });
       form.reset();
+      setSelected([]);
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -33,13 +47,16 @@ export default function Contact() {
       window.clearTimeout(timeout);
       sending.current = false;
     }
-    window.mySelfieBoothTrack?.("generate_lead", { form_id: "formulaire-devis" });
+    window.mySelfieBoothTrack?.("generate_lead", {
+      form_id: "formulaire-devis",
+      ...(selected.length > 0 && { products: selected.join(",") }),
+    });
   }
 
   return (
     <Layout showPreFooter={false} metaProps={{
       title: "Demande de devis photobooth à Paris | MySelfieBooth",
-      description: "Demandez un devis photobooth, miroir photo, vidéo 360 ou Vogue Booth pour votre événement à Paris ou en Île-de-France. Présentez votre projet en quelques champs.",
+      description: "Demandez un devis Photobooth, Photobooth IA, miroir photo, vidéo 360 ou Vogue Booth. Indiquez vos prestations et présentez votre événement.",
       ogUrl: "/contact/",
       jsonLd: [breadcrumbJsonLd([{ label: "Accueil", href: "/" }, { label: "Contact", href: "/contact/" }])],
     }}>
@@ -88,6 +105,22 @@ export default function Contact() {
                   <label htmlFor="contact-city">Ville ou lieu <span>(facultatif)</span><input id="contact-city" name="city" autoComplete="address-level2" maxLength={120} /></label>
                   <label htmlFor="contact-company">Entreprise ou agence <span>(facultatif)</span><input id="contact-company" name="company" autoComplete="organization" maxLength={120} /></label>
                 </div>
+                <fieldset className={styles.products}>
+                  <legend>Prestations souhaitées <span>(facultatif)</span></legend>
+                  <div className={styles.productChoices}>
+                    {quoteProducts.map(({ key, name }) => (
+                      <label key={key}>
+                        <input type="checkbox" name={`prestation_${key}`} value={name}
+                          checked={selected.includes(key)}
+                          onChange={(event) => {
+                            const { checked } = event.currentTarget;
+                            setSelected((choices) => checked ? [...choices, key] : choices.filter((choice) => choice !== key));
+                          }} />
+                        {name}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
                 <label htmlFor="contact-message">Votre événement <span aria-hidden="true">*</span><textarea id="contact-message" name="message" rows={5} maxLength={5000} required placeholder="Ex. soirée d’entreprise, 120 invités, photobooth avec tirages et logo." /></label>
                 <input className={styles.trap} type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <p className={styles.privacy}>Vos informations servent à répondre à votre demande. <a href="/privacy-policy/">Politique de confidentialité</a></p>

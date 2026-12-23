@@ -27,7 +27,7 @@ function QuoteButton({ className = "home-button home-button-primary" }) {
 }
 
 const featuredServices = services.filter((service) =>
-  ["photobooth", "miroirbooth", "videobooth", "voguebooth"].includes(service.key)
+  ["photobooth", "miroirbooth", "videobooth", "voguebooth", "photobooth-ia"].includes(service.key)
 );
 
 const featuredPacksHome = featuredPacks.filter((pack) =>
@@ -140,11 +140,11 @@ export default function HomePage() {
 
       <section id="prestations" className="home-section home-section-light" data-reveal>
         <div className="home-container">
-          <SectionIntro eyebrow="Nos incontournables" title="Quatre expériences, quatre usages différents" />
+          <SectionIntro eyebrow="Nos incontournables" title="Des expériences pour chaque événement" />
           <div className="home-service-grid">
             {featuredServices.map((service) => (
               <article key={service.key} className="home-service-card" style={{ height: "auto", overflow: "hidden" }}>
-                <VisualImage name={service.key} sizes="(max-width: 680px) 92vw, (max-width: 1050px) 45vw, 280px" />
+                <VisualImage name={service.key} sizes="(max-width: 680px) 92vw, (max-width: 1050px) 45vw, 240px" />
                 <div className="home-service-body">
                   <span className="home-eyebrow">{service.tag}</span>
                   <h3>{service.title}</h3>

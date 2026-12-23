@@ -11,7 +11,9 @@ const decode = (value) =>
     .replaceAll("&amp;", "&")
     .replaceAll("<!-- -->", "");
 assert.equal([...html.matchAll(/<h1\b/g)].length, 1, "Exactly one H1");
-assert.match(decode(main), /Photobooth Corporate &amp;|Photobooth Corporate &/);
+assert.match(decode(main), /Photobooth pour entreprise <em>à Paris<\/em>/);
+assert.match(main, /<h3>Photobooth IA<\/h3>/);
+assert.match(main, /href="\/photobooth-ia\/"/);
 assert.match(
   html,
   /<link rel="canonical" href="https:\/\/myselfiebooth-paris.fr\/evenements\/corporates\/"/,
@@ -54,14 +56,14 @@ assert.ok(
 assert.ok(!/\b\d+\s*€/.test(main), "No fixed corporate price");
 const quoteLinks = [
   ...main.matchAll(
-    /<a\b[^>]+href="https:\/\/reservation.myselfiebooth-paris.fr\/"/g,
+    /<a\b[^>]+href="(?:https:\/\/reservation\.myselfiebooth-paris\.fr\/|\/contact\/#formulaire-devis)"/g,
   ),
 ];
 assert.ok(
   quoteLinks.length >= 7,
   "Quote CTAs at all strategic conversion points",
 );
-assert.match(main, /pas des modèles annoncés en stock/);
+assert.match(main, /réalisations sur mesure soumises à étude/);
 assert.match(main, /Visuels de projection/);
 assert.match(main, /Sur le terrain — photographies réelles/);
 assert.match(main, /inspirations créatives/);

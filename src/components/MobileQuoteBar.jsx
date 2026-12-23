@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { siteConfig } from "../data/site";
 
-export default function MobileQuoteBar() {
+export default function MobileQuoteBar({ quoteFormUrl = siteConfig.quoteFormUrl }) {
   const { asPath } = useRouter();
   const [atPageEnd, setAtPageEnd] = useState(false);
 
@@ -28,7 +28,7 @@ export default function MobileQuoteBar() {
       aria-label="Actions rapides"
       hidden={atPageEnd}
     >
-      <a href={siteConfig.quoteFormUrl} data-event="cta_quote_click">
+      <a href={quoteFormUrl} data-event="cta_quote_click">
         {siteConfig.primaryCtaLabel}
       </a>
       <a href={siteConfig.phoneHref} data-event="phone_click">

@@ -1,4 +1,6 @@
 import { machines } from "../../data/catalog";
+import { photoboothIa } from "../../data/photoboothIa";
+import { photoboothIaContent } from "./photoboothIaContent";
 
 // Catalogue offers preserved. Media show the relevant device; options remain qualified.
 const details = {
@@ -86,7 +88,7 @@ const details = {
         "Oui, à Paris, Melun et dans toute l’Île-de-France. Déplacement et accès sont confirmés au devis.",
       ],
     ],
-    related: ["miroirbooth", "ipadbooth"],
+    related: ["miroirbooth", "ipadbooth", "photobooth-ia"],
     aliases: {
       experience: ["presentation", "inclus"],
       custom: [],
@@ -688,7 +690,7 @@ const details = {
   },
 };
 
-export const machinePages = Object.fromEntries(
+const existingMachinePages = Object.fromEntries(
   Object.entries(details).map(([key, detail]) => {
     const catalog = machines.find((machine) => machine.key === key);
     const firstLegacySection =
@@ -722,6 +724,11 @@ export const machinePages = Object.fromEntries(
   }),
 );
 
+export const machinePages = {
+  ...existingMachinePages,
+  [photoboothIa.key]: { ...photoboothIa, ...photoboothIaContent, href: `${photoboothIa.href}/` },
+};
+
 export function heroImage(page, width = 900) {
-  return `/images/ai-from-real/${page.hero}-${width}.webp`;
+  return page.heroImages?.[width] || `/images/ai-from-real/${page.hero}-${width}.webp`;
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Layout from "../Layout";
 import useRevealMotion from "../../hooks/useRevealMotion";
-import { absoluteUrl, faqJsonLd, siteConfig } from "../../data/site";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, siteConfig } from "../../data/site";
 import { heroImage, machinePages } from "./content";
 import MachineMotion from "./MachineMotion";
 import styles from "./MachinePage.module.css";
@@ -29,10 +29,10 @@ function Aliases({ page, section }) {
   ));
 }
 
-function Heading({ eyebrow, children, text }) {
+export function Heading({ eyebrow, children, text }) {
   return (
     <div className={styles.heading}>
-      <p className={styles.eyebrow}>{eyebrow}</p>
+      {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
       <h2>{children}</h2>
       {text && <p className={styles.intro}>{text}</p>}
     </div>
@@ -150,8 +150,9 @@ function MediaDialog({ media, onClose }) {
   );
 }
 
-export default function MachinePage({ machineKey }) {
+export default function MachinePage({ machineKey, children }) {
   const page = machinePages[machineKey];
+  const heroWidths = page.heroWidths || [480, 900, 1440];
   const rootRef = useRevealMotion(machineKey);
   const [media, setMedia] = useState(null);
   const faq = page.faq.map(([question, answer]) => ({ question, answer }));
@@ -159,7 +160,7 @@ export default function MachinePage({ machineKey }) {
     title: page.seoTitle,
     description: page.seoDescription,
     ogUrl: page.href,
-    ogImage: heroImage(page, 1440),
+    ogImage: heroImage(page, heroWidths.at(-1)),
     ogImageAlt: page.heroAlt,
     jsonLd: [
       {
@@ -169,23 +170,24 @@ export default function MachinePage({ machineKey }) {
         serviceType: `Location ${page.name} événementiel`,
         description: page.seoDescription,
         url: absoluteUrl(page.href),
-        image: absoluteUrl(heroImage(page, 1440)),
+        image: absoluteUrl(heroImage(page, heroWidths.at(-1))),
         provider: {
           "@type": "Organization",
           name: siteConfig.name,
           url: siteConfig.baseUrl,
         },
-        areaServed: {
+        areaServed: page.areas || {
           "@type": "AdministrativeArea",
           name: "Paris et Île-de-France",
         },
       },
       faqJsonLd(faq),
+      page.breadcrumbs && breadcrumbJsonLd(page.breadcrumbs),
     ],
   };
 
   return (
-    <Layout metaProps={meta}>
+    <Layout metaProps={meta} quoteFormUrl={page.quoteFormUrl} showTemplatePersonalization={page.showTemplatePersonalization}>
       <div ref={rootRef} className={styles.page} data-machine={machineKey}>
         <section
           className={`marketing-machine ${styles.hero}`}
@@ -193,20 +195,20 @@ export default function MachinePage({ machineKey }) {
         >
           <div className={styles.heroText}>
             <p className={styles.eyebrow}>
-              <span className={styles.collectionNumber}>{page.number} /</span>{" "}
+              {page.number && <span className={styles.collectionNumber}>{page.number} / </span>}
               {page.label}
             </p>
             <h1 id="machine-title">
-              Location <span>{page.name}</span>
+              {page.heading || "Location"} <span>{page.name}</span>
             </h1>
             <p className={styles.headline}>{page.headline}</p>
             <p className={styles.heroIntro}>{page.intro}</p>
             <div className={styles.actions}>
-              <a href={page.bookingUrl} className={styles.primary}>
+              <a href={page.bookingUrl} className={styles.primary} data-event={page.quoteFormUrl ? "cta_quote_click" : undefined}>
                 Demander mon devis <Arrow />
               </a>
-              <a href="#experience" className={styles.textLink}>
-                Voir les images <Arrow down />
+              <a href={page.heroSecondaryLink?.href || "#experience"} className={styles.textLink}>
+                {page.heroSecondaryLink?.label || "Voir les images"} <Arrow down />
               </a>
             </div>
             <p className={styles.heroFacts}>
@@ -217,14 +219,14 @@ export default function MachinePage({ machineKey }) {
                 </small>
               )}
             </p>
-            <p className={styles.location}>Paris · Melun · Île-de-France</p>
+            <p className={styles.location}>{page.location || "Paris · Melun · Île-de-France"}</p>
           </div>
           <figure
             className={`${styles.heroVisual} ${machineKey === "air360booth" ? styles.wideVisual : ""}`}
           >
             <img
               src={heroImage(page)}
-              srcSet={[480, 900, 1440]
+              srcSet={heroWidths
                 .map((w) => `${heroImage(page, w)} ${w}w`)
                 .join(", ")}
               sizes="(max-width: 760px) 100vw, 50vw"
@@ -250,7 +252,7 @@ export default function MachinePage({ machineKey }) {
         >
           <div className={styles.wrap}>
             <Aliases page={page} section="experience" />
-            <Heading eyebrow="La machine · L’expérience · La personnalisation">
+            <Heading eyebrow={page.galleryEyebrow || "La machine · L’expérience · La personnalisation"}>
               Découvrez le {page.name}.
             </Heading>
             <span
@@ -287,6 +289,8 @@ export default function MachinePage({ machineKey }) {
           </div>
         </section>
 
+        {children}
+
         <section
           id="formules"
           className={`marketing-machine ${styles.section}`}
@@ -312,7 +316,7 @@ export default function MachinePage({ machineKey }) {
                 />
                 <Aliases page={page} section="installation" />
                 <p className={styles.technical}>{page.technical.join(" · ")}</p>
-                <a href={page.bookingUrl} className={styles.primary}>
+                <a href={page.bookingUrl} className={styles.primary} data-event={page.quoteFormUrl ? "cta_quote_click" : undefined}>
                   Recevoir mon devis <Arrow />
                 </a>
                 <a href={siteConfig.phoneHref} className={styles.phone}>

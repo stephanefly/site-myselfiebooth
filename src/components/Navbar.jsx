@@ -15,6 +15,7 @@ const navigation = [
       { label: "360 Booth", href: "/prestations/videobooth/" },
       { label: "Air360 Booth", href: "/prestations/air360booth/" },
       { label: "VogueBooth", href: "/prestations/voguebooth/" },
+      { label: "Photobooth IA", href: "/photobooth-ia/" },
       { label: "iPad Booth", href: "/prestations/ipadbooth/" },
       {
         label: "Toutes les prestations",
@@ -90,7 +91,7 @@ function normalizePath(value) {
   return value.split("?")[0].replace(/\/+$/, "") || "/";
 }
 
-export default function Navbar() {
+export default function Navbar({ quoteFormUrl = siteConfig.quoteFormUrl }) {
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState(null);
@@ -389,7 +390,7 @@ export default function Navbar() {
         </div>
         <a
           className={styles.cta}
-          href={siteConfig.quoteFormUrl}
+          href={quoteFormUrl}
           onClick={closeAll}
           data-event="cta_quote_click"
         >

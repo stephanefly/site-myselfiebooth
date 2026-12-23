@@ -164,6 +164,7 @@ export const organizationJsonLd = {
   },
   knowsAbout: [
     "Location de photobooth",
+    "Location de Photobooth IA",
     "Photo Booth événementiel",
     "Miroirbooth",
     "360 Booth",

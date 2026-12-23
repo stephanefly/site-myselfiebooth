@@ -20,6 +20,7 @@ for (const name of ["name", "email", "message"]) {
 assert.ok(form.includes(`name="redirect" value="${contactThanksUrl}"`));
 assert.ok(form.includes(`name="access_key" value="${contactAccessKey}"`));
 assert.match(form, /<input\b(?=[^>]*type="checkbox")(?=[^>]*name="botcheck")[^>]*>/);
+assert.match(form, /<input\b(?=[^>]*type="checkbox")(?=[^>]*name="prestation_photobooth-ia")(?=[^>]*value="Photobooth IA")[^>]*>/);
 const source = await readFile(new URL("../src/pages/contact/index.jsx", import.meta.url), "utf8");
 assert.match(source, /onSubmit=\{submit\}/);
 assert.doesNotMatch(source, /formsubmit\.co/);
@@ -32,6 +33,8 @@ data.set("name", "Test");
 data.set("email", "visitor@example.com");
 data.set("message", "Une question sur un événement.");
 data.set("company", "Agence Test");
+data.set("prestation_photobooth", "Photobooth");
+data.set("prestation_photobooth-ia", "Photobooth IA");
 data.set("redirect", contactThanksUrl);
 let calls = 0;
 await sendContact(data, { fetchImpl: async (url, options) => {
@@ -42,6 +45,8 @@ await sendContact(data, { fetchImpl: async (url, options) => {
   assert.equal(payload.email, "visitor@example.com");
   assert.equal(payload.message, data.get("message"));
   assert.equal(payload.company, data.get("company"));
+  assert.equal(payload.prestations, "Photobooth, Photobooth IA");
+  assert.ok(!("prestation_photobooth-ia" in payload));
   assert.ok(!("redirect" in payload));
   return { ok: true, json: async () => ({ success: true }) };
 } });

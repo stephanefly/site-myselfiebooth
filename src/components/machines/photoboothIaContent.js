@@ -1,0 +1,78 @@
+import { photoboothIa } from "../../data/photoboothIa";
+
+export const photoboothIaContent = {
+  label: "Photo · Intelligence artificielle",
+  heading: "Location de",
+  heroSecondaryLink: { href: "#demonstration", label: "Voir la vidéo" },
+  showTemplatePersonalization: false,
+  quoteFormUrl: photoboothIa.bookingUrl,
+  breadcrumbs: [
+    { label: "Accueil", href: "/" },
+    { label: "Prestations", href: "/prestations/" },
+    { label: photoboothIa.name, href: `${photoboothIa.href}/` },
+  ],
+  headline: "Prenez la pose. Changez d’univers.",
+  intro: "Avec le Photobooth IA, vos invités se prennent en photo et choisissent leur style. MySelfieStudio®, notre logiciel, transforme leur portrait pour créer un souvenir numérique ou imprimé selon la formule.",
+  seoTitle: "Location Photobooth IA | Paris & France | MySelfieBooth",
+  seoDescription: "Louez un Photobooth IA MySelfieBooth à Paris et en France sur étude. Portraits transformés avec MySelfieStudio®, styles personnalisés et devis événementiel.",
+  heroImages: {
+    480: "/images/photobooth-ia/photobooth-ia-evenement-480.webp",
+    900: photoboothIa.image,
+    1080: "/images/photobooth-ia/photobooth-ia-evenement-1080.webp",
+  },
+  heroWidths: [480, 900, 1080],
+  heroAlt: photoboothIa.alt,
+  heroPosition: "center",
+  promise: "Le portrait prend une autre dimension.",
+  location: "Paris · Île-de-France · Lyon · Rouen · Normandie",
+  areas: ["Paris", "Île-de-France", "Lyon", "Rouen", "Normandie"],
+  facts: [
+    ["Le souvenir", "Portraits numériques ou imprimés"],
+    ["Les univers", "Styles au choix"],
+  ],
+  galleryEyebrow: "Exemples issus de la démonstration",
+  gallery: [
+    {
+      src: "/images/photobooth-ia/portrait-miami.webp",
+      alt: "Portrait transformé de deux participantes dans un décor illustré de Miami au coucher du soleil",
+      caption: "Miami",
+    },
+    {
+      src: "/images/photobooth-ia/portrait-manga.webp",
+      alt: "Trois participantes transformées en personnages de manga",
+      caption: "Manga",
+    },
+    {
+      src: "/images/photobooth-ia/portrait-cinema.webp",
+      alt: "Portrait transformé en smoking devant un rideau rouge, dans un style cinématographique",
+      caption: "Cinéma",
+    },
+  ],
+  custom: [],
+  contexts: [
+    { title: "Entreprises et agences", href: "/evenements/corporates/" },
+    { title: "Mariages", href: "/evenements/mariages/" },
+    { title: "Anniversaires", href: "/evenements/anniversaires/" },
+    { title: "Événements privés", href: "/evenements/soirees/" },
+  ],
+  includes: [
+    "Prise de vue et transformation du portrait avec MySelfieStudio®",
+    "Choix des univers adaptés à votre événement",
+    "Remise en version numérique ou tirages selon la formule",
+  ],
+  bookingNote: "Le tarif est établi sur devis selon la date, le lieu, la durée et les options retenues.",
+  technical: ["Installation et modalités sur place à confirmer selon le lieu et la formule"],
+  faq: [
+    ["Qu’est-ce qu’un Photobooth IA ?", "C’est une animation photo événementielle qui transforme le portrait d’un invité dans l’univers qu’il choisit à la borne."],
+    ["Comment fonctionne la transformation ?", "L’invité prend une photo et choisit un univers. MySelfieStudio® traite le portrait, puis l’invité récupère sa création selon la formule réservée."],
+    ["Quels styles sont disponibles ?", "Vous pouvez choisir parmi des univers manga, animation japonaise, jeu vidéo, époque romantique ou cinéma. Nous pouvons aussi étudier un univers de marque."],
+    ["Peut-on personnaliser les univers ?", "Oui. Indiquez-nous votre thème, vos couleurs et vos références visuelles. Nous convenons ensemble de l’univers à préparer pour votre événement."],
+    ["Peut-on imprimer les photos ?", "Oui, les tirages peuvent être prévus selon la formule. Précisez votre besoin dans votre demande de devis."],
+    ["Est-ce adapté aux événements d’entreprise ?", "Oui, le Photobooth IA convient aux soirées d’entreprise, salons, activations marketing et lancements de produits. Nous adaptons l’univers au brief de l’entreprise ou de son agence."],
+    ["Quel est le prix d’une location ?", "Le tarif est établi sur devis. Il dépend notamment du lieu, de la durée, du nombre d’invités, des tirages et de la personnalisation souhaitée."],
+    ["Dans quelles régions intervenez-vous ?", "Nous étudions les demandes à Paris, en Île-de-France, à Lyon, à Rouen et en Normandie. Pour un autre lieu en France, indiquez la ville et la date afin que nous confirmions la faisabilité."],
+    ["Comment réserver ?", "Demandez un devis en indiquant votre date, le lieu, le nombre d’invités et les univers souhaités. Notre équipe confirme les disponibilités et vous propose une formule."],
+  ],
+  related: ["photobooth", "voguebooth", "videobooth"],
+  aliases: {},
+};

@@ -1,3 +1,5 @@
+import { photoboothIa } from "../../data/photoboothIa";
+
 const collection = "/images/collection-2026/";
 const ai = "/images/ai-from-real/";
 const real = "/images/realisations-machines/";
@@ -41,6 +43,11 @@ export const eventPages = {
         alt: "Vogue Booth Wedding Edition avec une couverture personnalisée pour un mariage",
         text: "Vos prénoms en couverture, un cadre lumineux et l’allure d’un portrait de magazine.",
         note: "Photographe et impressions en option",
+      },
+      {
+        ...photoboothIa,
+        text: "Les invités transforment leur portrait dans un univers choisi pour le mariage.",
+        note: "Portrait numérique ou imprimé selon la formule",
       },
     ],
     galleryTitle: "Votre histoire se glisse dans les détails.",

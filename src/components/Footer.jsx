@@ -8,6 +8,7 @@ const linkGroups = [
     title: "Découvrir",
     links: [
       { label: "Les machines et les packs", href: "/prestations/" },
+      { label: "Photobooth IA", href: "/photobooth-ia/" },
       { label: "Nos réalisations", href: "/realisations/" },
       { label: "Le formulaire de devis", href: siteConfig.quoteFormUrl },
       { label: "Notre équipe", href: "/a-propos/" },

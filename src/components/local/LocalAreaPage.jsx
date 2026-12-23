@@ -115,6 +115,7 @@ export default function LocalAreaPage({ page, area }) {
             <h2>À proximité et à découvrir</h2>
             <div className={styles.relatedLinks}>
               <a href="/zones-intervention/">Toutes les zones d’intervention</a>
+              {["paris", "lyon", "rouen"].includes(area.slug) && <a href="/photobooth-ia/">Découvrir le Photobooth IA</a>}
               {links.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}
             </div>
           </div>

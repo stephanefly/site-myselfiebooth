@@ -1,5 +1,6 @@
 import { siteConfig } from "./site";
 import { serviceVisuals } from "./serviceVisuals";
+import { photoboothIa } from "./photoboothIa";
 
 export const machines = [
   {
@@ -264,6 +265,17 @@ export const machines = [
     ],
   },
   {
+    ...photoboothIa,
+    tag: "Portraits transformés",
+    bestFor: "Activations de marque, salons, mariages et événements privés.",
+    print: "Selon formule",
+    participants: "Selon configuration",
+    space: "À valider selon le lieu",
+    attendant: "Selon formule",
+    personalization: "Univers choisis ou conçus sur mesure",
+    sharing: "Portrait numérique ou imprimé selon la formule",
+  },
+  {
     key: "packvip",
     name: "Pack VIP",
     tag: "Complet",
@@ -509,7 +521,7 @@ export const eventTypes = [
     href: "/evenements/mariages",
     image: "/images/miroirbooth.webp",
     text: "Souvenirs imprimés, livre d'or et animation fluide pour tous les invités.",
-    bestMachines: ["Photobooth", "Miroirbooth", "Pack VIP"],
+    bestMachines: ["Photobooth", "Miroirbooth", "Pack VIP", photoboothIa.name],
   },
   {
     key: "corporates",
@@ -517,7 +529,7 @@ export const eventTypes = [
     href: "/evenements/corporates",
     image: "/images/ai-from-real/activation-360-entreprise.webp",
     text: "Activation de marque, salon, séminaire, lancement produit ou soirée interne.",
-    bestMachines: ["Photobooth", "360 Booth", "iPad Booth"],
+    bestMachines: ["Photobooth", "360 Booth", "iPad Booth", photoboothIa.name],
   },
   {
     key: "anniversaires",

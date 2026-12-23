@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-const routes = ["", "prestations/photobooth", "prestations/miroirbooth", "prestations/videobooth", "prestations/voguebooth", "options/phonebooth", "prestations", "paris", "location-photobooth/seine-et-marne", "evenements/corporates", "contact", "blog/comparer-les-animations-photobooth", "prestations/packvip"];
+const routes = ["", "photobooth-ia", "prestations/photobooth", "prestations/miroirbooth", "prestations/videobooth", "prestations/voguebooth", "options/phonebooth", "prestations", "paris", "location-photobooth/seine-et-marne", "evenements/corporates", "contact", "blog/comparer-les-animations-photobooth", "prestations/packvip"];
 const decode = text => text.replaceAll("&#x27;", "'").replaceAll("&#39;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&").replaceAll("<!-- -->", "");
 for (const route of routes) {
   const html = await readFile(path.join("out", route, "index.html"), "utf8");

@@ -1,4 +1,14 @@
 {
+  "photobooth-ia": {
+    "src": "/images/photobooth-ia/photobooth-ia-evenement-900.webp",
+    "width": 900,
+    "height": 600,
+    "alt": "Deux invitées découvrent leurs portraits pendant une animation Photobooth IA MySelfieBooth",
+    "sources": [
+      { "src": "/images/photobooth-ia/photobooth-ia-evenement-480.webp", "width": 480 },
+      { "src": "/images/photobooth-ia/photobooth-ia-evenement-900.webp", "width": 900 }
+    ]
+  },
   "360": {
     "src": "/images/collection-2026/plateforme-video-360-900.webp?v=20261014",
     "width": 900,

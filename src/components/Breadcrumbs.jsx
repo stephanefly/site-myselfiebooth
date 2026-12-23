@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 const routeLabels = {
   prestations: "Prestations",
   photobooth: "Photobooth",
+  "photobooth-ia": "Photobooth IA",
   miroirbooth: "Miroirbooth",
   videobooth: "360 Booth",
   voguebooth: "Vogue Booth",
@@ -63,6 +64,7 @@ export default function Breadcrumbs() {
   const segments = cleanPath.split("/").filter(Boolean);
   const items = [
     { label: "Accueil", href: "/" },
+    ...(segments[0] === "photobooth-ia" ? [{ label: "Prestations", href: "/prestations/" }] : []),
     ...segments.map((segment, index) => {
       const alias = index === 0 ? breadcrumbAliases[segment] : null;
 

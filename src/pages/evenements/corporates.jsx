@@ -419,7 +419,7 @@ export default function Corporates() {
               </>
             }
           >
-            Quatre expériences, autant de façons de faire vivre votre marque.
+            Des expériences photo et vidéo pour faire vivre votre marque.
             Les possibilités de personnalisation sont confirmées selon le modèle
             et le projet.
           </Heading>
@@ -429,9 +429,9 @@ export default function Corporates() {
                 <div className={styles.machinePhoto}>
                   <Photo src={m.image} alt={m.alt} />
                   <span className={styles.photoLabel}>
-                    {m.real
+                    {m.photoLabel || (m.real
                       ? "Photographie réelle"
-                      : "Visuel de projection"}
+                      : "Visuel de projection")}
                   </span>
                   <span className={styles.machineNumber}>0{i + 1}</span>
                 </div>

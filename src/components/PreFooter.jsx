@@ -1,6 +1,6 @@
 import { siteConfig } from "../data/site";
 
-export default function PreFooter() {
+export default function PreFooter({ quoteUrl = siteConfig.quoteUrl }) {
   return (
     <section
       className="prefooter marketing-prefooter"
@@ -16,7 +16,7 @@ export default function PreFooter() {
         </div>
         <a
           className="prefooter-primary"
-          href={siteConfig.quoteUrl}
+          href={quoteUrl}
           data-event="cta_quote_click"
         >
           {siteConfig.primaryCtaLabel}

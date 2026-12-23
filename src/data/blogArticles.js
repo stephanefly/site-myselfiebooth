@@ -213,9 +213,10 @@ const baseBlogArticles = [
     ],
     sections: [
       {
-        title: "Quatre façons d’animer votre événement",
+        title: "Choisir le souvenir que vous souhaitez offrir",
         paragraphs: [
           "Le Photobooth et le Miroirbooth peuvent produire des tirages. Le 360 Booth capture un clip en mouvement. Le Vogue Booth crée un décor de couverture de magazine. L’espace, la capacité et l’installation varient selon le format.",
+          "Avec un Photobooth IA, vos invités prennent la pose puis choisissent un univers qui transforme leur portrait. Cette formule se prête notamment aux soirées à thème et aux activations de marque.",
         ],
         bullets: [
           "Type de machine et capacité.",
@@ -237,6 +238,7 @@ const baseBlogArticles = [
         ],
       },
     ],
+    relatedLinks: [{ label: "Voir les rendus du Photobooth IA", href: "/photobooth-ia/" }],
     ctaLabel: "Comparer les animations et les packs",
     ctaHref: "/prestations",
   },

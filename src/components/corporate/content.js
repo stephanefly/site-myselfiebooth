@@ -1,4 +1,5 @@
 import { siteConfig } from "../../data/site";
+import { photoboothIa } from "../../data/photoboothIa";
 
 export const quoteFormUrl = siteConfig.quoteFormUrl;
 export const machines = [
@@ -60,6 +61,19 @@ export const machines = [
       "Animations et formats validés selon la configuration",
     ],
     ideal: "Activations & lancements de produits",
+  },
+  {
+    ...photoboothIa,
+    href: `${photoboothIa.href}/`,
+    photoLabel: "Extrait de la vidéo officielle",
+    tag: "Votre marque dans le portrait",
+    text: "Vos invités prennent la pose et découvrent leur portrait dans un univers créé à partir de votre brief.",
+    features: [
+      "Univers adapté à la charte et au thème de l’événement",
+      "Transformation des portraits avec MySelfieStudio®",
+      "Version numérique ou imprimée selon la formule",
+    ],
+    ideal: "Salons, activations de marque et lancements de produits",
   },
 ];
 export const customizations = [
