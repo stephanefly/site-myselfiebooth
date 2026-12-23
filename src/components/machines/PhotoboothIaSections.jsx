@@ -94,12 +94,20 @@ export default function PhotoboothIaSections() {
       )}
       <section id="univers-ia" className={`marketing-machine ${styles.section}`}>
         <div className={styles.wrap}>
-          <Heading text="Une même pose peut devenir un portrait de manga au milieu de lanternes, une affiche rétro sur un toit de Paris ou un tableau dans un château. On combine le décor, l’époque, la tenue, les couleurs et le style pour créer des possibilités presque infinies.">
+          <Heading eyebrow="Illustrations IA" text="Une même pose peut devenir un portrait de manga au milieu de lanternes, une affiche rétro sur un toit de Paris ou un tableau dans un château. On combine le décor, l’époque, la tenue, les couleurs et le style pour créer des possibilités presque infinies.">
             Des univers à décliner à l’infini
           </Heading>
-          <ul className={ia.examples}>
-            {photoboothIaStyles.map(({ name, description }) => (
-              <li key={name}><h3>{name}</h3><p>{description}</p></li>
+          <ul className={`${ia.examples} ${ia.worlds}`}>
+            {photoboothIaStyles.map(({ name, description, image, alt }) => (
+              <li key={name}>
+                {image && (
+                  <figure className={ia.worldImage}>
+                    <img src={image} alt={alt} width="900" height="600" loading="lazy" decoding="async" />
+                  </figure>
+                )}
+                <h3>{name}</h3>
+                <p>{description}</p>
+              </li>
             ))}
           </ul>
         </div>
@@ -107,6 +115,17 @@ export default function PhotoboothIaSections() {
       <section id="myselfiestudio" className={`marketing-machine ${styles.section} ${styles.light}`}>
         <div className={styles.wrap}>
           <Heading eyebrow="De la prise de vue au portrait">Comment fonctionne MySelfieStudio® ?</Heading>
+          <figure className={ia.transformation}>
+            <div className={ia.transformationImage}>
+              <img src="/images/editorial-ai/photobooth-ia-transformation-portrait.webp"
+                alt="Exemple fictif, à gauche un portrait en studio sur fond beige, à droite la même personne interprétée dans une illustration d’aventure en montagne"
+                width="1080" height="720" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>
+              <div className={ia.transformationLabels}><strong>Portrait de départ</strong><strong>Interprétation illustrée</strong></div>
+              <p>Illustration IA d’une transformation fictive. La pose et les lunettes donnent le repère visuel, tandis que la tenue, le décor et le style changent.</p>
+            </figcaption>
+          </figure>
           <div className={styles.offerGrid}>
             <ol className={ia.steps}>
               {steps.map(({ title, text }) => <li key={title}><strong>{title}</strong><p>{text}</p></li>)}

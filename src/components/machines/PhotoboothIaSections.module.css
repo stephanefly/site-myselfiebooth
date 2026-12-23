@@ -31,6 +31,52 @@
   text-decoration: underline;
 }
 
+.worlds li:has(figure) {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.worlds .worldImage {
+  margin-bottom: 0.9rem;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.transformation {
+  max-width: 62rem;
+}
+
+.transformationImage {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.worldImage img,
+.transformationImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.transformationLabels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0.75rem 0;
+  text-align: center;
+}
+
+.transformation figcaption p {
+  color: #595247;
+  font-size: 0.9rem;
+}
+
+.transformation figcaption {
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
 .steps {
   margin: 0;
   padding-inline-start: 1.5rem;
@@ -105,5 +151,11 @@
 
   .demo video {
     max-width: 22rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .worlds {
+    grid-template-columns: 1fr;
   }
 }
