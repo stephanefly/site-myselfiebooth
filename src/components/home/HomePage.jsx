@@ -149,7 +149,10 @@ export default function HomePage() {
                   <span className="home-eyebrow">{service.tag}</span>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
-                  <div className="home-service-footer"><a href={service.href}>{service.linkLabel}</a></div>
+                  <div className="home-service-footer">
+                    <a href={service.href}>{service.linkLabel}</a>
+                    {service.videoHref && <a href={service.videoHref}>Voir la vidéo</a>}
+                  </div>
                 </div>
               </article>
             ))}

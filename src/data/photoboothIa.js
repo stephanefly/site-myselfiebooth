@@ -2,10 +2,11 @@ export const photoboothIa = {
   key: "photobooth-ia",
   name: "Photobooth IA",
   href: "/photobooth-ia",
-  image: "/images/photobooth-ia/photobooth-ia-evenement-900.webp",
-  alt: "Des invitées découvrent leurs portraits pendant une animation Photobooth IA MySelfieBooth",
+  image: "/images/editorial-ai/photobooth-ia-couverture-900.webp",
+  alt: "Illustration IA d’un même portrait en tenue de soirée et en aventurière de science-fiction",
+  videoHref: "/photobooth-ia/#demonstration",
   bookingUrl: "/contact/?prestations=photobooth-ia#formulaire-devis",
-  short: "Vos invités prennent la pose et découvrent leur portrait dans un univers choisi pour l’événement.",
+  short: "De leur photo à un portrait de manga, de cinéma ou de fantasy. Vos invités choisissent leur univers parmi les styles préparés pour l’événement.",
 };
 
 export const photoboothIaVideo = {
@@ -16,12 +17,12 @@ export const photoboothIaVideo = {
 };
 
 export const photoboothIaStyles = [
-  { name: "Manga", description: "Des portraits dessinés au trait, comme dans une planche de manga." },
-  { name: "Animation japonaise", description: "Des personnages expressifs dans des décors illustrés." },
-  { name: "Jeu vidéo", description: "Des avatars et des décors inspirés des jeux d’aventure." },
-  { name: "Époque romantique", description: "Des étoffes, des costumes et des décors inspirés des bals d’époque." },
-  { name: "Cinéma", description: "Des portraits mis en scène comme une affiche ou une scène de film." },
-  { name: "Univers de marque", description: "Des couleurs, une ambiance et un thème définis avec votre équipe." },
+  { name: "Manga & animation", description: "Traits dessinés, expressions accentuées et décors illustrés. Imaginez un portrait dans les rues d’un Tokyo de fiction ou au cœur d’une aventure animée." },
+  { name: "Cinéma & couvertures", description: "Éclairage de studio, costumes et cadrage d’affiche. Du film d’espionnage à la couverture rétro, chacun prend le premier rôle." },
+  { name: "Jeu vidéo & science-fiction", description: "Des portraits en avatars d’aventure, explorateurs de l’espace ou personnages d’une ville futuriste." },
+  { name: "Époque romantique & rétro", description: "Costumes d’époque, jardins de château et bals aux chandelles. Un même style peut prendre l’allure d’une scène de bal ou d’un portrait peint." },
+  { name: "Fantasy & mondes imaginaires", description: "Des idées de décors sur mesure, d’une forêt enchantée à un royaume de glace, pour prolonger le thème d’une soirée." },
+  { name: "Univers de marque", description: "Une palette, des références visuelles, un décor et une ambiance définis avec votre équipe pour une activation ou un lancement." },
 ];
 
 // Each pair requires the exact input portrait and its output, with publication permission.

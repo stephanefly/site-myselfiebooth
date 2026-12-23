@@ -54,6 +54,7 @@ export const services = machines.map((machine) => ({
   text: machine.short,
   image: machine.image,
   href: machine.href,
+  videoHref: machine.videoHref,
   linkLabel: `Découvrir ${machine.name}`,
 }));
 

@@ -1573,5 +1573,41 @@
     "generator": "image_gen",
     "prompt": "Maquette corporate de photo souvenir et carte de visite avec logo fictif VOTRE ENTREPRISE, visiteurs de salon et coordonnées. QR code vectoriel calculé ajouté au rendu et décodage vérifié vers https://myselfiebooth-paris.fr/.",
     "usage": "Exemple de personnalisation, aucune réalisation client revendiquée. Lien du QR et mise en page à valider avant impression."
+  },
+  {
+    "path": "/images/editorial-ai/photobooth-ia-couverture-480.webp",
+    "kind": "ai_generated",
+    "generatedAt": "2026-12-23",
+    "prompt": "Use case: ads-marketing. Create a premium 3:2 landscape website hero and product card for an AI photo booth. Show ONE fictional adult dark-haired woman with short curly hair, small gold hoop earrings and an expressive joyful smile as two versions of the SAME person in a perfectly aligned split portrait. Left half: convincing editorial photograph, simple black evening jacket, dark warm studio background. Right half: imaginative cinematic art of the same smiling woman in a glamorous space-adventurer jacket, a rich blue-violet and gold interstellar city behind her. Match head angle, scale, gaze, placement and eye height across the transition, use a soft luminous transition at center. Tight bust framing, high visual impact when cropped to a small card, face at center, ample top breathing room. Rich champagne highlights, navy, violet, very dark espresso. Luxurious French event brand feel without displaying any branding. The fantasy side should visibly transform attire and backdrop while the person remains recognizable. No words, lettering, logo, border, watermark, extra faces or UI. Crisp clean finish."
+  },
+  {
+    "path": "/images/editorial-ai/photobooth-ia-couverture-900.webp",
+    "kind": "ai_generated",
+    "generatedAt": "2026-12-23",
+    "prompt": "Use case: ads-marketing. Create a premium 3:2 landscape website hero and product card for an AI photo booth. Show ONE fictional adult dark-haired woman with short curly hair, small gold hoop earrings and an expressive joyful smile as two versions of the SAME person in a perfectly aligned split portrait. Left half: convincing editorial photograph, simple black evening jacket, dark warm studio background. Right half: imaginative cinematic art of the same smiling woman in a glamorous space-adventurer jacket, a rich blue-violet and gold interstellar city behind her. Match head angle, scale, gaze, placement and eye height across the transition, use a soft luminous transition at center. Tight bust framing, high visual impact when cropped to a small card, face at center, ample top breathing room. Rich champagne highlights, navy, violet, very dark espresso. Luxurious French event brand feel without displaying any branding. The fantasy side should visibly transform attire and backdrop while the person remains recognizable. No words, lettering, logo, border, watermark, extra faces or UI. Crisp clean finish."
+  },
+  {
+    "path": "/images/editorial-ai/photobooth-ia-couverture-1080.webp",
+    "kind": "ai_generated",
+    "generatedAt": "2026-12-23",
+    "prompt": "Use case: ads-marketing. Create a premium 3:2 landscape website hero and product card for an AI photo booth. Show ONE fictional adult dark-haired woman with short curly hair, small gold hoop earrings and an expressive joyful smile as two versions of the SAME person in a perfectly aligned split portrait. Left half: convincing editorial photograph, simple black evening jacket, dark warm studio background. Right half: imaginative cinematic art of the same smiling woman in a glamorous space-adventurer jacket, a rich blue-violet and gold interstellar city behind her. Match head angle, scale, gaze, placement and eye height across the transition, use a soft luminous transition at center. Tight bust framing, high visual impact when cropped to a small card, face at center, ample top breathing room. Rich champagne highlights, navy, violet, very dark espresso. Luxurious French event brand feel without displaying any branding. The fantasy side should visibly transform attire and backdrop while the person remains recognizable. No words, lettering, logo, border, watermark, extra faces or UI. Crisp clean finish."
+  },
+  {
+    "path": "/images/editorial-ai/photobooth-ia-manga.webp",
+    "kind": "ai_generated",
+    "generatedAt": "2026-12-23",
+    "prompt": "Use case: illustration-story. A 3:2 landscape invented example portrait for a luxury AI photobooth site. Two fictional adult friends, a woman with short curly dark hair and gold earrings and a smiling East Asian man in his late 20s, laughing in a hand-drawn manga-inspired night market beneath softly lit lanterns, dark indigo, peach and warm champagne. Expressive dark line work, tasteful delicate print texture with confident faces and silhouettes, film-like bokeh in illustrated distance. Both characters at center in bust framing so their faces survive mobile crops. Contemporary, polished editorial illustration, original characters, balanced composition. No letters, signs, logos, type, border or watermark."
+  },
+  {
+    "path": "/images/editorial-ai/photobooth-ia-cinema.webp",
+    "kind": "ai_generated",
+    "generatedAt": "2026-12-23",
+    "prompt": "Use case: ads-marketing. A 3:2 landscape invented example portrait for a luxury AI photobooth site. Premium cinematic espionage film still, one fictional adult Black woman with a joyful confident expression and short textured hair, elegant burgundy tuxedo jacket, warm amber light and dark red velvet, blurred Belle Époque hotel lobby behind her. Bust framing, centrally framed face with generous breathing space and striking warm rim lighting, actual film still aesthetic with restrained texture. Original character, no actor likeness, no gun, no letters, words, logos, framing bars, watermark or typography."
+  },
+  {
+    "path": "/images/editorial-ai/photobooth-ia-bal-romantique.webp",
+    "kind": "ai_generated",
+    "generatedAt": "2026-12-23",
+    "prompt": "Use case: historical-scene. A 3:2 landscape invented example portrait for a luxury AI photobooth site. Two fictional adult women who are friends, one in a pale rose period gown and one in a sage silk gown, smiling naturally mid conversation at a candlelit romantic-era ball in a French hôtel particulier. Light-filled background with chandeliers and soft impressionistic brushwork, ivory and antique gold highlights, convincingly textured outfits. Framed from bust up, centered faces without cutoff, whimsical and elegant original historical fantasy. No letters, words, brands, prints, watermarks or frames."
   }
 ]

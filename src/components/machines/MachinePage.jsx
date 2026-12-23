@@ -150,7 +150,7 @@ function MediaDialog({ media, onClose }) {
   );
 }
 
-export default function MachinePage({ machineKey, children }) {
+export default function MachinePage({ machineKey, afterHero, children }) {
   const page = machinePages[machineKey];
   const heroWidths = page.heroWidths || [480, 900, 1440];
   const rootRef = useRevealMotion(machineKey);
@@ -241,11 +241,12 @@ export default function MachinePage({ machineKey, children }) {
               }}
             />
             <figcaption>
-              <span>{page.label}</span>
+              <span>{page.heroCaptionLabel || page.label}</span>
               <strong>{page.promise}</strong>
             </figcaption>
           </figure>
         </section>
+        {afterHero}
         <section
           id="experience"
           className={`marketing-machine ${styles.section} ${styles.light}`}
@@ -253,7 +254,7 @@ export default function MachinePage({ machineKey, children }) {
           <div className={styles.wrap}>
             <Aliases page={page} section="experience" />
             <Heading eyebrow={page.galleryEyebrow || "La machine · L’expérience · La personnalisation"}>
-              Découvrez le {page.name}.
+              {page.galleryTitle || `Découvrez le ${page.name}.`}
             </Heading>
             <span
               id="personnalisation"

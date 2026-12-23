@@ -21,7 +21,7 @@ const machinePresentation = {
     text: photoboothIa.short,
     image: photoboothIa.image,
     alt: photoboothIa.alt,
-    facts: ["Plusieurs styles IA", "Univers de marque sur demande", "Version numérique ou imprimée selon formule"],
+    facts: ["Décors, tenues et styles combinables", "Univers de marque sur demande", "Version numérique ou imprimée selon formule"],
     capacity: "Selon configuration",
   },
   photobooth: { type: "Photo & impression", tag: "Le plus demandé", line: "Les sourires deviennent des souvenirs.", text: "Notre borne noir et or réunit vos invités devant l’objectif. Ils posent, personnalisent leur photo et repartent avec un tirage selon la formule choisie.", facts: ["Tirages personnalisés selon formule", "Animateur sur place", "Galerie après l’événement"], capacity: "Petits et moyens groupes" },
@@ -60,6 +60,7 @@ function MachineCard({ machine, index }) {
         <p className="prst-machine-line">{view.line}</p><p>{view.text}</p>
         <ul className="prst-checks">{view.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
         <div className="prst-machine-bottom"><div className="prst-machine-actions"><a className="prst-button" href={machine.bookingUrl}>Choisir cette machine <Arrow /></a><a className="prst-text-link" href={`${machine.href}/`}>Découvrir en détail <Arrow /></a></div></div>
+        {machine.videoHref && <a className="prst-text-link" href={machine.videoHref}>Voir la vidéo <Arrow /></a>}
       </div>
     </article>
   );

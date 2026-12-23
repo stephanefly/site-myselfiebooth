@@ -1,6 +1,10 @@
 import MachinePage from "../components/machines/MachinePage";
-import PhotoboothIaSections from "../components/machines/PhotoboothIaSections";
+import PhotoboothIaSections, { PhotoboothIaVideo } from "../components/machines/PhotoboothIaSections";
 
 export default function PhotoboothIaPage() {
-  return <MachinePage machineKey="photobooth-ia"><PhotoboothIaSections /></MachinePage>;
+  return (
+    <MachinePage machineKey="photobooth-ia" afterHero={<PhotoboothIaVideo />}>
+      <PhotoboothIaSections />
+    </MachinePage>
+  );
 }

@@ -65,7 +65,7 @@ export const machines = [
   {
     ...photoboothIa,
     href: `${photoboothIa.href}/`,
-    photoLabel: "Extrait de la vidéo officielle",
+    photoLabel: "Illustration IA",
     tag: "Votre marque dans le portrait",
     text: "Vos invités prennent la pose et découvrent leur portrait dans un univers créé à partir de votre brief.",
     features: [

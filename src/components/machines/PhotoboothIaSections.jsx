@@ -11,10 +11,10 @@ import styles from "./MachinePage.module.css";
 import ia from "./PhotoboothIaSections.module.css";
 
 const steps = [
-  "Les invités prennent une photo.",
-  "Ils choisissent leur univers.",
-  "MySelfieStudio® transforme leur portrait.",
-  "Ils récupèrent leur création en version numérique ou imprimée, selon la formule.",
+  { title: "Prendre la pose", text: "La borne prend une photo. Le visage, l’expression et la pose servent de point de départ à la transformation." },
+  { title: "Choisir un univers", text: "À l’écran, chaque invité sélectionne l’un des univers préparés pour l’événement." },
+  { title: "Transformer le portrait", text: "MySelfieStudio® interprète la photo dans le style choisi. Un portrait peut changer de tenue, d’époque ou de décor, ou passer d’un rendu photo à un dessin." },
+  { title: "Repartir avec sa création", text: "Le portrait est remis en numérique ou imprimé, selon la formule." },
 ];
 
 function trackInteraction(name) {
@@ -48,7 +48,7 @@ function PortraitComparison({ pair }) {
   );
 }
 
-export default function PhotoboothIaSections() {
+export function PhotoboothIaVideo() {
   const played = useRef(false);
 
   function trackPlay() {
@@ -57,6 +57,29 @@ export default function PhotoboothIaSections() {
     trackInteraction("photobooth_ia_video_play");
   }
 
+  return (
+    <section id="demonstration" className={`marketing-machine ${styles.section}`}>
+      <div className={`${styles.wrap} ${ia.demo}`}>
+        <div>
+          <Heading eyebrow="Vidéo officielle · 30 secondes">{photoboothIaVideo.title}</Heading>
+          <div id="description-video-ia" className={ia.copy}>
+            <p>Regardez les invités prendre la pose, découvrir leur portrait transformé et réagir. La vidéo présente des rendus Miami, manga et cinéma.</p>
+            <p>Le montage signale ses reconstitutions par la mention « Avant reconstitué par IA ».</p>
+          </div>
+        </div>
+        <video controls playsInline preload="none" loading="lazy" width="540" height="960"
+          poster={photoboothIaVideo.poster} onPlay={trackPlay}
+          aria-label={photoboothIaVideo.title} aria-describedby="description-video-ia">
+          <source src={photoboothIaVideo.webm} type="video/webm" />
+          <source src={photoboothIaVideo.mp4} type="video/mp4" />
+          <a href={photoboothIaVideo.mp4}>Voir la vidéo au format MP4</a>
+        </video>
+      </div>
+    </section>
+  );
+}
+
+export default function PhotoboothIaSections() {
   return (
     <>
       {photoboothIaComparisons.length > 0 && (
@@ -71,7 +94,9 @@ export default function PhotoboothIaSections() {
       )}
       <section id="univers-ia" className={`marketing-machine ${styles.section}`}>
         <div className={styles.wrap}>
-          <Heading>Les univers du Photobooth IA</Heading>
+          <Heading text="Une même pose peut devenir un portrait de manga au milieu de lanternes, une affiche rétro sur un toit de Paris ou un tableau dans un château. On combine le décor, l’époque, la tenue, les couleurs et le style pour créer des possibilités presque infinies.">
+            Des univers à décliner à l’infini
+          </Heading>
           <ul className={ia.examples}>
             {photoboothIaStyles.map(({ name, description }) => (
               <li key={name}><h3>{name}</h3><p>{description}</p></li>
@@ -83,31 +108,16 @@ export default function PhotoboothIaSections() {
         <div className={styles.wrap}>
           <Heading eyebrow="De la prise de vue au portrait">Comment fonctionne MySelfieStudio® ?</Heading>
           <div className={styles.offerGrid}>
-            <ol className={ia.steps}>{steps.map((step) => <li key={step}>{step}</li>)}</ol>
+            <ol className={ia.steps}>
+              {steps.map(({ title, text }) => <li key={title}><strong>{title}</strong><p>{text}</p></li>)}
+            </ol>
             <div className={ia.copy}>
-              <p>Nous avons développé MySelfieStudio® pour nos animations. Pour une activation marketing, un salon ou un lancement de produit, nous pouvons créer un univers à partir de votre charte et du thème de l’événement.</p>
-              <p>Pour un mariage, un anniversaire ou une soirée privée, choisissez un style qui reprend l’ambiance de la fête. Si vous êtes une agence événementielle, nous pouvons préparer l’expérience à partir du brief de votre client.</p>
+              <h3>Préparer les choix de vos invités</h3>
+              <p>Avant l’événement, nous définissons ensemble la sélection qui sera proposée à la borne. Pour un mariage, cela peut être un bal d’époque et une affiche de cinéma. Pour une soirée d’entreprise, un décor futuriste décliné dans les couleurs de la marque peut côtoyer un style illustré.</p>
+              <p>MySelfieStudio®, notre logiciel, permet de préparer des univers à partir du thème ou de la charte de l’événement. Les styles et les options sont convenus en amont selon la formule.</p>
               <a className={styles.textLink} href={photoboothIa.bookingUrl} data-event="cta_quote_click" data-event-label="Photobooth IA – univers personnalisé">Parler de mon événement</a>
             </div>
           </div>
-        </div>
-      </section>
-      <section id="demonstration" className={`marketing-machine ${styles.section}`}>
-        <div className={`${styles.wrap} ${ia.demo}`}>
-          <div>
-            <Heading eyebrow="Vidéo officielle · 30 secondes">{photoboothIaVideo.title}</Heading>
-            <div id="description-video-ia" className={ia.copy}>
-              <p>Des invités prennent la pose et découvrent leurs portraits transformés. Le montage montre les rendus Miami, manga et cinéma, puis un aperçu d’autres univers.</p>
-              <p>Les images signalées « Avant reconstitué par IA » sont des reconstitutions utilisées dans le montage.</p>
-            </div>
-          </div>
-          <video controls playsInline preload="none" loading="lazy" width="540" height="960"
-            poster={photoboothIaVideo.poster} onPlay={trackPlay}
-            aria-label={photoboothIaVideo.title} aria-describedby="description-video-ia">
-            <source src={photoboothIaVideo.webm} type="video/webm" />
-            <source src={photoboothIaVideo.mp4} type="video/mp4" />
-            <a href={photoboothIaVideo.mp4}>Voir la vidéo au format MP4</a>
-          </video>
         </div>
       </section>
       {photoboothIaProjects.length > 0 && (
