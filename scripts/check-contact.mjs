@@ -1,62 +1,40 @@
 import assert from "node:assert/strict";
-import { readFile, readdir } from "node:fs/promises";
-import { contactAccessKey, contactEndpoint, contactThanksUrl, sendContact } from "../src/lib/contactForm.mjs";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { quoteUrl } from "../src/data/quote.mjs";
 
-const html = await readFile(new URL("../out/contact/index.html", import.meta.url), "utf8");
-const form = html.match(/<form\b[^>]*>[\s\S]*?<\/form>/)?.[0];
-assert.ok(form, "Export must include the contact form");
-assert.ok(form.includes(`action="${contactEndpoint}"`));
-assert.match(form, /method="post"/);
-assert.match(html, /id="formulaire-devis"/);
-for (const name of ["company", "city", "event_date", "phone"]) {
-  const field = form.match(new RegExp(`<input\\b[^>]*name="${name}"[^>]*>`))?.[0];
-  assert.ok(field && !field.includes("required"), `${name} must be optional`);
-}
-for (const name of ["name", "email", "message"]) {
-  const field = form.match(new RegExp(`<(?:input|textarea)\\b[^>]*name="${name}"[^>]*>`))?.[0];
-  assert.ok(field?.includes("required"), `${name} must be required`);
-  if (name === "email") assert.match(field, /type="email"/);
-}
-assert.ok(form.includes(`name="redirect" value="${contactThanksUrl}"`));
-assert.ok(form.includes(`name="access_key" value="${contactAccessKey}"`));
-assert.match(form, /<input\b(?=[^>]*type="checkbox")(?=[^>]*name="botcheck")[^>]*>/);
-assert.match(form, /<input\b(?=[^>]*type="checkbox")(?=[^>]*name="prestation_photobooth-ia")(?=[^>]*value="Photobooth IA")[^>]*>/);
-const source = await readFile(new URL("../src/pages/contact/index.jsx", import.meta.url), "utf8");
-assert.match(source, /onSubmit=\{submit\}/);
-assert.doesNotMatch(source, /formsubmit\.co/);
-const thanks = await readFile(new URL("../out/contact/merci/index.html", import.meta.url), "utf8");
-assert.match(thanks, /name="robots" content="noindex, follow"/);
-const files = await readdir(new URL("../out/", import.meta.url), { recursive: true });
+const out = fileURLToPath(new URL("../out/", import.meta.url));
+const files = await readdir(out, { recursive: true });
+const pages = files.filter(file => file.endsWith(".html"));
+assert.ok(pages.length > 0, "The static site must be built first");
 assert.ok(!files.some(file => /\.php$/i.test(file)), "Static export must not include PHP");
-const data = new FormData();
-data.set("name", "Test");
-data.set("email", "visitor@example.com");
-data.set("message", "Une question sur un événement.");
-data.set("company", "Agence Test");
-data.set("prestation_photobooth", "Photobooth");
-data.set("prestation_photobooth-ia", "Photobooth IA");
-data.set("redirect", contactThanksUrl);
-let calls = 0;
-await sendContact(data, { fetchImpl: async (url, options) => {
-  calls++;
-  assert.equal(url, "https://api.web3forms.com/submit");
-  const payload = JSON.parse(options.body);
-  assert.equal(payload.access_key, contactAccessKey);
-  assert.equal(payload.email, "visitor@example.com");
-  assert.equal(payload.message, data.get("message"));
-  assert.equal(payload.company, data.get("company"));
-  assert.equal(payload.prestations, "Photobooth, Photobooth IA");
-  assert.ok(!("prestation_photobooth-ia" in payload));
-  assert.ok(!("redirect" in payload));
-  return { ok: true, json: async () => ({ success: true }) };
-} });
-assert.equal(calls, 1);
-for (const response of [
-  { ok: false, json: async () => ({ success: true }) },
-  { ok: true, json: async () => ({ success: false }) },
-  { ok: true, json: async () => ({ success: "true" }) },
-  { ok: true, json: async () => { throw new SyntaxError("Invalid JSON"); } },
-]) await assert.rejects(sendContact(data, { fetchImpl: async () => response }));
-await assert.rejects(sendContact(data, { fetchImpl: async () => { throw new TypeError("Network failure"); } }));
-assert.equal(data.get("message"), "Une question sur un événement.");
-console.log("Web3Forms export and submission handling verified: valid acknowledgement, failed requests, unchanged input and no PHP. No message sent.");
+assert.ok(!files.includes(path.join("contact", "merci", "index.html")), "Former quote confirmation must be retired");
+
+const crm = new URL(quoteUrl);
+const quoteLabel = /^(?:(?:le |ouvrir le )?formulaire de devis|devis(?: gratuit)?$|(?:demander|obtenir|recevoir|vérifier ma date et obtenir) (?:un |mon )?devis|créer ma formule|choisir (?:cette machine|ce pack)|imaginer mon événement|composer ma demande|recevoir une proposition|obtenir une proposition sur mesure)/i;
+let quoteLinks = 0;
+for (const file of pages) {
+  const html = await readFile(path.join(out, file), "utf8");
+  assert.doesNotMatch(html, /<form\b|formulaire-devis|web3forms/i, `${file} contains the former quote form`);
+
+  for (const [, attributes, content] of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const href = attributes.match(/\bhref="([^"]+)"/)?.[1];
+    if (!href) continue;
+    const label = content.replace(/<[^>]*>/g, "").replace(/[↗→]/g, "").trim();
+    const destination = new URL(href.replaceAll("&amp;", "&"), "https://myselfiebooth-paris.fr");
+    if (destination.origin !== crm.origin && !quoteLabel.test(label) && !/\bdata-(?:analytics-)?event="(?:cta_quote_click|click_devis)"/.test(attributes)) continue;
+    assert.equal(destination.origin + destination.pathname, crm.href, `${file}: ${label} (${href})`);
+    assert.equal(destination.hash, "", `${file}: ${label} must open the CRM form at its start`);
+    quoteLinks++;
+  }
+}
+
+const contact = await readFile(path.join(out, "contact", "index.html"), "utf8");
+assert.ok(contact.includes(`href="${quoteUrl}"`), "Contact page must link directly to the CRM");
+assert.match(contact, /href="tel:[^"]+"/);
+assert.match(contact, /href="mailto:[^"]+"/);
+const llms = await readFile(path.join(out, "llms.txt"), "utf8");
+assert.ok(llms.includes(`Demande de devis : ${quoteUrl}`), "The public site summary must use the configured quote URL");
+assert.ok(quoteLinks > pages.length, "Expected quote links throughout the site");
+console.log(`Checked ${quoteLinks} direct quote links across ${pages.length} pages. No local quote form.`);

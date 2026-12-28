@@ -91,7 +91,7 @@ function normalizePath(value) {
   return value.split("?")[0].replace(/\/+$/, "") || "/";
 }
 
-export default function Navbar({ quoteFormUrl = siteConfig.quoteFormUrl }) {
+export default function Navbar() {
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState(null);
@@ -390,7 +390,7 @@ export default function Navbar({ quoteFormUrl = siteConfig.quoteFormUrl }) {
         </div>
         <a
           className={styles.cta}
-          href={quoteFormUrl}
+          href={siteConfig.quoteUrl}
           onClick={closeAll}
           data-event="cta_quote_click"
         >

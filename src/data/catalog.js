@@ -23,7 +23,7 @@ export const machines = [
     attendant: "Inclus",
     personalization: "Template photo sur mesure créé par notre designer avec une IA spécialisée, inclus dans la prestation",
     sharing: "Photos numeriques et galerie web apres l'evenement",
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Photobooth",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Photobooth`,
     includes: [
       "Impressions illimitées selon la formule",
       "Livraison et installation",
@@ -75,7 +75,7 @@ export const machines = [
     attendant: "Inclus",
     personalization: "Template photo sur mesure créé par notre designer avec une IA spécialisée, inclus dans la prestation",
     sharing: "Photos numeriques et galerie web",
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Miroirbooth",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Miroirbooth`,
     includes: [
       "Impressions illimitées selon la formule",
       "Livraison et installation",
@@ -122,7 +122,7 @@ export const machines = [
     attendant: "Inclus",
     personalization: "Habillage video personnalise",
     sharing: "Videos partageables et galerie web",
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=360Booth",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=360Booth`,
     includes: [
       "Vidéos 4K illimitées",
       "Jusqu'à 5 personnes",
@@ -169,7 +169,7 @@ export const machines = [
     attendant: "Oui",
     personalization: "Habillage video personnalise",
     sharing: "Videos et galerie web",
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=360Airbooth",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=360Airbooth`,
     includes: [
       "Vidéos 4K illimitées",
       "Jusqu'à 10 personnes",
@@ -209,7 +209,7 @@ export const machines = [
     attendant: "Selon formule",
     personalization: "Visuel personnalise",
     sharing: "Photos numeriques et galerie web",
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Ipadbooth",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Ipadbooth`,
     includes: [
       "Montage rapide",
       "Photos numériques illimitées",
@@ -245,7 +245,7 @@ export const machines = [
     attendant: "Selon formule",
     personalization: "Visuel et decor personnalisables",
     sharing: "Photos et options de tirage selon formule",
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Voguebooth",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Voguebooth`,
     includes: [
       "Livraison et installation",
       "Personnalisation du visuel",
@@ -297,7 +297,7 @@ export const machines = [
     sharing: "Galerie web photo et video",
     priceFrom: 750,
     catalogPrice: "5 h : 750 €",
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Miroirbooth,360Booth",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Miroirbooth,360Booth`,
     includes: [
       "Miroirbooth + 360 Booth",
       "Livraison et installation",
@@ -333,7 +333,7 @@ export const machines = [
     attendant: "Equipe adaptee",
     personalization: "Parcours sur mesure",
     sharing: "Selon machines et options",
-    bookingUrl: siteConfig.contactUrl,
+    bookingUrl: siteConfig.quoteUrl,
     includes: [
       "Réduction selon le combo",
       "Organisation adaptée au lieu",
@@ -386,7 +386,7 @@ export const servicePacks = [
     saving: "100 € économisés",
     description: "Photos imprimées, messages audio et porte-clés : trois souvenirs à emporter.",
     features: ["Photobooth pendant 5 h", "Phonebooth audio", "100 porte-clés photo"],
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Photobooth&options=Phonebooth&portecles=100",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Photobooth&options=Phonebooth&portecles=100`,
   },
   {
     key: "immersion-360",
@@ -405,7 +405,7 @@ export const servicePacks = [
     saving: "100 € économisés",
     description: "Vidéos 360, messages filmés et fond LED pour une expérience entièrement visuelle.",
     features: ["360 Booth pendant 5 h", "Livre d'or vidéo", "Fond LED 360 offert"],
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=360Booth&options=VideoLivreOr,Fond360",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=360Booth&options=VideoLivreOr,Fond360`,
   },
   {
     key: "signature",
@@ -424,7 +424,7 @@ export const servicePacks = [
     saving: "150 € économisés",
     description: "Miroir photo, messages vidéo et accueil premium réunis dans une formule élégante.",
     features: ["Miroirbooth pendant 5 h", "Livre d'or vidéo", "Panneau fontaine"],
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Miroirbooth&options=VideoLivreOr,PanneauFontaine",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Miroirbooth&options=VideoLivreOr,PanneauFontaine`,
   },
   {
     key: "duo-vip",
@@ -443,7 +443,7 @@ export const servicePacks = [
     saving: "300 € économisés",
     description: "Photos au Miroirbooth et vidéos 360 pour répartir le passage des invités.",
     features: ["Miroirbooth + 360 Booth", "Phonebooth audio", "Mur floral offert"],
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Miroirbooth,360Booth&options=Phonebooth,MurFloral",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Miroirbooth,360Booth&options=Phonebooth,MurFloral`,
     featured: true,
   },
   {
@@ -463,7 +463,7 @@ export const servicePacks = [
     saving: "100 € économisés",
     description: "Studio VOGUE avec photographe et impressions pour un rendu éditorial complet.",
     features: ["Vogue Booth", "Photographe dédié", "Impressions instantanées"],
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Voguebooth&options=PhotographeVoguebooth,ImpressionVoguebooth",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Voguebooth&options=PhotographeVoguebooth,ImpressionVoguebooth`,
   },
   {
     key: "mariage-prestige",
@@ -482,7 +482,7 @@ export const servicePacks = [
     saving: "550 € économisés",
     description: "Photo, vidéo 360, Vogue Booth et décors réunis pour les grands événements.",
     features: ["Miroirbooth + 360 Booth", "Vogue Booth", "Fond LED et mur floral offerts"],
-    bookingUrl: "https://reservation.myselfiebooth-paris.fr/?prestations=Miroirbooth,360Booth,Voguebooth&options=Fond360,MurFloral",
+    bookingUrl: `${siteConfig.quoteUrl}?prestations=Miroirbooth,360Booth,Voguebooth&options=Fond360,MurFloral`,
     featured: true,
   },
 ];

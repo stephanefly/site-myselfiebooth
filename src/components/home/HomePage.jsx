@@ -23,7 +23,7 @@ function SectionIntro({ eyebrow, title }) {
 }
 
 function QuoteButton({ className = "home-button home-button-primary" }) {
-  return <a className={className} href={siteConfig.quoteFormUrl} data-event="cta_quote_click" data-event-label="Accueil devis">{siteConfig.primaryCtaLabel}</a>;
+  return <a className={className} href={siteConfig.quoteUrl} data-event="cta_quote_click" data-event-label="Accueil devis">{siteConfig.primaryCtaLabel}</a>;
 }
 
 const featuredServices = services.filter((service) =>
@@ -173,7 +173,7 @@ export default function HomePage() {
             <h2 id="home-event-title">Un événement à votre image.</h2>
             <p className="home-event-description">Parlons de vos envies pour créer un moment qui vous ressemble.</p>
           </div>
-          <a className="home-event-button" href={siteConfig.contactUrl} data-event="contact_click" data-event-label="Accueil événement">
+          <a className="home-event-button" href={siteConfig.quoteUrl} data-event="cta_quote_click" data-event-label="Accueil événement">
             Parlons de votre événement <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -213,11 +213,11 @@ export default function HomePage() {
         <div className="home-container home-booking-band-inner">
           <div className="home-booking-heading"><p className="home-eyebrow">Demande de devis</p><h2>Notre formulaire de devis photobooth</h2></div>
           <ol className="home-booking-steps">
-            <li><strong>1. Votre événement</strong><span>Indiquez la date et la ville si vous les connaissez.</span></li>
-            <li><strong>2. Vos envies</strong><span>Précisez le type d’événement et l’animation qui vous intéresse.</span></li>
+            <li><strong>1. Vos animations</strong><span>Choisissez vos animations, les options et la durée.</span></li>
+            <li><strong>2. Votre événement</strong><span>Indiquez la date, le lieu et vos coordonnées.</span></li>
             <li><strong>3. Votre proposition</strong><span>Nous revenons vers vous par e-mail pour vérifier la disponibilité et adapter la formule.</span></li>
           </ol>
-          <a className="home-button home-button-primary" href={siteConfig.quoteFormUrl} data-event="click_devis">Ouvrir le formulaire de devis</a>
+          <a className="home-button home-button-primary" href={siteConfig.quoteUrl} data-event="click_devis">Ouvrir le formulaire de devis</a>
         </div>
       </section>
 

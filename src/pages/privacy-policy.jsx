@@ -16,8 +16,8 @@ export default function PrivacyPolicy() {
           text: "Ces informations servent à répondre à votre demande, établir une proposition, préparer la prestation et assurer le suivi de la relation commerciale.",
         },
         {
-          title: "Acheminement des messages",
-          text: "Les messages du formulaire de contact sont transmis à notre équipe via Web3Forms, qui assure leur acheminement vers contact@myselfiebooth-paris.fr. Les informations envoyées comprennent les champs que vous renseignez dans le formulaire.",
+          title: "Demandes de devis",
+          text: "Les informations saisies dans le formulaire de réservation MySelfieBooth sont transmises à notre équipe pour traiter votre demande de devis.",
         },
         {
           title: "Mesure d'audience et cookies",

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Layout from "../../components/Layout";
 import useRevealMotion from "../../hooks/useRevealMotion";
-import { eventBrandLogos, faqJsonLd } from "../../data/site";
+import { eventBrandLogos, faqJsonLd, siteConfig } from "../../data/site";
 import {
   machines,
   customizations,
@@ -10,7 +10,6 @@ import {
   gallery,
   packages,
   faq,
-  quoteFormUrl,
 } from "../../components/corporate/content";
 import styles from "../../components/corporate/Corporate.module.css";
 
@@ -86,7 +85,7 @@ function Quote({
 }) {
   return (
     <a
-      href={quoteFormUrl}
+      href={siteConfig.quoteUrl}
       className={`${styles.button} ${secondary ? styles.outline : ""}`}
       data-event="cta_quote_click"
     >

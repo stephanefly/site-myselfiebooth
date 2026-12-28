@@ -129,8 +129,8 @@ function ShowroomContent({ showroom: manifest }) {
               </a>
               <a
                 className={styles.textLink}
-                href={siteConfig.contactUrl}
-                data-event="contact_click"
+                href={siteConfig.quoteUrl}
+                data-event="cta_quote_click"
               >
                 Imaginer mon événement <Arrow />
               </a>
@@ -314,8 +314,6 @@ function ShowroomContent({ showroom: manifest }) {
         }}
         onMove={move}
         byId={byId}
-        contactUrl={siteConfig.contactUrl}
-        quoteUrl={siteConfig.quoteUrl}
       />
     </div>
   );

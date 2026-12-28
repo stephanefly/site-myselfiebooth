@@ -3,7 +3,7 @@
 > Location de photobooths et expériences photo-vidéo événementielles pour mariages, entreprises, salons, séminaires, anniversaires et soirées.
 
 Site canonique : https://myselfiebooth-paris.fr/
-Demande de devis : https://reservation.myselfiebooth-paris.fr/
+Demande de devis : {{quoteUrl}}
 
 ## Services principaux
 

@@ -10,7 +10,7 @@ const linkGroups = [
       { label: "Les machines et les packs", href: "/prestations/" },
       { label: "Photobooth IA", href: "/photobooth-ia/" },
       { label: "Nos réalisations", href: "/realisations/" },
-      { label: "Le formulaire de devis", href: siteConfig.quoteFormUrl },
+      { label: "Le formulaire de devis", href: siteConfig.quoteUrl },
       { label: "Notre équipe", href: "/a-propos/" },
       { label: "Les conseils du blog", href: "/blog/" },
     ],
@@ -124,7 +124,7 @@ export default function Footer() {
             <a href={siteConfig.phoneHref} data-event="phone_click">{siteConfig.phoneLabel} <span aria-hidden="true">↗</span></a>
             <div className="footer-contact-actions">
               <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-              <a href="/contact/">Envoyer un message <span aria-hidden="true">↗</span></a>
+              <a href={siteConfig.contactUrl}>Nous contacter <span aria-hidden="true">↗</span></a>
             </div>
             <SocialMedia />
           </div>

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { quoteUrl } from "../src/data/quote.mjs";
 
 // Run after npm run build. This checks the exported customer-facing page.
 const html = readFileSync("out/evenements/corporates/index.html", "utf8");
@@ -54,11 +55,8 @@ assert.ok(
   "No wedding asset",
 );
 assert.ok(!/\b\d+\s*€/.test(main), "No fixed corporate price");
-const quoteLinks = [
-  ...main.matchAll(
-    /<a\b[^>]+href="(?:https:\/\/reservation\.myselfiebooth-paris\.fr\/|\/contact\/#formulaire-devis)"/g,
-  ),
-];
+const quoteLinks = [...main.matchAll(/<a\b[^>]+href="([^"]+)"/g)]
+  .filter(([, href]) => href === quoteUrl);
 assert.ok(
   quoteLinks.length >= 7,
   "Quote CTAs at all strategic conversion points",

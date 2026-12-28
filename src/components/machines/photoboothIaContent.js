@@ -6,7 +6,6 @@ export const photoboothIaContent = {
   heroSecondaryLink: { href: "#demonstration", label: "Voir la démo en 30 s" },
   heroCaptionLabel: "Illustration IA",
   showTemplatePersonalization: false,
-  quoteFormUrl: photoboothIa.bookingUrl,
   breadcrumbs: [
     { label: "Accueil", href: "/" },
     { label: "Prestations", href: "/prestations/" },

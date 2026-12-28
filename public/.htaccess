@@ -1,5 +1,6 @@
 RewriteEngine On
 RewriteRule ^api/contact\.php$ - [G,L,NC]
+RewriteRule ^contact/merci(?:/index\.html|/|\.html)?$ - [G,L,NC]
 
 # Ne pas afficher le contenu des répertoires sans page d'accueil.
 Options -Indexes

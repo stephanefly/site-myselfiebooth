@@ -8,19 +8,19 @@ import AnalyticsEvents from "./AnalyticsEvents";
 import AnalyticsConsent from "./AnalyticsConsent";
 import Breadcrumbs from "./Breadcrumbs";
 
-const Layout = ({ children, metaProps, showPreFooter = true, showTemplatePersonalization = true, quoteFormUrl }) => {
+const Layout = ({ children, metaProps, showPreFooter = true, showTemplatePersonalization = true }) => {
   return (
     <>
       <Meta {...metaProps} />
       <AnalyticsConsent />
       <AnalyticsEvents />
       <a className="skip-link" href="#contenu">Aller au contenu</a>
-      <Navbar quoteFormUrl={quoteFormUrl} />
+      <Navbar />
       <Breadcrumbs />
       <main id="contenu">{children}{showTemplatePersonalization && <TemplatePersonalization />}</main>
-      {showPreFooter && <PreFooter quoteUrl={quoteFormUrl} />}
+      {showPreFooter && <PreFooter />}
       <Footer />
-      <MobileQuoteBar quoteFormUrl={quoteFormUrl} />
+      <MobileQuoteBar />
     </>
   );
 };

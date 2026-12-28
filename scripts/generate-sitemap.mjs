@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { quoteUrl } from "../src/data/quote.mjs";
 
 const root = process.cwd();
 const staticRoutes = JSON.parse(
@@ -69,4 +70,6 @@ const sitemap = [
 ].join("\n");
 
 await writeFile(resolve(root, "public/sitemap.xml"), sitemap, "utf8");
+const llms = await readFile(resolve(root, "src/data/llms.txt"), "utf8");
+await writeFile(resolve(root, "public/llms.txt"), llms.replace("{{quoteUrl}}", quoteUrl), "utf8");
 console.log(`Generated sitemap with ${routes.length} URLs.`);

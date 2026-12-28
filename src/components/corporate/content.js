@@ -1,7 +1,5 @@
-import { siteConfig } from "../../data/site";
 import { photoboothIa } from "../../data/photoboothIa";
 
-export const quoteFormUrl = siteConfig.quoteFormUrl;
 export const machines = [
   {
     name: "Photobooth personnalisé",

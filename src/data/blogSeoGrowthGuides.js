@@ -1,4 +1,5 @@
 import { section } from "./blogGuideFactory";
+import { siteConfig } from "./site";
 
 const publishedAt = "13 octobre 2026";
 const publishedIso = "2026-10-13";
@@ -6,7 +7,7 @@ const publishedIso = "2026-10-13";
 const commonLinks = [
   { label: "Voir toutes les prestations", href: "/prestations/" },
   { label: "Voir les réalisations réelles", href: "/realisations/" },
-  { label: "Demander un devis", href: "https://reservation.myselfiebooth-paris.fr/" },
+  { label: "Demander un devis", href: siteConfig.quoteUrl },
 ];
 
 function growthGuide({

@@ -187,7 +187,7 @@ export default function MachinePage({ machineKey, afterHero, children }) {
   };
 
   return (
-    <Layout metaProps={meta} quoteFormUrl={page.quoteFormUrl} showTemplatePersonalization={page.showTemplatePersonalization}>
+    <Layout metaProps={meta} showTemplatePersonalization={page.showTemplatePersonalization}>
       <div ref={rootRef} className={styles.page} data-machine={machineKey}>
         <section
           className={`marketing-machine ${styles.hero}`}
@@ -204,7 +204,7 @@ export default function MachinePage({ machineKey, afterHero, children }) {
             <p className={styles.headline}>{page.headline}</p>
             <p className={styles.heroIntro}>{page.intro}</p>
             <div className={styles.actions}>
-              <a href={page.bookingUrl} className={styles.primary} data-event={page.quoteFormUrl ? "cta_quote_click" : undefined}>
+              <a href={page.bookingUrl} className={styles.primary} data-event={page.key === "photobooth-ia" ? "cta_quote_click" : undefined}>
                 Demander mon devis <Arrow />
               </a>
               <a href={page.heroSecondaryLink?.href || "#experience"} className={styles.textLink}>
@@ -317,7 +317,7 @@ export default function MachinePage({ machineKey, afterHero, children }) {
                 />
                 <Aliases page={page} section="installation" />
                 <p className={styles.technical}>{page.technical.join(" · ")}</p>
-                <a href={page.bookingUrl} className={styles.primary} data-event={page.quoteFormUrl ? "cta_quote_click" : undefined}>
+                <a href={page.bookingUrl} className={styles.primary} data-event={page.key === "photobooth-ia" ? "cta_quote_click" : undefined}>
                   Recevoir mon devis <Arrow />
                 </a>
                 <a href={siteConfig.phoneHref} className={styles.phone}>

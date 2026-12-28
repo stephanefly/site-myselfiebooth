@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { quoteUrl } from "../src/data/quote.mjs";
 
 const routes = ["", "photobooth-ia", "prestations/photobooth", "prestations/miroirbooth", "prestations/videobooth", "prestations/voguebooth", "options/phonebooth", "prestations", "paris", "location-photobooth/seine-et-marne", "evenements/corporates", "contact", "blog/comparer-les-animations-photobooth", "prestations/packvip"];
 const decode = text => text.replaceAll("&#x27;", "'").replaceAll("&#39;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&").replaceAll("<!-- -->", "");
@@ -23,10 +24,10 @@ for (const route of routes) {
     assert.equal(service.offers, undefined, "A machine alone must not publish a price in its schema");
   }
   if (["", "prestations", "evenements/corporates"].includes(route)) {
-    assert.match(html, /href="\/contact\/#formulaire-devis"/, `Quote form link on /${route}`);
+    assert.ok(html.includes(`href="${quoteUrl}"`), `Quote form link on /${route}`);
   }
   if (route === "contact") {
-    assert.match(html, /id="formulaire-devis"/, "Quote form anchor exists");
+    assert.doesNotMatch(html, /<form\b/, "The contact page links to the CRM form");
   }
   if (route === "prestations/packvip") {
     const service = schemas.find(s => s["@type"] === "Service");

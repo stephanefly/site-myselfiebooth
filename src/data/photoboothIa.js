@@ -1,10 +1,12 @@
+import { siteConfig } from "./site";
+
 export const photoboothIa = {
   key: "photobooth-ia",
   name: "Photobooth IA",
   href: "/photobooth-ia",
   image: "/images/editorial-ai/photobooth-ia-couverture-900.webp",
   alt: "Illustration IA d’un même portrait en tenue de soirée et en aventurière de science-fiction",
-  bookingUrl: "/contact/?prestations=photobooth-ia#formulaire-devis",
+  bookingUrl: `${siteConfig.quoteUrl}?prestations=photobooth-ia`,
   short: "Vos invités posent et se découvrent dans l’univers de leur choix.",
 };
 

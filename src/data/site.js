@@ -1,11 +1,12 @@
+import { quoteUrl } from "./quote.mjs";
+
 const GOOGLE_PLACE_ID = "ChIJP2dCemoVuCMRaY5EKxf6mI4";
 
 export const siteConfig = {
   name: "MySelfieBooth",
   baseUrl: "https://myselfiebooth-paris.fr",
-  quoteUrl: "https://reservation.myselfiebooth-paris.fr/",
+  quoteUrl,
   contactUrl: "/contact/",
-  quoteFormUrl: "/contact/#formulaire-devis",
   phoneLabel: "06 99 73 39 98",
   phoneHref: "tel:0699733998",
   phoneInternational: "+33 6 99 73 39 98",

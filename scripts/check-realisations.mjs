@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { quoteUrl } from "../src/data/quote.mjs";
 import {
   availableFilters,
   automaticPlaybackAllowed,
@@ -151,7 +152,7 @@ assert.ok(
 );
 assert.match(main, /Voir plus de réalisations/);
 assert.match(main, /href="\/evenements\/corporates\/"/);
-assert.match(main, /href="https:\/\/reservation.myselfiebooth-paris.fr\/"/);
+assert.ok(main.includes('href="' + quoteUrl + '"'));
 const schemas = [
   ...html.matchAll(
     /<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/g,

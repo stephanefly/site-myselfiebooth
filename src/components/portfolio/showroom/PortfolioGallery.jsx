@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { siteConfig } from "../../../data/site";
 import VideoSurface from "./VideoSurface";
 import {
   availableFilters,
@@ -152,9 +153,9 @@ export default function PortfolioGallery({ items, initialCount, onOpen }) {
             </p>
           )}
           <a
-            href="/contact/"
+            href={siteConfig.quoteUrl}
             className={styles.textLink}
-            data-event="contact_click"
+            data-event="cta_quote_click"
           >
             Parlons de votre projet <Arrow />
           </a>

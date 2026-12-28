@@ -70,7 +70,6 @@ function page({
   caseStudies,
   story,
   primaryCta,
-  requestUrl,
   secondaryCta,
   phoneCta,
   category,
@@ -108,7 +107,6 @@ function page({
     caseStudies,
     story,
     testimonials,
-    requestUrl,
     primaryCta: primaryCta || { label: siteConfig.primaryCtaLabel, href: siteConfig.quoteUrl },
     secondaryCta: secondaryCta || { label: siteConfig.secondaryCtaLabel, href: "/prestations#machines" },
     phoneCta: phoneCta || { label: siteConfig.phoneCtaLabel, href: siteConfig.phoneHref },
@@ -149,9 +147,8 @@ function machinePage(machine) {
     primaryCta: {
       label: machine.key === "personnalise" ? "Créer ma formule sur mesure" : "Choisir " + machine.name,
       href: machine.bookingUrl || siteConfig.quoteUrl,
-      event: machine.key === "personnalise" ? "contact_click" : "cta_quote_click",
+      event: "cta_quote_click",
     },
-    requestUrl: machine.key === "personnalise" ? siteConfig.contactUrl : undefined,
     secondaryCta: {
       label: "Voir les packs et options",
       href: "/prestations/#packs",
@@ -217,8 +214,8 @@ const eventPages = {
     highlights: ["Branding", "Logistique", "Contenus"],
     primaryCta: {
       label: siteConfig.professionalCtaLabel,
-      href: siteConfig.contactUrl,
-      event: "contact_click",
+      href: siteConfig.quoteUrl,
+      event: "cta_quote_click",
     },
     secondaryCta: {
       label: "Voir les formats B2B",

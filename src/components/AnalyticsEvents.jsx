@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { siteConfig } from "../data/site";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-PDS7XZMK";
 const GTM_ENABLED = /^GTM-[A-Z0-9]+$/i.test(GTM_ID);
@@ -41,7 +42,7 @@ export default function AnalyticsEvents() {
             var href = target.href || target.getAttribute("href") || "";
             var normalizedHref = href.toLowerCase();
 
-            if (normalizedHref.indexOf("reservation.myselfiebooth-paris.fr") !== -1) {
+            if (normalizedHref.startsWith(${JSON.stringify(new URL(siteConfig.quoteUrl).origin.toLowerCase() + "/")})) {
               if (normalizedHref.indexOf("brochure") !== -1) return "download_brochure";
               return "click_devis";
             }

@@ -30,7 +30,7 @@ jobs:
       - name: Build static Next.js site
         run: npm run build
 
-      - name: Verify exported contact form without sending email
+      - name: Verify direct CRM quote links in export
         run: node scripts/check-contact.mjs
 
       - name: Verify exported site
@@ -61,31 +61,40 @@ jobs:
           mirror -R --verbose --parallel=4 out/logos/ "$SFTP_PATH/logos/"
           mirror -R --verbose --parallel=4 --exclude-glob _next/ out/ "$SFTP_PATH"
           rm -f "$SFTP_PATH/api/contact.php"
+          rm -f "$SFTP_PATH/contact/merci/index.html"
           bye
           EOF
 
-      - name: Verify deployed contact form and client logos
+      - name: Verify deployed quote links and client logos
         run: |
           node <<'NODE'
           (async () => {
             const { readFileSync } = require('node:fs');
+            const { quoteUrl } = await import('./src/data/quote.mjs');
             const clientLogos = html => {
               const references = html.match(/id="references"[\s\S]*?<\/section>/)?.[0] || '';
               return Array.from(references.matchAll(/src="(\/logos\/[^"]+)"/g), match => match[1]);
             };
             const origin = 'https://myselfiebooth-paris.fr';
-            const headers = { Accept: 'application/json', 'Cache-Control': 'no-cache' };
-            const page = await fetch(`${origin}/contact/?release=${process.env.GITHUB_SHA}`, { headers });
-            if (!page.ok || !(await page.text()).includes('action="https://api.web3forms.com/submit"')) throw new Error('Contact page not available');
+            const headers = { Accept: 'text/html', 'Cache-Control': 'no-cache' };
+            for (const path of ['/', '/contact/', '/prestations/', '/photobooth-ia/']) {
+              const page = await fetch(`${origin}${path}?release=${process.env.GITHUB_SHA}`, { headers });
+              const html = await page.text();
+              if (!page.ok || !html.includes(`href="${quoteUrl}"`) || /<form\b|formulaire-devis/i.test(html)) {
+                throw new Error(`Missing direct CRM link or obsolete form at ${path}`);
+              }
+            }
             const corporate = await fetch(`${origin}/evenements/corporates/?release=${process.env.GITHUB_SHA}`, { headers });
             const expected = clientLogos(readFileSync('out/evenements/corporates/index.html', 'utf8'));
             const deployed = clientLogos(await corporate.text());
             if (!corporate.ok || expected.length === 0 || expected.join('\n') !== deployed.join('\n')) {
               throw new Error('The deployed corporate client logos differ from the exported page');
             }
-            const retired = await fetch(`${origin}/api/contact.php`, { headers });
-            if (retired.status !== 410) throw new Error('Former PHP endpoint must be retired');
-            console.log(`Contact page and ${deployed.length} client logos checked; former PHP endpoint retired. No submission made.`);
+            for (const path of ['/api/contact.php', '/contact/merci/']) {
+              const retired = await fetch(`${origin}${path}`, { headers });
+              if (retired.status !== 410) throw new Error(`Former quote form route must be retired: ${path}`);
+            }
+            console.log(`Direct CRM links and ${deployed.length} client logos checked in production.`);
           })().catch(error => { console.error(error.message); process.exit(1); });
           NODE
 

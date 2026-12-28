@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { siteConfig } from "../../../data/site";
 import VideoSurface from "./VideoSurface";
 import { Arrow } from "./icons";
 import styles from "./Showroom.module.css";
@@ -7,8 +8,6 @@ export default function MediaViewer({
   onClose,
   onMove,
   byId,
-  contactUrl,
-  quoteUrl,
 }) {
   const dialog = useRef(null);
   const [supplement, setSupplement] = useState(null);
@@ -130,8 +129,8 @@ export default function MediaViewer({
             </div>
             <a
               className={styles.primaryButton}
-              href={contactUrl}
-              data-event="contact_click"
+              href={siteConfig.quoteUrl}
+              data-event="cta_quote_click"
             >
               Imaginer mon événement <Arrow />
             </a>
@@ -156,7 +155,7 @@ export default function MediaViewer({
             >
               →
             </button>
-            <a href={quoteUrl} data-event="cta_quote_click">
+            <a href={siteConfig.quoteUrl} data-event="cta_quote_click">
               Demander un devis <Arrow />
             </a>
           </div>
