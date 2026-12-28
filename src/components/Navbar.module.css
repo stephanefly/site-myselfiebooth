@@ -253,19 +253,24 @@
   background: transparent;
   color: #fff;
 }
-.toggle span {
+.toggleLine {
   display: block;
   width: 18px;
   height: 2px;
-  margin: 5px auto;
+  margin-inline: auto;
   background: currentColor;
   transition: transform 0.18s;
 }
-.toggleOpen span:first-child {
-  transform: translateY(3.5px) rotate(45deg);
+.toggleLabel {
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
 }
-.toggleOpen span:last-child {
-  transform: translateY(-3.5px) rotate(-45deg);
+.toggleOpen .toggleLine:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+.toggleOpen .toggleLine:nth-child(2) {
+  transform: translateY(-3px) rotate(-45deg);
 }
 .backdrop {
   display: none;
@@ -312,7 +317,9 @@
     margin-right: auto;
   }
   .toggle {
-    display: block;
+    display: grid;
+    place-content: center;
+    gap: 4px;
   }
   .panel {
     display: none;
@@ -463,7 +470,7 @@
   }
 }
 
-/* An open navigation panel sits above the existing mobile quote bar. */
+/* Keep the open panel above the quote bar and cookie banner. */
 .menuOpen {
-  z-index: 1300;
+  z-index: 1900;
 }

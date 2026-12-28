@@ -223,12 +223,9 @@ export default function Navbar() {
   };
   const toggleGroup = (id) => {
     cancelClose();
-    if (openGroup === id && hoverOpened.current === id)
-      hoverOpened.current = null;
-    else {
-      hoverOpened.current = null;
-      setOpenGroup((current) => (current === id ? null : id));
-    }
+    const openedByHover = hoverOpened.current === id;
+    hoverOpened.current = null;
+    setOpenGroup((current) => (openedByHover || current !== id ? id : null));
   };
   const groupKeyboard = (event, id) => {
     const group = groups.current[id];
@@ -405,8 +402,9 @@ export default function Navbar() {
           aria-expanded={isMenuOpen}
           aria-controls="menu-principal"
         >
-          <span />
-          <span />
+          <span className={styles.toggleLine} aria-hidden="true" />
+          <span className={styles.toggleLine} aria-hidden="true" />
+          <span className={styles.toggleLabel}>Menu</span>
         </button>
       </div>
       {isMenuOpen && (
