@@ -87,16 +87,54 @@
   margin-top: 0.75rem;
 }
 
+figure a.playPromo {
+  position: absolute;
+  z-index: 2;
+  left: 35px;
+  top: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 2rem;
+  color: #fff;
+  background: rgba(15, 15, 13, 0.9);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.playPromo svg {
+  color: var(--gold);
+}
+
+figure a.playPromo:hover {
+  background: #312817;
+}
+
 .demo {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 5rem);
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+}
+
+.demoIntro {
+  align-self: end;
+}
+
+.demoActions {
+  align-self: start;
 }
 
 .demo video {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: center;
+  scroll-margin-block: 90px;
   display: block;
   width: 100%;
+  max-width: clamp(12rem, calc(56.25svh - 6rem), 22rem);
   height: auto;
   aspect-ratio: 9 / 16;
   background: #171410;
@@ -141,6 +179,12 @@
 }
 
 @media (max-width: 760px) {
+  figure a.playPromo {
+    top: auto;
+    bottom: 20px;
+    left: 24px;
+  }
+
   .examples {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -150,7 +194,15 @@
   }
 
   .demo video {
-    max-width: 22rem;
+    grid-area: auto;
+  }
+
+  .demoActions {
+    text-align: center;
+  }
+
+  .demoActions nav {
+    justify-content: center;
   }
 }
 
@@ -167,14 +219,14 @@
   margin-top: 1.25rem;
 }
 
-.copy .jumpLinks a,
+.demoActions .jumpLinks a,
 .copy p a,
 .guide a {
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
 
-.copy .jumpLinks a,
+.demoActions .jumpLinks a,
 .guide a {
   color: var(--gold);
   margin-top: 0;

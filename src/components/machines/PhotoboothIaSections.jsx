@@ -48,7 +48,29 @@ function PortraitComparison({ pair }) {
   );
 }
 
-export function PhotoboothIaVideo() {
+export function PromoLink({ videoRef }) {
+  function playPromo(event) {
+    const video = videoRef.current;
+    if (!video || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    video.focus({ preventScroll: true });
+    video.scrollIntoView({ block: "center", behavior: "instant" });
+    video.play().catch(() => {
+      // Native controls stay available when the browser blocks playback.
+    });
+  }
+
+  return (
+    <a className={ia.playPromo} href="#video-ia" onClick={playPromo} aria-controls="video-ia">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M3 1.5v13L14 8z" />
+      </svg>
+      Voir les réactions · 30 s
+    </a>
+  );
+}
+
+export function PhotoboothIaVideo({ videoRef }) {
   const played = useRef(false);
 
   function trackPlay() {
@@ -60,24 +82,31 @@ export function PhotoboothIaVideo() {
   return (
     <section id="demonstration" className={`marketing-machine ${styles.section}`}>
       <div className={`${styles.wrap} ${ia.demo}`}>
-        <div>
-          <Heading eyebrow="Vidéo officielle · 30 secondes">{photoboothIaVideo.title}</Heading>
+        <div className={ia.demoIntro}>
+          <Heading eyebrow="Film promotionnel · 30 secondes">{photoboothIaVideo.title}</Heading>
           <div id="description-video-ia" className={ia.copy}>
             <p>{photoboothIaVideo.description}</p>
-            <nav className={ia.jumpLinks} aria-label="Préparer la location du photobooth IA">
-              <a href="#evenements-ia">Entreprise ou mariage</a>
-              <a href="#myselfiestudio">Comment ça marche</a>
-              <a href="#formules">Tarif et installation</a>
-            </nav>
           </div>
         </div>
-        <video controls playsInline preload="none" loading="lazy" width="540" height="960"
+        <video ref={videoRef} id="video-ia" controls playsInline preload="none" width="540" height="960"
           poster={photoboothIaVideo.poster} onPlay={trackPlay}
+          onEnded={() => trackInteraction("photobooth_ia_video_complete")}
           aria-label={photoboothIaVideo.title} aria-describedby="description-video-ia">
           <source src={photoboothIaVideo.webm} type="video/webm" />
           <source src={photoboothIaVideo.mp4} type="video/mp4" />
           <a href={photoboothIaVideo.mp4}>Voir la vidéo au format MP4</a>
         </video>
+        <div className={ia.demoActions}>
+          <a className={styles.primary} href={photoboothIa.bookingUrl}
+            data-event="cta_quote_click" data-event-label="Photobooth IA – film promotionnel">
+            Demander un devis Photobooth IA
+          </a>
+          <nav className={ia.jumpLinks} aria-label="Préparer la location du photobooth IA">
+            <a href="#evenements-ia">Entreprise ou mariage</a>
+            <a href="#myselfiestudio">Comment ça marche</a>
+            <a href="#formules">Tarif et installation</a>
+          </nav>
+        </div>
       </div>
     </section>
   );

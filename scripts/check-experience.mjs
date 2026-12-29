@@ -70,6 +70,13 @@ const video = [...aiHtml.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*
 assert.ok(video?.name && video.uploadDate && video.duration, "Missing demo metadata");
 assert.ok(aiHtml.includes(`poster="${new URL(video.thumbnailUrl).pathname}"`));
 assert.ok(aiHtml.includes(`src="${new URL(video.contentUrl).pathname}"`));
+const players = aiHtml.match(/<video\b[^>]*>/g) ?? [];
+assert.equal(players.length, 1, "Use a single player for the IA promo");
+assert.match(players[0], /id="video-ia"/);
+assert.match(players[0], /preload="none"/);
+assert.doesNotMatch(players[0], /autoplay/i);
+assert.ok(aiHtml.indexOf('href="#video-ia"') >= 0 && aiHtml.indexOf('href="#video-ia"') < aiHtml.indexOf(players[0]));
+assert.match(aiHtml, /<a [^>]*prestations=photobooth-ia[^>]*data-event-label="Photobooth IA – film promotionnel"/);
 assert.ok(aiHtml.includes(`href="${guidePath}"`) && guideHtml.includes(`href="${aiPath}"`));
 for (const html of [aiHtml, guideHtml]) {
   for (const [, route, id] of html.matchAll(/href="(\/photobooth-ia\/)?#([^"]+)"/g)) {

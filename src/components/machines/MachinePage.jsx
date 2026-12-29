@@ -150,7 +150,7 @@ function MediaDialog({ media, onClose }) {
   );
 }
 
-export default function MachinePage({ machineKey, afterHero, children }) {
+export default function MachinePage({ machineKey, heroAction, afterHero, children }) {
   const page = machinePages[machineKey];
   const heroWidths = page.heroWidths || [480, 900, 1440];
   const rootRef = useRevealMotion(machineKey);
@@ -241,6 +241,7 @@ export default function MachinePage({ machineKey, afterHero, children }) {
                 "--hero-focus": page.heroPosition,
               }}
             />
+            {heroAction}
             <figcaption>
               <span>{page.heroCaptionLabel || page.label}</span>
               <strong>{page.promise}</strong>
