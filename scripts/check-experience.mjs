@@ -51,3 +51,30 @@ for (const route of routes) {
   }
 }
 console.log(`Experience check OK: ${routes.length} key pages, unique IDs, one breadcrumb, visible FAQ/schema parity, quote form, and price display limited to packs.`);
+
+const aiPath = "/photobooth-ia/";
+const guidePath = "/blog/photobooth-ia-ou-classique/";
+const origin = "https://myselfiebooth-paris.fr";
+const sitemap = await readFile("out/sitemap.xml", "utf8");
+const aiHtml = await readFile("out/photobooth-ia/index.html", "utf8");
+const guideHtml = await readFile("out/blog/photobooth-ia-ou-classique/index.html", "utf8");
+for (const [route, html] of [[aiPath, aiHtml], [guidePath, guideHtml]]) {
+  const canonical = origin + route;
+  assert.equal(sitemap.split(`<loc>${canonical}</loc>`).length - 1, 1, `Sitemap: ${route}`);
+  assert.ok(html.includes(`rel="canonical" href="${canonical}"`), `Canonical: ${route}`);
+  assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `One heading: ${route}`);
+  assert.doesNotMatch(html, /<meta[^>]*name="robots"[^>]*noindex/i);
+}
+const video = [...aiHtml.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/g)]
+  .map(match => JSON.parse(match[1])).find(entry => entry["@type"] === "VideoObject");
+assert.ok(video?.name && video.uploadDate && video.duration, "Missing demo metadata");
+assert.ok(aiHtml.includes(`poster="${new URL(video.thumbnailUrl).pathname}"`));
+assert.ok(aiHtml.includes(`src="${new URL(video.contentUrl).pathname}"`));
+assert.ok(aiHtml.includes(`href="${guidePath}"`) && guideHtml.includes(`href="${aiPath}"`));
+for (const html of [aiHtml, guideHtml]) {
+  for (const [, route, id] of html.matchAll(/href="(\/photobooth-ia\/)?#([^"]+)"/g)) {
+    const target = route ? aiHtml : html;
+    assert.ok(target.includes(`id="${id}"`), `Missing anchor: ${id}`);
+  }
+}
+console.log("Photobooth IA: sitemap, canonical URLs, guide, video and anchors OK.");

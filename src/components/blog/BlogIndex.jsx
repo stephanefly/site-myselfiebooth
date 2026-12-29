@@ -8,11 +8,11 @@ export default function BlogIndex() {
 
       showPreFooter={false}
       metaProps={{
-        title: "Conseils mariage et animations photo | MySelfieBooth",
+        title: "Guides photobooth, IA, mariage et entreprise | MySelfieBooth",
         description:
-          "Guides pratiques pour organiser un mariage, maîtriser son budget, accueillir ses invités et choisir des animations photo adaptées.",
-        ogTitle: "Le guide mariage MySelfieBooth",
-        ogDescription: "Des conseils concrets pour organiser votre mariage et créer des souvenirs qui ressemblent à vos invités.",
+          "Conseils pour choisir un photobooth classique ou IA, organiser un mariage, animer un salon et préparer une soirée d’entreprise.",
+        ogTitle: "Les guides MySelfieBooth",
+        ogDescription: "Comparez les animations photo et vidéo pour vos mariages, salons et soirées d’entreprise.",
         ogImage: blogArticles[0].image,
         ogUrl: absoluteUrl("/blog/"),
       }}
@@ -20,9 +20,9 @@ export default function BlogIndex() {
       <div className="blog-page">
         <header className="blog-index-hero">
           <div className="blog-container">
-            <p className="blog-eyebrow">Le guide mariage MySelfieBooth</p>
-            <h1>Des conseils utiles pour préparer un mariage qui vous ressemble.</h1>
-            <p>Budget, invités, lieu, repas, cérémonie, souvenirs et animations&nbsp;: des réponses concrètes pour avancer sans vous disperser.</p>
+            <p className="blog-eyebrow">Les guides MySelfieBooth</p>
+            <h1>Comment choisir votre animation photo ?</h1>
+            <p>Du choix de la borne au nombre de tirages, préparez votre mariage, votre salon ou votre soirée d’entreprise.</p>
           </div>
         </header>
 
@@ -40,7 +40,7 @@ export default function BlogIndex() {
               {blogArticles.map((article, index) => (
                 <article className={`blog-card ${index === 0 ? "is-featured" : ""}`} key={article.slug}>
                   <a className="blog-card-image" href={`/blog/${article.slug}/`} tabIndex={-1} aria-hidden="true">
-                    <img className="blog-card-thumbnail" src={article.image} alt="" width="960" height="640" loading="lazy" decoding="async" />
+                    <img className="blog-card-thumbnail" src={article.image} alt="" width="960" height="640" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
                   </a>
                   <div className="blog-card-body">
                     <div className="blog-card-meta">

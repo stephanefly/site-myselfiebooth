@@ -7,11 +7,14 @@ export const photoboothIa = {
   image: "/images/editorial-ai/photobooth-ia-couverture-900.webp",
   alt: "Illustration IA d’un même portrait en tenue de soirée et en aventurière de science-fiction",
   bookingUrl: `${siteConfig.quoteUrl}?prestations=photobooth-ia`,
-  short: "Vos invités posent et se découvrent dans l’univers de leur choix.",
+  short: "MySelfieStudio® transforme la photo de vos invités en portrait de cinéma, en dessin manga ou en création aux couleurs de votre marque.",
 };
 
 export const photoboothIaVideo = {
   title: "Le Photobooth IA MySelfieBooth en action",
+  description: "Des invités découvrent leurs portraits transformés avec MySelfieStudio® dans trois univers, Miami, manga et cinéma. Les images de départ reconstituées sont signalées dans la vidéo.",
+  uploadDate: "2026-12-23",
+  duration: "PT30S",
   poster: "/images/photobooth-ia/photobooth-ia-video-univers.webp",
   webm: "/videos/photobooth-ia-demonstration.webm",
   mp4: "/videos/photobooth-ia-demonstration.mp4",

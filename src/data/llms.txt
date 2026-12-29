@@ -15,7 +15,7 @@ Demande de devis : {{quoteUrl}}
 - Air360 Booth : https://myselfiebooth-paris.fr/prestations/air360booth/
 - iPad Booth : https://myselfiebooth-paris.fr/prestations/ipadbooth/
 - Phonebooth / livre d'or audio : https://myselfiebooth-paris.fr/options/phonebooth/
-- Event-Tech et activations de marque : https://myselfiebooth-paris.fr/event-tech/
+- Photobooth IA ou classique, guide de choix : https://myselfiebooth-paris.fr/blog/photobooth-ia-ou-classique/
 
 ## Types d'événements
 

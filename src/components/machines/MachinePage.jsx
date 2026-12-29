@@ -181,6 +181,7 @@ export default function MachinePage({ machineKey, afterHero, children }) {
           name: "Paris et Île-de-France",
         },
       },
+      page.videoSchema,
       faqJsonLd(faq),
       page.breadcrumbs && breadcrumbJsonLd(page.breadcrumbs),
     ],
@@ -298,7 +299,7 @@ export default function MachinePage({ machineKey, afterHero, children }) {
         >
           <div className={styles.wrap}>
             <Heading eyebrow="Location et installation">
-              Ce que comprend la location.
+              {page.offerHeading || "Ce que comprend la location."}
             </Heading>
             <div className={styles.offerGrid}>
               <div className={styles.offerDetails}>

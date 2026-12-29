@@ -1,4 +1,5 @@
-import { photoboothIa } from "../../data/photoboothIa";
+import { absoluteUrl } from "../../data/site";
+import { photoboothIa, photoboothIaVideo } from "../../data/photoboothIa";
 
 export const photoboothIaContent = {
   label: "Photo · Intelligence artificielle",
@@ -12,9 +13,21 @@ export const photoboothIaContent = {
     { label: photoboothIa.name, href: `${photoboothIa.href}/` },
   ],
   headline: "Prenez la pose. Changez d’univers.",
-  intro: "Vos invités prennent la pose et choisissent leur univers. MySelfieStudio® s’appuie sur leur photo pour réinventer la tenue, le décor et l’ambiance du portrait. Le résultat se récupère en numérique ou en tirage, selon la formule.",
-  seoTitle: "Location Photobooth IA | Paris & France | MySelfieBooth",
-  seoDescription: "Louez un Photobooth IA MySelfieBooth à Paris et en France sur étude. Portraits transformés avec MySelfieStudio®, styles personnalisés et devis événementiel.",
+  intro: "Sur votre stand ou pendant le cocktail de votre mariage, vos invités choisissent un univers à la borne. Notre logiciel MySelfieStudio® transforme leur photo en affiche de cinéma, en dessin manga ou en portrait aux couleurs de votre marque. Ils repartent avec une version numérique ou un tirage selon la formule.",
+  seoTitle: "Location de photobooth IA à Paris et en France | MySelfieBooth",
+  seoDescription: "Louez un photobooth IA pour votre mariage, salon ou soirée d’entreprise. Découvrez la démo, les styles sur mesure et les tirages à Paris et en France sur demande.",
+  videoSchema: {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": absoluteUrl(`${photoboothIa.href}/#demonstration`),
+    name: photoboothIaVideo.title,
+    description: photoboothIaVideo.description,
+    thumbnailUrl: absoluteUrl(photoboothIaVideo.poster),
+    contentUrl: absoluteUrl(photoboothIaVideo.mp4),
+    uploadDate: photoboothIaVideo.uploadDate,
+    duration: photoboothIaVideo.duration,
+    isPartOf: { "@id": absoluteUrl(`${photoboothIa.href}/#webpage`) },
+  },
   heroImages: {
     480: "/images/editorial-ai/photobooth-ia-couverture-480.webp",
     900: photoboothIa.image,
@@ -31,7 +44,7 @@ export const photoboothIaContent = {
     ["Les univers", "Styles au choix"],
   ],
   galleryEyebrow: "Illustrations IA · exemples fictifs",
-  galleryTitle: "Trois idées de transformation",
+  galleryTitle: "Trois exemples de portraits créés par IA",
   gallery: [
     {
       src: "/images/editorial-ai/photobooth-ia-manga.webp",
@@ -64,16 +77,19 @@ export const photoboothIaContent = {
     "Choix des univers adaptés à votre événement",
     "Remise en version numérique ou tirages selon la formule",
   ],
-  bookingNote: "Le tarif est établi sur devis selon la date, le lieu, la durée et les options retenues.",
+  offerHeading: "Quel prix pour la location d’un photobooth IA ?",
+  bookingNote: "Pour comparer deux devis, demandez la même durée d’animation, le même nombre de tirages et le même niveau de personnalisation. Précisez aussi si vous souhaitez un univers inédit ou un style de notre sélection.",
   technical: ["Installation et modalités sur place à confirmer selon le lieu et la formule"],
   faq: [
     ["Qu’est-ce qu’un Photobooth IA ?", "C’est une animation photo événementielle qui transforme le portrait d’un invité dans l’univers qu’il choisit à la borne."],
+    ["Quelle différence avec une borne photo classique ?", "Une borne classique conserve la scène photographiée et peut ajouter un cadre. Avec l’IA générative, la tenue, le décor et le style du portrait peuvent changer. Si vous voulez garder une photo fidèle de la robe ou de votre stand, privilégiez la prise de vue classique."],
+    ["Combien de temps prévoir pour chaque portrait IA ?", "Le délai dépend du style et de la configuration. Pour organiser les passages, comptez aussi le choix du thème, la pose et la remise du portrait. Indiquez-nous le nombre de participants attendus pendant le créneau le plus chargé afin d’étudier le format adapté."],
     ["Comment fonctionne la transformation ?", "L’invité prend une photo et choisit un univers à la borne. MySelfieStudio® utilise cette photo comme point de départ pour transformer, selon le style, le décor, la tenue ou le rendu du portrait. La création est remise en numérique ou imprimée selon la formule."],
     ["Quels styles sont disponibles ?", "Manga, cinéma, jeu vidéo ou époque romantique sont des points de départ. Le décor, l’époque, la tenue, la palette et le traitement visuel peuvent être combinés pour concevoir d’autres univers. Les styles proposés aux invités sont définis avant l’événement."],
     ["Peut-on personnaliser les univers ?", "Oui. Indiquez-nous votre thème, vos couleurs et vos références visuelles. Nous pouvons préparer plusieurs univers pour un même événement, selon le brief et la formule convenus."],
     ["Peut-on imprimer les photos ?", "Oui, les tirages peuvent être prévus selon la formule. Précisez votre besoin dans votre demande de devis."],
     ["Est-ce adapté aux événements d’entreprise ?", "Oui, le Photobooth IA convient aux soirées d’entreprise, salons, activations marketing et lancements de produits. Nous adaptons l’univers au brief de l’entreprise ou de son agence."],
-    ["Quel est le prix d’une location ?", "Le tarif est établi sur devis. Il dépend notamment du lieu, de la durée, du nombre d’invités, des tirages et de la personnalisation souhaitée."],
+    ["Que faut-il préciser pour obtenir un tarif ?", "Indiquez la date, la ville, les horaires, le nombre d’invités, les univers envisagés et le nombre d’exemplaires à imprimer par portrait. Nous évaluons aussi le déplacement et les contraintes d’installation."],
     ["Dans quelles régions intervenez-vous ?", "Nous étudions les demandes à Paris, en Île-de-France, à Lyon, à Rouen et en Normandie. Pour un autre lieu en France, indiquez la ville et la date afin que nous confirmions la faisabilité."],
     ["Comment réserver ?", "Demandez un devis en indiquant votre date, le lieu, le nombre d’invités et les univers souhaités. Notre équipe confirme les disponibilités et vous propose une formule."],
   ],

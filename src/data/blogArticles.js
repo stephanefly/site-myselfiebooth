@@ -672,6 +672,66 @@ const legacyBlogArticles = baseBlogArticles.map((article) => {
 });
 
 export const blogArticles = [
+  {
+    slug: "photobooth-ia-ou-classique",
+    title: "Photobooth IA ou classique ? Comment choisir pour votre événement",
+    category: "Photobooth",
+    topic: "Nos services",
+    excerpt: "Quel souvenir offrir et combien de passages prévoir ? Comparez les deux formats pour un mariage, un stand ou une soirée d’entreprise.",
+    metaDescription: "Photobooth IA ou classique pour votre événement ? Comparez les portraits, estimez les passages par heure et préparez les bonnes questions pour le devis.",
+    keywords: "photobooth IA ou classique, animation photo entreprise, borne photo mariage",
+    readTime: "3 min",
+    publishedAt: "29 décembre 2026",
+    publishedIso: "2026-12-29",
+    takeaways: [
+      "Choisissez une borne classique pour garder une photo fidèle de vos invités.",
+      "Préférez l’IA pour transformer la scène à partir du thème de votre événement.",
+      "Calculez le rythme nécessaire sur le créneau le plus chargé.",
+    ],
+    sections: [
+      {
+        title: "Voulez-vous garder la scène ou la réinventer ?",
+        paragraphs: [
+          "Imaginez deux invités devant le décor de votre mariage. Sur la photo classique, ils portent les tenues qu’ils ont choisies pour la fête. Un cadre imprimé peut ajouter vos prénoms et la date. Sur un portrait généré par IA, ils peuvent se retrouver dans une salle de bal en costumes d’époque. Les détails de leur visage et de leurs vêtements peuvent varier.",
+          "Si la robe, le produit présenté ou le décor du lieu doit rester strictement fidèle, choisissez la photo classique. Si le plaisir vient de la surprise à la découverte du résultat, demandez à voir plusieurs transformations d’un même portrait.",
+        ],
+      },
+      {
+        title: "Combien de passages faut-il absorber par heure ?",
+        paragraphs: [
+          "Prenons un cocktail de 120 invités. Si 60 personnes veulent une photo pendant les 30 premières minutes et posent en duo, il faut accueillir 30 duos en une demi-heure. Cela représente un nouveau départ par minute en moyenne. C’est le rythme à prévoir pour cet exemple, pas une cadence annoncée pour la borne.",
+          "Demandez à quel moment le duo suivant peut commencer. Sur certains dispositifs, le traitement du portrait et l’impression se poursuivent pendant la prise de vue suivante. Sur d’autres, il faut attendre la fin du cycle. Un essai avec plusieurs groupes successifs permet de vérifier ce point.",
+        ],
+        bullets: [
+          "Divisez le nombre de participants attendus au pic par la taille moyenne des groupes.",
+          "Divisez ensuite la durée du pic en minutes par le nombre de groupes pour obtenir l’intervalle moyen entre deux départs.",
+          "Prévoyez une marge pour les nouvelles poses, les hésitations et les réimpressions.",
+        ],
+      },
+      {
+        title: "Que tester avant un salon ou un mariage ?",
+        paragraphs: [
+          "Pour un salon, partez de la charte de l’exposant. Faites un essai sur un portrait, puis sur un duo. Vérifiez sur papier que les couleurs restent lisibles et que le logo placé sur le cadre conserve ses proportions.",
+          "Pour un mariage, demandez un essai avec des lunettes, des coiffures différentes ou des accessoires proches de ceux de la réception. Regardez le tirage au format final. Un détail discret à l’écran peut devenir très visible dans le livre d’or.",
+        ],
+      },
+      {
+        title: "Comment comparer les devis ?",
+        paragraphs: [
+          "Transmettez le même scénario à chaque prestataire. Par exemple, pour une soirée de trois heures, précisez le nombre de participants au cocktail, les styles à préparer et le nombre de copies par groupe. Demandez à distinguer la livraison, l’installation, la présence d’un animateur, les transformations et les impressions.",
+          "Pour une borne avec intelligence artificielle, faites préciser les besoins de connexion, la solution prévue en cas de coupure et les modalités de conservation des photos. Vous pourrez alors comparer les prestations sur le même périmètre.",
+        ],
+      },
+    ],
+    ctaLabel: "Voir la démo du photobooth IA",
+    ctaHref: "/photobooth-ia/#demonstration",
+    relatedLinks: [
+      { label: "Location de photobooth IA", href: "/photobooth-ia/" },
+      { label: "Découvrir la borne classique", href: "/prestations/photobooth/" },
+      { label: "Préparer un salon ou un séminaire", href: "/blog/photobooth-salon-seminaire/" },
+      { label: "Estimer le nombre de tirages pour un mariage", href: "/blog/photobooth-mariage-combien-tirages/" },
+    ],
+  },
   ...weddingGuides,
   ...serviceGuides,
   ...legacyBlogArticles,
@@ -681,7 +741,7 @@ export const blogArticles = [
     ...article,
     image: illustration.src,
     imageAlt: illustration.alt,
-    imageCaption: "Illustration d’ambiance : le décor et la configuration sont adaptés à votre projet.",
+    imageCaption: illustration.caption || "Illustration d’ambiance : le décor et la configuration sont adaptés à votre projet.",
   };
 });
 

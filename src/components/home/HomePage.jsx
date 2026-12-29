@@ -118,7 +118,7 @@ export default function HomePage() {
         <div className="home-container home-trust-band-inner">
           <div className="home-trust-summary">
             <strong>Une équipe dédiée aux animations photo et vidéo événementielles.</strong>
-            <span>Photobooth, Miroirbooth, 360 Booth et Vogue Booth pour vos événements.</span>
+            <span>Photos imprimées, portraits IA, miroir interactif, vidéos 360 et Vogue Booth.</span>
           </div>
           <div className="home-proof-grid">
             {proofPoints.map((item) => item.href ? (
@@ -133,7 +133,7 @@ export default function HomePage() {
       <nav className="home-quick-nav" aria-label="Accès rapide">
         <div className="home-container home-quick-nav-inner">
           <strong>Accès rapide</strong>
-          <div><a href="#prestations">Prestations</a><a href="#tirages">Tirages</a><a href="#packs">Packs</a><a href="#avis">Avis</a><a href="#faq">FAQ</a><a href="/realisations/">Réalisations</a></div>
+          <div><a href="#prestations">Prestations</a><a href="/photobooth-ia/#demonstration">Démo Photobooth IA</a><a href="#tirages">Tirages</a><a href="#packs">Packs</a><a href="#avis">Avis</a><a href="#faq">FAQ</a><a href="/realisations/">Réalisations</a></div>
           <QuoteButton className="home-quick-cta" />
         </div>
       </nav>
@@ -149,7 +149,7 @@ export default function HomePage() {
                   <span className="home-eyebrow">{service.tag}</span>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
-                  <div className="home-service-footer"><a href={service.href}>{service.linkLabel}</a></div>
+                  <div className="home-service-footer"><a href={service.key === "photobooth-ia" ? "/photobooth-ia/" : service.href}>{service.linkLabel}</a></div>
                 </div>
               </article>
             ))}

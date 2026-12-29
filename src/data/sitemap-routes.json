@@ -1,7 +1,7 @@
 [
   {
     "path": "/",
-    "lastmod": "2026-10-19"
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/realisations/",
@@ -13,11 +13,11 @@
   },
   {
     "path": "/prestations/",
-    "lastmod": "2026-10-19"
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/photobooth-ia/",
-    "lastmod": "2026-12-23"
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/prestations/photobooth/",
@@ -105,15 +105,15 @@
   },
   {
     "path": "/paris/",
-    "lastmod": "2026-10-22"
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/lyon/",
-    "lastmod": "2026-10-22"
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/rouen/",
-    "lastmod": "2026-10-22"
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/a-propos/",
@@ -121,15 +121,19 @@
   },
   {
     "path": "/blog/",
-    "lastmod": "2026-07-29"
+    "lastmod": "2026-12-29"
+  },
+  {
+    "path": "/blog/photobooth-ia-ou-classique/",
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/blog/choisir-photobooth-mariage/",
-    "lastmod": "2026-10-11"
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/blog/animation-photobooth-entreprise/",
-    "lastmod": "2026-10-11"
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/blog/espace-installation-photobooth/",
@@ -137,7 +141,7 @@
   },
   {
     "path": "/blog/personnaliser-photobooth/",
-    "lastmod": "2026-07-29"
+    "lastmod": "2026-12-29"
   },
   {
     "path": "/blog/comparer-les-animations-photobooth/",

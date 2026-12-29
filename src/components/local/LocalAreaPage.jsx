@@ -5,6 +5,12 @@ import { pageSeo } from "../../data/pageSeo";
 import { absoluteUrl, faqJsonLd, siteConfig } from "../../data/site";
 import styles from "./LocalAreaPage.module.css";
 
+const portraitIdeas = {
+  paris: "Sur un stand parisien, faites entrer vos visiteurs dans une affiche aux couleurs de votre lancement. Précisez les créneaux de livraison imposés par le salon.",
+  lyon: "Pour un séminaire à Lyon, imaginez des portraits d’équipe inspirés des traboules. Indiquez la durée des pauses pour préparer le passage des groupes.",
+  rouen: "Pour un mariage à Rouen, imaginez vos proches dans un décor illustré de maisons à colombages. Précisez si vous souhaitez un second tirage pour le livre d’or.",
+};
+
 const animations = [
   { key: "photo", title: "Photobooth", href: "/prestations/photobooth/", text: "Photos de groupe et tirages personnalisés selon votre formule." },
   { key: "mirror", title: "Miroir photobooth", href: "/prestations/miroirbooth/", text: "Un miroir doré pour animer et décorer votre réception." },
@@ -73,6 +79,11 @@ export default function LocalAreaPage({ page, area }) {
             <p className={styles.eyebrow}>Votre événement {place}</p>
             <h2>Une animation qui vous ressemble</h2>
             <p className={styles.text}>{area.angle || `Mariage, soirée ou entreprise ${place} : choisissez votre animation photo ou vidéo. Installation et déplacement confirmés sur devis.`}</p>
+            {portraitIdeas[area.slug] && (
+              <p className={styles.text}>
+                <a href="/photobooth-ia/"><u>Photobooth IA à {area.name}</u></a> — {portraitIdeas[area.slug]}
+              </p>
+            )}
             {area.nearby?.length > 0 && <p className={styles.nearby}>Secteurs proches : {area.nearby.join(" · ")}.</p>}
           </div>
         </section>
@@ -115,7 +126,6 @@ export default function LocalAreaPage({ page, area }) {
             <h2>À proximité et à découvrir</h2>
             <div className={styles.relatedLinks}>
               <a href="/zones-intervention/">Toutes les zones d’intervention</a>
-              {["paris", "lyon", "rouen"].includes(area.slug) && <a href="/photobooth-ia/">Découvrir le Photobooth IA</a>}
               {links.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}
             </div>
           </div>

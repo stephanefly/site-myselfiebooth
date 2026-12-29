@@ -98,6 +98,7 @@ export default function BlogArticle({ article }) {
                 <span>0{index + 1}</span>
                 <h2>{section.title}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.link && <p><a href={section.link.href}>{section.link.label}</a></p>}
                 {section.bullets && (
                   <ul>
                     {section.bullets.map((item) => <li key={item}>{item}</li>)}

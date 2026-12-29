@@ -85,7 +85,7 @@ function optimizeEnterpriseArticle(article) {
     ],
     relatedLinks: [
       { label: "Location Photobooth entreprise", href: "/evenements/corporates/" },
-      { label: "Animations pour entreprises", href: "/evenements/corporates/" },
+      { label: "Photobooth IA pour une activation de marque", href: "/photobooth-ia/#evenements-ia" },
       { label: "Photobooth pour salon et séminaire", href: "/blog/photobooth-salon-seminaire/" },
       { label: "Comparer les animations", href: "/prestations/" },
       ...(article.relatedLinks || []),
@@ -328,7 +328,23 @@ function applySearchConsoleOverrides(article) {
   };
 
   const optimize = optimizers[article.slug];
-  return optimize ? optimize(article) : article;
+  const result = optimize ? optimize(article) : article;
+  const comparisons = {
+    "animation-photobooth-entreprise": "Pour une campagne, choisissez un élément de votre identité qui se prête à une transformation, comme le décor d’une affiche. Le photobooth IA peut y intégrer les participants. Placez les éléments qui doivent rester exacts, notamment le logo, dans le cadre du tirage.",
+    "choisir-photobooth-mariage": "Si vos invités aiment les surprises, un photobooth IA peut les plonger dans une scène inspirée du lieu. Pour garder une image fidèle de leurs tenues et de votre décoration, choisissez la photo classique.",
+    "personnaliser-photobooth": "Avec un photobooth IA, vous pouvez aussi personnaliser la scène elle-même. Choisissez un exemple de décor et une palette, puis comparez le rendu sur un portrait et sur un duo avant de retenir un style.",
+  };
+  if (!comparisons[article.slug]) return result;
+  return {
+    ...result,
+    modifiedIso: "2026-12-29",
+    modifiedAt: "29 décembre 2026",
+    sections: [...result.sections, {
+      title: "Quand choisir un portrait transformé par IA ?",
+      paragraphs: [comparisons[article.slug]],
+      link: { label: "Comparer le photobooth IA et la borne classique", href: "/blog/photobooth-ia-ou-classique/" },
+    }],
+  };
 }
 
 export default function BlogArticlePage({ article }) {

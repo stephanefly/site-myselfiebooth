@@ -1,4 +1,9 @@
 {
+  "photobooth-ia-ou-classique": {
+    "src": "/images/editorial-ai/photobooth-ia-transformation-portrait.webp",
+    "alt": "Un portrait sur fond beige et sa version illustrée dans un décor de montagne",
+    "caption": "Exemple fictif créé par IA pour illustrer la différence entre une photo et un portrait transformé."
+  },
   "360-booth-mariage-securite-espace": {
     "src": "/images/editorial-ai/blog-360-booth-mariage-securite-espace.webp",
     "alt": "Illustration : 360 Booth mariage : espace, sécurité et meilleur moment"

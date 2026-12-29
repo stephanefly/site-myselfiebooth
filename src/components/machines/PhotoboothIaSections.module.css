@@ -159,3 +159,29 @@
     grid-template-columns: 1fr;
   }
 }
+
+.jumpLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.copy .jumpLinks a,
+.copy p a,
+.guide a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.copy .jumpLinks a,
+.guide a {
+  color: var(--gold);
+  margin-top: 0;
+}
+
+p.guide {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #575447;
+}

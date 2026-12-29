@@ -40,9 +40,7 @@ const localRoutes = localSeoPages
   .filter((route) => !staticPaths.has(route.path));
 
 const routes = [
-  ...staticRoutes.map((route) => route.path === "/blog/"
-    ? { ...route, lastmod: "2026-10-13" }
-    : route),
+  ...staticRoutes,
   ...blogRoutes,
   ...localRoutes,
 ];

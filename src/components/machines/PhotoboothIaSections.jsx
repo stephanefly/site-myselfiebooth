@@ -63,8 +63,12 @@ export function PhotoboothIaVideo() {
         <div>
           <Heading eyebrow="Vidéo officielle · 30 secondes">{photoboothIaVideo.title}</Heading>
           <div id="description-video-ia" className={ia.copy}>
-            <p>Regardez les invités prendre la pose, découvrir leur portrait transformé et réagir. La vidéo présente des rendus Miami, manga et cinéma.</p>
-            <p>Le montage signale ses reconstitutions par la mention « Avant reconstitué par IA ».</p>
+            <p>{photoboothIaVideo.description}</p>
+            <nav className={ia.jumpLinks} aria-label="Préparer la location du photobooth IA">
+              <a href="#evenements-ia">Entreprise ou mariage</a>
+              <a href="#myselfiestudio">Comment ça marche</a>
+              <a href="#formules">Tarif et installation</a>
+            </nav>
           </div>
         </div>
         <video controls playsInline preload="none" loading="lazy" width="540" height="960"
@@ -92,10 +96,30 @@ export default function PhotoboothIaSections() {
           </div>
         </section>
       )}
+      <section id="evenements-ia" className={`marketing-machine ${styles.section}`}>
+        <div className={styles.wrap}>
+          <Heading eyebrow="Votre événement">Quel photobooth IA choisir pour vos invités ?</Heading>
+          <div className={styles.offerGrid}>
+            <div className={ia.copy}>
+              <h3>Salons et soirées d’entreprise</h3>
+              <p>Pour un lancement, partez d’un élément de la campagne. Une couleur et un décor peuvent transformer chaque visiteur en personnage de votre affiche. Réservez une zone du cadre au logo pour qu’il reste lisible sur le tirage.</p>
+              <p>Sur un stand, prévoyez un exemple visible depuis l’allée et une sélection courte de styles. Pour un gala, proposez plusieurs univers inspirés du thème de la soirée.</p>
+              <a className={styles.textLink} href="/evenements/corporates/">Voir les options de personnalisation pour les entreprises</a>
+            </div>
+            <div className={ia.copy}>
+              <h3>Mariages et anniversaires</h3>
+              <p>Imaginez vos proches au bal dans le château de votre réception ou en tête d’affiche d’une comédie romantique. Choisissez une palette commune pour que les portraits forment une collection dans votre livre d’or.</p>
+              <p>Si les invités veulent garder leur photo et en coller une dans l’album, demandez deux exemplaires par passage dès le devis.</p>
+              <a className={styles.textLink} href="/evenements/mariages/">Préparer l’animation photo de votre mariage</a>
+            </div>
+          </div>
+          <p className={ia.guide}><a href="/blog/photobooth-ia-ou-classique/">Photobooth IA ou classique ? Comparer les rendus et calculer le rythme de passage</a></p>
+        </div>
+      </section>
       <section id="univers-ia" className={`marketing-machine ${styles.section}`}>
         <div className={styles.wrap}>
           <Heading eyebrow="Illustrations IA" text="Une même pose peut devenir un portrait de manga au milieu de lanternes, une affiche rétro sur un toit de Paris ou un tableau dans un château. On combine le décor, l’époque, la tenue, les couleurs et le style pour créer des possibilités presque infinies.">
-            Des univers à décliner à l’infini
+            Comment personnaliser vos portraits IA ?
           </Heading>
           <ul className={`${ia.examples} ${ia.worlds}`}>
             {photoboothIaStyles.map(({ name, description, image, alt }) => (
@@ -114,7 +138,7 @@ export default function PhotoboothIaSections() {
       </section>
       <section id="myselfiestudio" className={`marketing-machine ${styles.section} ${styles.light}`}>
         <div className={styles.wrap}>
-          <Heading eyebrow="De la prise de vue au portrait">Comment fonctionne MySelfieStudio® ?</Heading>
+          <Heading eyebrow="De la prise de vue au portrait">Comment fonctionne le photobooth IA avec MySelfieStudio® ?</Heading>
           <figure className={ia.transformation}>
             <div className={ia.transformationImage}>
               <img src="/images/editorial-ai/photobooth-ia-transformation-portrait.webp"
@@ -131,9 +155,9 @@ export default function PhotoboothIaSections() {
               {steps.map(({ title, text }) => <li key={title}><strong>{title}</strong><p>{text}</p></li>)}
             </ol>
             <div className={ia.copy}>
-              <h3>Préparer les choix de vos invités</h3>
-              <p>Avant l’événement, nous définissons ensemble la sélection qui sera proposée à la borne. Pour un mariage, cela peut être un bal d’époque et une affiche de cinéma. Pour une soirée d’entreprise, un décor futuriste décliné dans les couleurs de la marque peut côtoyer un style illustré.</p>
-              <p>MySelfieStudio®, notre logiciel, permet de préparer des univers à partir du thème ou de la charte de l’événement. Les styles et les options sont convenus en amont selon la formule.</p>
+              <h3>Préparer l’installation en France</h3>
+              <p>Nous étudions les locations à <a href="/paris/">Paris</a> et en Île-de-France, à <a href="/lyon/">Lyon</a>, à <a href="/rouen/">Rouen</a> et en Normandie. Ailleurs en France, communiquez-nous la ville et la date pour vérifier la disponibilité et les frais de déplacement.</p>
+              <p>Avant de choisir l’emplacement, repérez les prises, l’accès pour le montage et l’espace où les invités pourront récupérer leur portrait sans gêner la prise de vue suivante. Nous vérifions avec vous les besoins de connexion selon le dispositif.</p>
               <a className={styles.textLink} href={photoboothIa.bookingUrl} data-event="cta_quote_click" data-event-label="Photobooth IA – univers personnalisé">Parler de mon événement</a>
             </div>
           </div>
