@@ -6,7 +6,7 @@ export const photoboothIa = {
   href: "/photobooth-ia",
   image: "/images/editorial-ai/photobooth-ia-couverture-900.webp",
   alt: "Illustration IA d’un même portrait en tenue de soirée et en aventurière de science-fiction",
-  bookingUrl: `${siteConfig.quoteUrl}?prestations=photobooth-ia`,
+  bookingUrl: `${siteConfig.quoteUrl}&prestations=photobooth-ia`,
   short: "MySelfieStudio® transforme la photo de vos invités en portrait de cinéma, en dessin manga ou en création aux couleurs de votre marque.",
 };
 

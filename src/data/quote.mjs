@@ -1,1 +1,1 @@
-export const quoteUrl = "https://reservation.myselfiebooth-paris.fr/";
+export const quoteUrl = "https://reservation.myselfiebooth-paris.fr/?source=site-internet";
