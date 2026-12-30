@@ -24,7 +24,8 @@ for (const file of pages) {
     const label = content.replace(/<[^>]*>/g, "").replace(/[↗→]/g, "").trim();
     const destination = new URL(href.replaceAll("&amp;", "&"), "https://myselfiebooth-paris.fr");
     if (destination.origin !== crm.origin && !quoteLabel.test(label) && !/\bdata-(?:analytics-)?event="(?:cta_quote_click|click_devis)"/.test(attributes)) continue;
-    assert.equal(destination.origin + destination.pathname, crm.href, `${file}: ${label} (${href})`);
+    assert.equal(destination.origin + destination.pathname, crm.origin + crm.pathname, `${file}: ${label} (${href})`);
+    assert.equal(destination.searchParams.get("source"), "site-internet", `${file}: ${label} must preserve website source`);
     assert.equal(destination.hash, "", `${file}: ${label} must open the CRM form at its start`);
     quoteLinks++;
   }
